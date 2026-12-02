@@ -45,7 +45,7 @@ jobs:
 
       - name: Sonar analysis
         if: ${{ env.SONAR_TOKEN }}
-        uses: SonarSource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16
 
       - name: Package build
         run: yarn build
@@ -67,7 +67,7 @@ jobs:
 
       - name: Storybook deploy
         if: ${{ env.CHROMATIC_PROJECT_TOKEN }}
-        uses: chromaui/action@38afd264ef2241136f12d039093c2724748bec08
+        uses: chromaui/action@0a7067e5ffc663a631b14db505d8a94b26e1bf2f
         with:
           autoAcceptChanges: main
           branchName: ${{ env.CHROMATIC_BRANCH}}
