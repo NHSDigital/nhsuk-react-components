@@ -1,12 +1,13 @@
 import classNames from 'classnames'
-import { type ComponentPropsWithoutRef, type FC, type ReactNode, forwardRef } from 'react'
+import { Children, type ComponentPropsWithoutRef, type FC, type ReactNode, forwardRef } from 'react'
 
 import { type AsElementLink } from '#util/types/LinkTypes.js'
+import { childIsOfComponentType } from '#util/types/index.js'
 
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 const processLetters = (
-  children: ReactNode,
+  children: ReactNode[],
   fullAlphabet: boolean | undefined,
   removedLetters: string[] | undefined,
   disabledLetters: string[] | undefined,
@@ -25,7 +26,7 @@ const processLetters = (
       </NavAZLinkItem>
     )
   }
-  if (children) {
+  if (children.length) {
     return children
   }
   if (fullAlphabet) {
@@ -34,7 +35,7 @@ const processLetters = (
   if (letters) {
     return letters.map(letterMap)
   }
-  return null
+  return []
 }
 
 export interface NavAZProps extends ComponentPropsWithoutRef<'div'> {
@@ -56,6 +57,28 @@ const NavAZComponent = forwardRef<HTMLElement, NavAZProps>((props, forwardedRef)
     ...rest
   } = props
 
+  const items = Children.toArray(children)
+
+  // Allow letter items via children
+  const letterItems = items.filter(
+    (child) =>
+      childIsOfComponentType(child, NavAZLinkItem) ||
+      childIsOfComponentType(child, NavAZDisabledItem)
+  )
+
+  // Only content items remain
+  const contentItems = items.filter(
+    (child) => !(letterItems as readonly ReactNode[]).includes(child)
+  )
+
+  const listItems = processLetters(
+    letterItems,
+    fullAlphabet,
+    removedLetters,
+    disabledLetters,
+    letters
+  )
+
   return (
     <nav
       className={classNames('nhsuk-u-margin-bottom-4', 'nhsuk-u-margin-top-4', className)}
@@ -64,9 +87,10 @@ const NavAZComponent = forwardRef<HTMLElement, NavAZProps>((props, forwardedRef)
       ref={forwardedRef}
       {...rest}
     >
-      <ol className="nhsuk-list nhsuk-u-clear nhsuk-u-margin-0">
-        {processLetters(children, fullAlphabet, removedLetters, disabledLetters, letters)}
-      </ol>
+      {contentItems}
+      {listItems.length ? (
+        <ol className="nhsuk-list nhsuk-u-clear nhsuk-u-margin-0">{listItems}</ol>
+      ) : null}
     </nav>
   )
 })

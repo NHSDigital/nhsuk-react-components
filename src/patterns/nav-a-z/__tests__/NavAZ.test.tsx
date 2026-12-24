@@ -46,6 +46,38 @@ describe('NavAZ', () => {
     )
 
     expect(screen.getByText('Child')).toHaveAttribute('id', 'child')
+    expect(screen.queryByRole('list')).not.toBeInTheDocument()
+  })
+
+  it('renders letter children inside the list and other children outside', () => {
+    render(
+      <NavAZ letters={['X', 'Y', 'Z']}>
+        <p>Child</p>
+        <NavAZ.LinkItem href="#A">A</NavAZ.LinkItem>
+        <NavAZ.DisabledItem>B</NavAZ.DisabledItem>
+      </NavAZ>
+    )
+
+    const listEl = screen.getByRole('list')
+    const listItemEls = within(listEl).getAllByRole('listitem')
+
+    expect(listItemEls).toHaveLength(2)
+    expect(listItemEls[0]).toHaveTextContent(/^A$/)
+    expect(listItemEls[1]).toHaveTextContent(/^B$/)
+    expect(listEl).not.toContainElement(screen.getByText('Child'))
+  })
+
+  it('renders letters from props alongside other children', () => {
+    render(
+      <NavAZ letters={['A', 'B']}>
+        <p>Child</p>
+      </NavAZ>
+    )
+
+    const listEl = screen.getByRole('list')
+
+    expect(within(listEl).getAllByRole('listitem')).toHaveLength(2)
+    expect(listEl).not.toContainElement(screen.getByText('Child'))
   })
 
   it('renders individual letters', () => {
