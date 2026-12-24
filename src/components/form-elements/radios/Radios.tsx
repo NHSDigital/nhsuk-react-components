@@ -5,6 +5,8 @@ import { type Radios as RadiosModule } from 'nhsuk-frontend'
 import {
   type ChangeEvent,
   type ComponentPropsWithoutRef,
+  type FC,
+  type ReactNode,
   forwardRef,
   useEffect,
   useImperativeHandle,
@@ -27,38 +29,28 @@ export interface RadiosElementProps extends ComponentPropsWithoutRef<'div'> {
 
 export type RadiosProps = RadiosElementProps & Omit<FormElementProps, 'label' | 'labelProps'>
 
-const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>((props, forwardedRef) => {
-  const { children, idPrefix = props.name, onChange, ...rest } = props
+interface RadiosProviderProps extends Pick<RadiosProps, 'onChange'> {
+  children?: ReactNode
+  idPrefix: string
+  name: string
+}
 
-  const moduleRef = useRef<HTMLDivElement>(null)
-  const importRef = useRef<Promise<void>>(null)
-  const [instanceError, setInstanceError] = useState<Error>()
-  const [instance, setInstance] = useState<RadiosModule>()
-
+const createRadiosContext = ({
+  idPrefix,
+  name,
+  onChange
+}: Omit<RadiosProviderProps, 'children'>): IRadiosContext => {
   const _radioReferences: string[] = []
   let _radioCount = 0
-  let _radioIds: Record<string, string> = {}
+  const _radioIds: Record<string, string> = {}
 
-  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-  useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
-
-  useEffect(() => {
-    if (!moduleRef.current || importRef.current || instance) {
-      return
-    }
-
-    importRef.current = import('nhsuk-frontend')
-      .then(({ Radios }) => setInstance(new Radios(moduleRef.current)))
-      .catch(setInstanceError)
-  }, [moduleRef, importRef, instance])
-
-  const getRadioId = (id: string, reference: string): string => {
+  const getRadioId = (reference: string): string => {
     if (reference in _radioIds) {
       return _radioIds[reference]
     }
 
     _radioCount += 1
-    _radioIds[reference] = `${idPrefix ?? id}-${_radioCount}`
+    _radioIds[reference] = `${idPrefix}-${_radioCount}`
 
     return _radioIds[reference]
   }
@@ -77,16 +69,47 @@ const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>((props, forwarde
     _radioReferences.splice(_radioReferences.indexOf(reference), 1)
   }
 
-  const resetRadioIds = (): void => {
-    _radioCount = 0
-    _radioIds = {}
-  }
-
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     if (onChange) {
       onChange(e)
     }
   }
+
+  return {
+    name,
+    getRadioId,
+    leaseReference: leaseReference,
+    unleaseReference: unleaseReference,
+    handleChange
+  }
+}
+
+const RadiosProvider: FC<RadiosProviderProps> = ({ children, idPrefix, name, onChange }) => {
+  const contextValue = createRadiosContext({ idPrefix, name, onChange })
+
+  return <RadiosContext.Provider value={contextValue}>{children}</RadiosContext.Provider>
+}
+
+const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>((props, forwardedRef) => {
+  const { children, idPrefix: idPrefixProp = props.name, onChange, ...rest } = props
+
+  const moduleRef = useRef<HTMLDivElement>(null)
+  const importRef = useRef<Promise<void>>(null)
+  const [instanceError, setInstanceError] = useState<Error>()
+  const [instance, setInstance] = useState<RadiosModule>()
+
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+  useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
+
+  useEffect(() => {
+    if (!moduleRef.current || importRef.current || instance) {
+      return
+    }
+
+    importRef.current = import('nhsuk-frontend')
+      .then(({ Radios }) => setInstance(new Radios(moduleRef.current)))
+      .catch(setInstanceError)
+  }, [moduleRef, importRef, instance])
 
   if (instanceError) {
     throw instanceError
@@ -95,15 +118,6 @@ const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>((props, forwarde
   return (
     <FormGroup<RadiosProps, 'div'> inputType="radios" {...rest}>
       {({ className, inline, small, name, id, idPrefix, error, ...restRenderProps }) => {
-        resetRadioIds()
-        const contextValue: IRadiosContext = {
-          name,
-          getRadioId: (reference) => getRadioId(id, reference),
-          leaseReference: leaseReference,
-          unleaseReference: unleaseReference,
-          handleChange
-        }
-
         return (
           <div
             className={classNames(
@@ -119,7 +133,9 @@ const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>((props, forwarde
             ref={moduleRef}
             {...restRenderProps}
           >
-            <RadiosContext.Provider value={contextValue}>{children}</RadiosContext.Provider>
+            <RadiosProvider idPrefix={idPrefixProp ?? id} name={name} onChange={onChange}>
+              {children}
+            </RadiosProvider>
           </div>
         )
       }}
