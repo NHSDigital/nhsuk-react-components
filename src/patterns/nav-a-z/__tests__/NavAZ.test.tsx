@@ -31,9 +31,9 @@ describe('NavAZ', () => {
   it('renders fullAlphabet with letters disabled', () => {
     render(<NavAZ fullAlphabet disabledLetters={['A', 'B']} />)
 
-    expect(screen.getByText('A')?.classList.contains('nhsuk-u-secondary-text-colour')).toBeTruthy()
-    expect(screen.getByText('B')?.classList.contains('nhsuk-u-secondary-text-colour')).toBeTruthy()
-    expect(screen.queryByText('C')?.classList.contains('nhsuk-u-secondary-text-colour')).toBeFalsy()
+    expect(screen.queryByText('A')?.classList).toContain('nhsuk-u-secondary-text-colour')
+    expect(screen.queryByText('B')?.classList).toContain('nhsuk-u-secondary-text-colour')
+    expect(screen.getByText('C').classList).not.toContain('nhsuk-u-secondary-text-colour')
   })
 
   it('passes through children', () => {
