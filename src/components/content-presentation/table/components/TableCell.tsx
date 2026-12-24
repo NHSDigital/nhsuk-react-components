@@ -31,6 +31,7 @@ export const TableCell: FC<TableCellProps> = ({
 
   const isColHeader = section === TableSection.HEAD
   const isRowHeader = section === TableSection.BODY && firstCellIsHeader && index === 0
+  const headerRole = isRowHeader ? 'rowheader' : 'columnheader'
 
   return (
     <>
@@ -42,7 +43,7 @@ export const TableCell: FC<TableCellProps> = ({
             className
           )}
           scope={isRowHeader ? 'row' : 'col'}
-          role={isRowHeader ? 'rowheader' : responsive ? 'columnheader' : undefined}
+          role={responsive ? headerRole : undefined}
           {...rest}
         >
           {children}
