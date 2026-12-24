@@ -68,14 +68,12 @@ const FooterComponent = forwardRef<HTMLElement, FooterProps>(
         {...rest}
       >
         <Container className={containerClassName}>
-          {rows.map((row, rowIndex) => (
-            // eslint-disable-next-line @eslint-react/no-array-index-key
-            <div className="nhsuk-footer__navigation nhsuk-grid-row" key={`row-${rowIndex}`}>
-              {row.map((column, columnIndex) => {
+          {rows.map((row) => (
+            <div className="nhsuk-footer__navigation nhsuk-grid-row" key={row[0].key}>
+              {row.map((column) => {
                 const { children, ...rest } = column.props
                 return (
-                  // eslint-disable-next-line @eslint-react/no-array-index-key
-                  <FooterContent width={width} key={`column-${columnIndex}`} {...rest}>
+                  <FooterContent width={width} key={column.key} {...rest}>
                     {childIsOfComponentType(column, FooterContent) ? children : column}
                   </FooterContent>
                 )
