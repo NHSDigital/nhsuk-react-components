@@ -1,29 +1,29 @@
-import { render } from '@testing-library/react';
-import { type ComponentProps, createRef } from 'react';
+import { render } from '@testing-library/react'
+import { type ComponentProps, createRef } from 'react'
 
-import { BackLink } from '..';
+import { BackLink } from '..'
 
 describe('BackLink', () => {
   it('matches snapshot', () => {
-    const { container } = render(<BackLink href="/back">Back</BackLink>);
+    const { container } = render(<BackLink href="/back">Back</BackLink>)
 
-    expect(container).toMatchSnapshot('BackLink');
-  });
+    expect(container).toMatchSnapshot('BackLink')
+  })
 
   it('forwards refs', () => {
-    const ref = createRef<HTMLAnchorElement>();
+    const ref = createRef<HTMLAnchorElement>()
 
     const { container } = render(
       <BackLink href="/back" ref={ref}>
         Back
-      </BackLink>,
-    );
+      </BackLink>
+    )
 
-    const backLinkEl = container.querySelector('a');
+    const backLinkEl = container.querySelector('a')
 
-    expect(ref.current).toBe(backLinkEl);
-    expect(ref.current).toHaveClass('nhsuk-back-link');
-  });
+    expect(ref.current).toBe(backLinkEl)
+    expect(ref.current).toHaveClass('nhsuk-back-link')
+  })
 
   it('renders as custom element', () => {
     function CustomLink({ children, href, ...rest }: ComponentProps<'a'>) {
@@ -31,17 +31,17 @@ describe('BackLink', () => {
         <a href={href} {...rest} data-custom-link="true">
           {children}
         </a>
-      );
+      )
     }
 
     const { container } = render(
       <BackLink href="/back" asElement={CustomLink}>
         Back
-      </BackLink>,
-    );
+      </BackLink>
+    )
 
-    const backLinkEl = container.querySelector('a');
+    const backLinkEl = container.querySelector('a')
 
-    expect(backLinkEl?.dataset).toHaveProperty('customLink', 'true');
-  });
-});
+    expect(backLinkEl?.dataset).toHaveProperty('customLink', 'true')
+  })
+})

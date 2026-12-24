@@ -1,10 +1,10 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
-import { type FC, type ReactNode } from 'react';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
+import { type FC, type ReactNode } from 'react'
 
-import { HintText } from '#components/form-elements/hint-text/index.js';
-import { Col, Container, Row } from '#components/layout/index.js';
-import { SkipLink } from '#components/navigation/skip-link/index.js';
+import { HintText } from '#components/form-elements/hint-text/index.js'
+import { Col, Container, Row } from '#components/layout/index.js'
+import { SkipLink } from '#components/navigation/skip-link/index.js'
 
 const CodeText: FC<{ children: ReactNode }> = ({ children }) => (
   <span
@@ -15,12 +15,12 @@ const CodeText: FC<{ children: ReactNode }> = ({ children }) => (
       fontSize: 14,
       padding: 3,
       backgroundColor: 'rgba(255, 0, 0, 0.15)',
-      borderRadius: 5,
+      borderRadius: 5
     }}
   >
     {children}
   </span>
-);
+)
 
 const meta: Meta<typeof SkipLink> = {
   title: 'Navigation/Skip link',
@@ -34,10 +34,10 @@ const meta: Meta<typeof SkipLink> = {
           manual](https://service-manual.nhs.uk/design-system/components/skip-link) for guidance,
           examples and options.
         </Markdown>
-      ),
+      )
     },
     layout: 'fullscreen',
-    width: false,
+    width: false
   },
   render: (args) => (
     <>
@@ -60,10 +60,10 @@ const meta: Meta<typeof SkipLink> = {
         </main>
       </Container>
     </>
-  ),
-};
+  )
+}
 
-export default meta;
-type Story = StoryObj<typeof SkipLink>;
+export default meta
+type Story = StoryObj<typeof SkipLink>
 
-export const Default: Story = {};
+export const Default: Story = {}

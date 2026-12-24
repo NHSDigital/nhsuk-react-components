@@ -1,22 +1,22 @@
-import { join } from 'node:path';
+import { join } from 'node:path'
 
-import { includeIgnoreFile } from '@eslint/config-helpers';
-import eslint from '@eslint/js';
-import pluginReact from '@eslint-react/eslint-plugin';
-import { defineConfig, globalIgnores } from 'eslint/config';
-import configPrettier from 'eslint-config-prettier/flat';
-import pluginESx from 'eslint-plugin-es-x';
-import pluginImportX from 'eslint-plugin-import-x';
-import pluginJest from 'eslint-plugin-jest';
-import pluginJsxA11y from 'eslint-plugin-jsx-a11y-x';
-import pluginNodeImport from 'eslint-plugin-node-import';
-import pluginPromise from 'eslint-plugin-promise';
-import pluginTestingLibrary from 'eslint-plugin-testing-library';
-import globals from 'globals';
-import pluginTypeScript from 'typescript-eslint';
+import { includeIgnoreFile } from '@eslint/config-helpers'
+import eslint from '@eslint/js'
+import pluginReact from '@eslint-react/eslint-plugin'
+import { defineConfig, globalIgnores } from 'eslint/config'
+import configPrettier from 'eslint-config-prettier/flat'
+import pluginESx from 'eslint-plugin-es-x'
+import pluginImportX from 'eslint-plugin-import-x'
+import pluginJest from 'eslint-plugin-jest'
+import pluginJsxA11y from 'eslint-plugin-jsx-a11y-x'
+import pluginNodeImport from 'eslint-plugin-node-import'
+import pluginPromise from 'eslint-plugin-promise'
+import pluginTestingLibrary from 'eslint-plugin-testing-library'
+import globals from 'globals'
+import pluginTypeScript from 'typescript-eslint'
 
-const rootPath = import.meta.dirname;
-const gitignorePath = join(rootPath, '.gitignore');
+const rootPath = import.meta.dirname
+const gitignorePath = join(rootPath, '.gitignore')
 
 export default defineConfig([
   {
@@ -29,28 +29,28 @@ export default defineConfig([
       pluginTypeScript.configs.stylisticTypeChecked,
       pluginNodeImport.configs['flat/recommended'],
       pluginPromise.configs['flat/recommended'],
-      configPrettier,
+      configPrettier
     ],
     languageOptions: {
       parserOptions: {
         ecmaVersion: 'latest',
         projectService: true,
-        tsconfigRootDir: rootPath,
-      },
+        tsconfigRootDir: rootPath
+      }
     },
     rules: {
       // Allow void return shorthand in arrow functions
       '@typescript-eslint/no-confusing-void-expression': [
         'error',
         {
-          ignoreArrowShorthand: true,
-        },
+          ignoreArrowShorthand: true
+        }
       ],
 
       // Allow context to contain empty arrow functions
       '@typescript-eslint/no-empty-function': [
         'error',
-        { allow: ['arrowFunctions'] },
+        { allow: ['arrowFunctions'] }
       ],
 
       // Allow examples to contain unused expressions
@@ -62,8 +62,8 @@ export default defineConfig([
         {
           argsIgnorePattern: '^_',
           varsIgnorePattern: '^_',
-          ignoreRestSiblings: true,
-        },
+          ignoreRestSiblings: true
+        }
       ],
 
       // Allow logical `||` for falsy boolean and string fallbacks
@@ -73,9 +73,9 @@ export default defineConfig([
           ignoreBooleanCoercion: true,
           ignorePrimitives: {
             boolean: true,
-            string: true,
-          },
-        },
+            string: true
+          }
+        }
       ],
 
       // Check type support for template string implicit `.toString()`
@@ -83,8 +83,8 @@ export default defineConfig([
         'error',
         {
           allowBoolean: true,
-          allowNumber: true,
-        },
+          allowNumber: true
+        }
       ],
 
       // Turn off rules that are handled by TypeScript
@@ -104,18 +104,18 @@ export default defineConfig([
         'error',
         {
           'alphabetize': {
-            order: 'asc',
+            order: 'asc'
           },
           'groups': [
             'builtin',
             'external',
             'internal',
             ['parent', 'sibling'],
-            'index',
+            'index'
           ],
           'named': true,
-          'newlines-between': 'always',
-        },
+          'newlines-between': 'always'
+        }
       ],
 
       // Automatically use template strings
@@ -133,11 +133,11 @@ export default defineConfig([
       // Prefer rules that are type aware
       'no-redeclare': 'off',
       'no-undef': 'off',
-      'no-unused-vars': 'off',
+      'no-unused-vars': 'off'
     },
     settings: {
-      'import-x/internal-regex': '^#(components|patterns|util)(/|$)',
-    },
+      'import-x/internal-regex': '^#(components|patterns|util)(/|$)'
+    }
   },
   {
     files: ['**/*.{ts,tsx}'],
@@ -145,15 +145,15 @@ export default defineConfig([
       'src/setupTests.ts',
       'src/util/components/index.tsx',
       '.storybook/**/*.{ts,tsx}',
-      '**/*.test.{ts,tsx}',
+      '**/*.test.{ts,tsx}'
     ],
     extends: [pluginESx.configs['flat/restrict-to-es2015']],
     languageOptions: {
       globals: globals.browser,
       parserOptions: {
         // Note: Allow ES2015 for import/export syntax
-        ecmaVersion: 2015,
-      },
+        ecmaVersion: 2015
+      }
     },
     rules: {
       // Promise.prototype.catch() errors cannot be typed in JavaScript
@@ -173,62 +173,62 @@ export default defineConfig([
       'es-x/no-optional-chaining': 'off',
 
       // TypeScript runtime library supports ES2018 rest/spread properties
-      'es-x/no-rest-spread-properties': 'off',
-    },
+      'es-x/no-rest-spread-properties': 'off'
+    }
   },
   {
     files: ['**/*.tsx'],
     extends: [
       pluginJsxA11y.configs.recommended,
-      pluginReact.configs['recommended-typescript'],
+      pluginReact.configs['recommended-typescript']
     ],
     languageOptions: {
       parserOptions: {
-        ecmaFeatures: { jsx: true },
-      },
+        ecmaFeatures: { jsx: true }
+      }
     },
     rules: {
       '@eslint-react/no-children-map': 'off',
       '@eslint-react/no-children-to-array': 'off',
-      '@eslint-react/no-clone-element': 'off',
+      '@eslint-react/no-clone-element': 'off'
     },
     settings: {
       'react-x': {
-        version: '18.2.0',
-      },
-    },
+        version: '18.2.0'
+      }
+    }
   },
   {
     files: ['**/*.{cjs,js}'],
     languageOptions: {
-      globals: globals.node,
-    },
+      globals: globals.node
+    }
   },
   {
     files: ['**/*.cjs'],
     rules: {
       '@typescript-eslint/no-require-imports': 'off',
-      '@typescript-eslint/no-var-requires': 'off',
-    },
+      '@typescript-eslint/no-var-requires': 'off'
+    }
   },
   {
     files: ['**/*.test.{ts,tsx}'],
     extends: [
       pluginJest.configs['flat/recommended'],
       pluginJest.configs['flat/style'],
-      pluginTestingLibrary.configs['flat/react'],
+      pluginTestingLibrary.configs['flat/react']
     ],
     languageOptions: {
       globals: {
         ...globals.browser,
-        ...pluginJest.environments.globals.globals,
-      },
-    },
+        ...pluginJest.environments.globals.globals
+      }
+    }
   },
   {
     files: ['**/*.stories.tsx'],
-    rules: { '@typescript-eslint/no-unused-vars': 'off' },
+    rules: { '@typescript-eslint/no-unused-vars': 'off' }
   },
   globalIgnores(['**/coverage/', '**/dist/']),
-  includeIgnoreFile(gitignorePath, 'Imported .gitignore patterns'),
-]);
+  includeIgnoreFile(gitignorePath, 'Imported .gitignore patterns')
+])

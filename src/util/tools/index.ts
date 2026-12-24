@@ -1,2 +1,2 @@
-export * from './IsDev.js';
-export * from './RandomID.js';
+export * from './IsDev.js'
+export * from './RandomID.js'

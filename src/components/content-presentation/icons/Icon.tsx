@@ -1,8 +1,8 @@
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, type FC } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type FC } from 'react'
 
 export interface IconProps extends ComponentPropsWithoutRef<'svg'> {
-  title?: string;
+  title?: string
   modifier?:
     | 'arrow-left'
     | 'arrow-right'
@@ -11,12 +11,12 @@ export interface IconProps extends ComponentPropsWithoutRef<'svg'> {
     | 'cross'
     | 'search'
     | 'tick'
-    | 'user';
+    | 'user'
 
   /**
    * @deprecated Use `modifier` instead.
    */
-  iconType?: IconProps['modifier'];
+  iconType?: IconProps['modifier']
 }
 
 export const Icon: FC<IconProps> = ({
@@ -43,4 +43,4 @@ export const Icon: FC<IconProps> = ({
   >
     {children}
   </svg>
-);
+)

@@ -1,8 +1,8 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { Fieldset } from '#components/form-elements/fieldset/index.js';
-import { TextInput } from '#components/form-elements/text-input/index.js';
+import { Fieldset } from '#components/form-elements/fieldset/index.js'
+import { TextInput } from '#components/form-elements/text-input/index.js'
 
 const meta: Meta<typeof Fieldset> = {
   title: 'Form Elements/Fieldset',
@@ -16,13 +16,13 @@ const meta: Meta<typeof Fieldset> = {
           manual](https://service-manual.nhs.uk/design-system/components/fieldset) for guidance,
           examples and options.
         </Markdown>
-      ),
-    },
-  },
-};
+      )
+    }
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof Fieldset>;
+export default meta
+type Story = StoryObj<typeof Fieldset>
 
 export const Default: Story = {
   name: 'Fieldset default',
@@ -58,8 +58,8 @@ export const Default: Story = {
         className="nhsuk-input--width-10"
       />
     </Fieldset>
-  ),
-};
+  )
+}
 
 export const WithCustomLegendSizeS: Story = {
   name: 'Fieldset with size S legend',
@@ -69,8 +69,8 @@ export const WithCustomLegendSizeS: Story = {
         What is your address?
       </Fieldset.Legend>
     </Fieldset>
-  ),
-};
+  )
+}
 
 export const WithCustomLegendSizeM: Story = {
   name: 'Fieldset with size M legend',
@@ -80,8 +80,8 @@ export const WithCustomLegendSizeM: Story = {
         What is your address?
       </Fieldset.Legend>
     </Fieldset>
-  ),
-};
+  )
+}
 
 export const WithCustomLegendSizeL: Story = {
   name: 'Fieldset with size L legend',
@@ -91,8 +91,8 @@ export const WithCustomLegendSizeL: Story = {
         What is your address?
       </Fieldset.Legend>
     </Fieldset>
-  ),
-};
+  )
+}
 
 export const WithCustomLegendSizeXL: Story = {
   name: 'Fieldset with size XL legend',
@@ -102,5 +102,5 @@ export const WithCustomLegendSizeXL: Story = {
         What is your address?
       </Fieldset.Legend>
     </Fieldset>
-  ),
-};
+  )
+}

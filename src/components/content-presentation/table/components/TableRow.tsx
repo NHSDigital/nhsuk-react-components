@@ -1,34 +1,34 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
+import classNames from 'classnames'
 import {
   Children,
   type ComponentPropsWithoutRef,
   type FC,
   cloneElement,
   useContext,
-  useEffect,
-} from 'react';
+  useEffect
+} from 'react'
 
-import { TableContext } from '../TableContext.js';
-import { getHeadingsFromChildren, isTableCell } from '../TableHelpers.js';
-import { TableSection, TableSectionContext } from '../TableSectionContext.js';
+import { TableContext } from '../TableContext.js'
+import { getHeadingsFromChildren, isTableCell } from '../TableHelpers.js'
+import { TableSection, TableSectionContext } from '../TableSectionContext.js'
 
 export const TableRow: FC<ComponentPropsWithoutRef<'tr'>> = ({ children, className, ...rest }) => {
-  const section = useContext(TableSectionContext);
-  const { responsive, setHeadings } = useContext(TableContext);
+  const section = useContext(TableSectionContext)
+  const { responsive, setHeadings } = useContext(TableContext)
 
   useEffect(() => {
     if (responsive && section === TableSection.HEAD) {
-      setHeadings(getHeadingsFromChildren(children));
+      setHeadings(getHeadingsFromChildren(children))
     }
-  }, [children, responsive, section, setHeadings]);
+  }, [children, responsive, section, setHeadings])
 
   const tableCells = Children.map(children, (child, index) => {
     return section === TableSection.BODY && isTableCell(child)
       ? cloneElement(child, { index })
-      : child;
-  });
+      : child
+  })
 
   return (
     <tr
@@ -38,7 +38,7 @@ export const TableRow: FC<ComponentPropsWithoutRef<'tr'>> = ({ children, classNa
     >
       {tableCells}
     </tr>
-  );
-};
+  )
+}
 
-TableRow.displayName = 'Table.Row';
+TableRow.displayName = 'Table.Row'

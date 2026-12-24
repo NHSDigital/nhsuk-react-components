@@ -1,42 +1,42 @@
-import classNames from 'classnames';
-import { Children, type ComponentPropsWithoutRef, type ReactNode, forwardRef } from 'react';
+import classNames from 'classnames'
+import { Children, type ComponentPropsWithoutRef, type ReactNode, forwardRef } from 'react'
 
-import { childIsOfComponentType } from '#util/types/index.js';
+import { childIsOfComponentType } from '#util/types/index.js'
 
-import { BreadcrumbBack, BreadcrumbItem } from './components/index.js';
+import { BreadcrumbBack, BreadcrumbItem } from './components/index.js'
 
 export interface BreadcrumbProps extends ComponentPropsWithoutRef<'nav'> {
-  reverse?: boolean;
+  reverse?: boolean
 }
 
 const BreadcrumbComponent = forwardRef<HTMLElement, BreadcrumbProps>((props, forwardedRef) => {
-  const { children, className, 'aria-label': ariaLabel = 'Breadcrumb', reverse, ...rest } = props;
+  const { children, className, 'aria-label': ariaLabel = 'Breadcrumb', reverse, ...rest } = props
 
   // Split off any "Item" components
   const { ItemChildren, OtherChildren } = Children.toArray(children).reduce<{
-    ItemChildren: ReactNode[];
-    OtherChildren: ReactNode[];
+    ItemChildren: ReactNode[]
+    OtherChildren: ReactNode[]
   }>(
     (prev, child) => {
       if (childIsOfComponentType(child, BreadcrumbItem)) {
-        prev.ItemChildren.push(child);
+        prev.ItemChildren.push(child)
       } else {
-        prev.OtherChildren.push(child);
+        prev.OtherChildren.push(child)
       }
-      return prev;
+      return prev
     },
     {
       ItemChildren: [],
-      OtherChildren: [],
-    },
-  );
+      OtherChildren: []
+    }
+  )
 
   return (
     <nav
       className={classNames(
         'nhsuk-breadcrumb',
         { 'nhsuk-breadcrumb--reverse': reverse },
-        className,
+        className
       )}
       aria-label={ariaLabel}
       ref={forwardedRef}
@@ -45,12 +45,12 @@ const BreadcrumbComponent = forwardRef<HTMLElement, BreadcrumbProps>((props, for
       <ol className="nhsuk-breadcrumb__list">{ItemChildren}</ol>
       {OtherChildren}
     </nav>
-  );
-});
+  )
+})
 
-BreadcrumbComponent.displayName = 'Breadcrumb';
+BreadcrumbComponent.displayName = 'Breadcrumb'
 
 export const Breadcrumb = Object.assign(BreadcrumbComponent, {
   Item: BreadcrumbItem,
-  Back: BreadcrumbBack,
-});
+  Back: BreadcrumbBack
+})

@@ -1,8 +1,8 @@
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, type FC, type ReactElement } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type FC, type ReactElement } from 'react'
 
 export interface ErrorMessageProps extends ComponentPropsWithoutRef<'span'> {
-  visuallyHiddenText?: string | ReactElement;
+  visuallyHiddenText?: string | ReactElement
 }
 
 export const ErrorMessage: FC<ErrorMessageProps> = ({
@@ -12,7 +12,7 @@ export const ErrorMessage: FC<ErrorMessageProps> = ({
   ...rest
 }) => {
   if (!children) {
-    return null;
+    return null
   }
 
   return (
@@ -32,7 +32,7 @@ export const ErrorMessage: FC<ErrorMessageProps> = ({
         <>{children}</>
       )}
     </span>
-  );
-};
+  )
+}
 
-ErrorMessage.displayName = 'ErrorMessage';
+ErrorMessage.displayName = 'ErrorMessage'

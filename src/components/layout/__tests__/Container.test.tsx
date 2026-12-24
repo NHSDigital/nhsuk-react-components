@@ -1,17 +1,17 @@
-import { render } from '@testing-library/react';
+import { render } from '@testing-library/react'
 
-import { Container } from '..';
+import { Container } from '..'
 
 describe('Container', () => {
   it('matches snapshot', () => {
-    const { container } = render(<Container />);
+    const { container } = render(<Container />)
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('adds fluid classes', () => {
-    const { container } = render(<Container fluid />);
+    const { container } = render(<Container fluid />)
 
-    expect(container.querySelector('.nhsuk-width-container-fluid')).toBeTruthy();
-  });
-});
+    expect(container.querySelector('.nhsuk-width-container-fluid')).toBeTruthy()
+  })
+})

@@ -1,7 +1,7 @@
-'use client';
+'use client'
 
-import { createContext } from 'react';
+import { createContext } from 'react'
 
-export type DoAndDontListType = 'do' | 'dont';
+export type DoAndDontListType = 'do' | 'dont'
 
-export const DoAndDontListContext = createContext<DoAndDontListType>('do');
+export const DoAndDontListContext = createContext<DoAndDontListType>('do')

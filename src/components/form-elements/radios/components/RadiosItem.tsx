@@ -1,6 +1,6 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
+import classNames from 'classnames'
 import {
   type ChangeEvent,
   type ComponentPropsWithRef,
@@ -9,23 +9,23 @@ import {
   forwardRef,
   useContext,
   useEffect,
-  useState,
-} from 'react';
+  useState
+} from 'react'
 
-import { HintText } from '#components/form-elements/hint-text/index.js';
-import { Label } from '#components/form-elements/label/index.js';
-import { type ComponentPropsWithDataAttributes, type FormElementProps } from '#util/types/index.js';
+import { HintText } from '#components/form-elements/hint-text/index.js'
+import { Label } from '#components/form-elements/label/index.js'
+import { type ComponentPropsWithDataAttributes, type FormElementProps } from '#util/types/index.js'
 
-import { type IRadiosContext, RadiosContext } from '../RadiosContext.js';
+import { type IRadiosContext, RadiosContext } from '../RadiosContext.js'
 
 export interface RadiosItemElementProps extends ComponentPropsWithoutRef<'input'> {
-  conditional?: ReactNode;
-  forceShowConditional?: boolean;
-  conditionalProps?: ComponentPropsWithRef<'div'>;
+  conditional?: ReactNode
+  forceShowConditional?: boolean
+  conditionalProps?: ComponentPropsWithRef<'div'>
 }
 
 export type RadiosItemProps = RadiosItemElementProps &
-  Omit<FormElementProps, 'fieldsetProps' | 'label' | 'legend' | 'legendProps'>;
+  Omit<FormElementProps, 'fieldsetProps' | 'label' | 'legend' | 'legendProps'>
 
 export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, forwardedRef) => {
   const {
@@ -42,40 +42,40 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
     defaultChecked,
     onChange,
     ...rest
-  } = props;
+  } = props
 
   const {
     name,
     getRadioId,
     leaseReference,
     unleaseReference,
-    handleChange: ctxHandleChange,
-  } = useContext<IRadiosContext>(RadiosContext);
+    handleChange: ctxHandleChange
+  } = useContext<IRadiosContext>(RadiosContext)
 
-  const [radioReference] = useState<string>(leaseReference());
-  const inputID = id || getRadioId(radioReference);
+  const [radioReference] = useState<string>(leaseReference())
+  const inputID = id || getRadioId(radioReference)
 
-  const { className: labelClassName, ...restLabelProps } = labelProps || {};
-  const { className: hintClassName, ...restHintProps } = hintProps || {};
-  const { className: conditionalClassName, ...restConditionalProps } = conditionalProps || {};
+  const { className: labelClassName, ...restLabelProps } = labelProps || {}
+  const { className: hintClassName, ...restHintProps } = hintProps || {}
+  const { className: conditionalClassName, ...restConditionalProps } = conditionalProps || {}
 
   const isChecked =
     // 1. Radio is checked via props
     !!(checked || defaultChecked) ||
     // 2. Radio should be checked (to show conditional)
-    forceShowConditional;
+    forceShowConditional
 
-  useEffect(() => () => unleaseReference(radioReference));
+  useEffect(() => () => unleaseReference(radioReference))
 
-  const inputProps: ComponentPropsWithDataAttributes<'input'> = rest;
+  const inputProps: ComponentPropsWithDataAttributes<'input'> = rest
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     if (onChange) {
-      onChange(e);
+      onChange(e)
     }
 
-    ctxHandleChange(e);
-  };
+    ctxHandleChange(e)
+  }
 
   return (
     <>
@@ -114,7 +114,7 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
           className={classNames(
             'nhsuk-radios__conditional',
             { 'nhsuk-radios__conditional--hidden': !isChecked },
-            conditionalClassName,
+            conditionalClassName
           )}
           id={`${inputID}--conditional`}
           {...restConditionalProps}
@@ -123,7 +123,7 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
         </div>
       )}
     </>
-  );
-});
+  )
+})
 
-RadiosItem.displayName = 'Radios.Item';
+RadiosItem.displayName = 'Radios.Item'

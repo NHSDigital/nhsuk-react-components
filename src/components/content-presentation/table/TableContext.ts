@@ -1,17 +1,17 @@
-'use client';
+'use client'
 
-import { type ReactNode, createContext } from 'react';
+import { type ReactNode, createContext } from 'react'
 
 export interface ITableContext {
-  firstCellIsHeader: boolean;
-  headings: ReactNode[];
-  responsive: boolean;
-  setHeadings(headings: ReactNode[]): void;
+  firstCellIsHeader: boolean
+  headings: ReactNode[]
+  responsive: boolean
+  setHeadings(headings: ReactNode[]): void
 }
 
 export const TableContext = createContext<ITableContext>({
   firstCellIsHeader: false,
   headings: [],
   responsive: false,
-  setHeadings: () => {},
-});
+  setHeadings: () => {}
+})

@@ -1,12 +1,12 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { SummaryList } from '#components/content-presentation/summary-list/index.js';
-import { Tag } from '#components/content-presentation/tag/index.js';
-import { Button } from '#components/form-elements/button/index.js';
-import { ActionLink } from '#components/navigation/action-link/index.js';
-import { Card } from '#components/navigation/card/index.js';
-import { BodyText, Heading } from '#components/typography/index.js';
+import { SummaryList } from '#components/content-presentation/summary-list/index.js'
+import { Tag } from '#components/content-presentation/tag/index.js'
+import { Button } from '#components/form-elements/button/index.js'
+import { ActionLink } from '#components/navigation/action-link/index.js'
+import { Card } from '#components/navigation/card/index.js'
+import { BodyText, Heading } from '#components/typography/index.js'
 
 const meta: Meta<typeof Card> = {
   title: 'Navigation/Card',
@@ -19,8 +19,8 @@ const meta: Meta<typeof Card> = {
           NHS digital service manual](https://service-manual.nhs.uk/design-system/components/card)
           for guidance, examples and options.
         </Markdown>
-      ),
-    },
+      )
+    }
   },
   argTypes: {
     cardType: {
@@ -30,17 +30,17 @@ const meta: Meta<typeof Card> = {
           'undefined': 'Not set',
           'non-urgent': 'Non-urgent',
           'urgent': 'Urgent',
-          'emergency': 'Emergency',
-        },
+          'emergency': 'Emergency'
+        }
       },
-      options: [undefined, 'non-urgent', 'urgent', 'emergency'],
-    },
-  },
-};
+      options: [undefined, 'non-urgent', 'urgent', 'emergency']
+    }
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof Card>;
-type StoryGroup = StoryObj<typeof Card.GroupItem>;
+export default meta
+type Story = StoryObj<typeof Card>
+type StoryGroup = StoryObj<typeof Card.GroupItem>
 
 export const Default: Story = {
   name: 'Basic card default',
@@ -51,8 +51,8 @@ export const Default: Story = {
         Go to <a href="#/stories">111.nhs.uk</a> or <a href="#/stories">call 111</a>
       </Card.Description>
     </Card>
-  ),
-};
+  )
+}
 
 export const WithCustomHTML: Story = {
   name: 'Basic card with custom HTML',
@@ -68,8 +68,8 @@ export const WithCustomHTML: Story = {
       </BodyText>
       <BodyText>For a life-threatening emergency call 999.</BodyText>
     </Card>
-  ),
-};
+  )
+}
 
 export const WithHeadingLink: Story = {
   name: 'Basic card with heading link',
@@ -82,8 +82,8 @@ export const WithHeadingLink: Story = {
         A quick guide for people who have care and support needs and their carers
       </Card.Description>
     </Card>
-  ),
-};
+  )
+}
 
 export const WithoutHeading: Story = {
   name: 'Basic card without heading',
@@ -93,8 +93,8 @@ export const WithoutHeading: Story = {
         A quick guide for people who have care and support needs and their carers
       </Card.Description>
     </Card>
-  ),
-};
+  )
+}
 
 export const WithSummaryList: Story = {
   name: 'Basic card with summary list',
@@ -112,8 +112,8 @@ export const WithSummaryList: Story = {
         </SummaryList.Row>
       </SummaryList>
     </Card>
-  ),
-};
+  )
+}
 
 export const WithSummaryListAndActions: Story = {
   name: 'Basic card with summary list and actions',
@@ -133,8 +133,8 @@ export const WithSummaryListAndActions: Story = {
         </SummaryList.Row>
       </SummaryList>
     </Card>
-  ),
-};
+  )
+}
 
 export const WithSummaryListAndButton: Story = {
   name: 'Basic card with summary list and button',
@@ -155,8 +155,8 @@ export const WithSummaryListAndButton: Story = {
         Add role
       </Button>
     </Card>
-  ),
-};
+  )
+}
 
 export const WithSummaryListAndHeadingLink: Story = {
   name: 'Basic card with summary list and heading link',
@@ -176,8 +176,8 @@ export const WithSummaryListAndHeadingLink: Story = {
         </SummaryList.Row>
       </SummaryList>
     </Card>
-  ),
-};
+  )
+}
 
 export const WithSummaryLists: Story = {
   name: 'Basic card with summary lists',
@@ -205,13 +205,13 @@ export const WithSummaryLists: Story = {
         </SummaryList.Row>
       </SummaryList>
     </Card>
-  ),
-};
+  )
+}
 
 export const ClickableCard: Story = {
   name: 'Clickable card',
   args: {
-    clickable: true,
+    clickable: true
   },
   render: (args) => (
     <Card {...args}>
@@ -222,13 +222,13 @@ export const ClickableCard: Story = {
         A quick guide for people who have care and support needs and their carers
       </Card.Description>
     </Card>
-  ),
-};
+  )
+}
 
 export const NonUrgentCard: Story = {
   name: 'Non-urgent card',
   args: {
-    cardType: 'non-urgent',
+    cardType: 'non-urgent'
   },
   render: (args) => (
     <Card {...args}>
@@ -246,13 +246,13 @@ export const NonUrgentCard: Story = {
         special appointment time if other patients are at risk.
       </p>
     </Card>
-  ),
-};
+  )
+}
 
 export const UrgentCard: Story = {
   name: 'Urgent card',
   args: {
-    cardType: 'urgent',
+    cardType: 'urgent'
   },
   render: (args) => (
     <Card {...args}>
@@ -271,13 +271,13 @@ export const UrgentCard: Story = {
         take it within 24 hours of the spots coming out.
       </p>
     </Card>
-  ),
-};
+  )
+}
 
 export const EmergencyCard: Story = {
   name: 'Emergency card',
   args: {
-    cardType: 'emergency',
+    cardType: 'emergency'
   },
   render: (args) => (
     <Card {...args}>
@@ -292,13 +292,13 @@ export const EmergencyCard: Story = {
         hospital.
       </p>
     </Card>
-  ),
-};
+  )
+}
 
 export const EmergencyCardWithActionLink: Story = {
   name: 'Emergency card with action link',
   args: {
-    cardType: 'emergency',
+    cardType: 'emergency'
   },
   render: (args) => (
     <Card {...args}>
@@ -317,13 +317,13 @@ export const EmergencyCardWithActionLink: Story = {
         Find your nearest A&E
       </ActionLink>
     </Card>
-  ),
-};
+  )
+}
 
 export const CardWithImage: Story = {
   name: 'Basic card with image',
   args: {
-    clickable: true,
+    clickable: true
   },
   render: (args) => (
     <Card {...args}>
@@ -338,16 +338,16 @@ export const CardWithImage: Story = {
         Programmes, workouts and tips to get you moving and improve your fitness and wellbeing
       </Card.Description>
     </Card>
-  ),
-};
+  )
+}
 
 export const CardWithImageAndCustomHTML: Story = {
   name: 'Basic card with image and custom HTML',
   args: {
-    clickable: true,
+    clickable: true
   },
   parameters: {
-    width: 'one-half',
+    width: 'one-half'
   },
   render: (args) => (
     <Card {...args}>
@@ -371,16 +371,16 @@ export const CardWithImageAndCustomHTML: Story = {
         benefits of prototyping in code and how digital teams in the NHS can get started using it.
       </Card.Description>
     </Card>
-  ),
-};
+  )
+}
 
 export const TopTask: Story = {
   name: 'Top task',
   args: {
-    clickable: true,
+    clickable: true
   },
   parameters: {
-    width: 'one-third',
+    width: 'one-third'
   },
   render: (args) => (
     <Card {...args}>
@@ -388,26 +388,26 @@ export const TopTask: Story = {
         <Card.Link href="#">Order a repeat prescription</Card.Link>
       </Card.Heading>
     </Card>
-  ),
-};
+  )
+}
 
 export const FeatureCard: Story = {
   name: 'Feature card',
   args: {
-    feature: true,
+    feature: true
   },
   render: (args) => (
     <Card {...args}>
       <Card.Heading size="m">Feature card heading</Card.Heading>
       <Card.Description>Feature card description</Card.Description>
     </Card>
-  ),
-};
+  )
+}
 
 export const FeatureCardWithNestedCardAndSummaryList: Story = {
   name: 'Feature card with nested card and summary list',
   args: {
-    feature: true,
+    feature: true
   },
   render: (args) => (
     <Card {...args}>
@@ -444,13 +444,13 @@ export const FeatureCardWithNestedCardAndSummaryList: Story = {
         </SummaryList>
       </Card>
     </Card>
-  ),
-};
+  )
+}
 
 export const FeatureCardWithAZContent: Story = {
   name: 'Feature card with A to Z content',
   args: {
-    feature: true,
+    feature: true
   },
   render: (args) => (
     <Card {...args}>
@@ -469,14 +469,14 @@ export const FeatureCardWithAZContent: Story = {
         </li>
       </ul>
     </Card>
-  ),
-};
+  )
+}
 
 export const PrimaryCardWithChevron: Story = {
   name: 'Primary card (with chevron)',
   args: {
     primary: true,
-    clickable: true,
+    clickable: true
   },
   render: (args) => (
     <Card {...args}>
@@ -484,14 +484,14 @@ export const PrimaryCardWithChevron: Story = {
         <Card.Link href="#">Breast screening</Card.Link>
       </Card.Heading>
     </Card>
-  ),
-};
+  )
+}
 
 export const PrimaryCardWithChevronAndDescription: Story = {
   name: 'Primary card (with chevron and description)',
   args: {
     primary: true,
-    clickable: true,
+    clickable: true
   },
   render: (args) => (
     <Card {...args}>
@@ -502,14 +502,14 @@ export const PrimaryCardWithChevronAndDescription: Story = {
         A quick guide for people who have care and support needs and their carers
       </Card.Description>
     </Card>
-  ),
-};
+  )
+}
 
 export const SecondaryCard: Story = {
   name: 'Secondary card',
   args: {
     secondary: true,
-    clickable: true,
+    clickable: true
   },
   render: (args) => (
     <Card {...args}>
@@ -520,13 +520,13 @@ export const SecondaryCard: Story = {
         Services the NHS provides if you need urgent or emergency medical help
       </Card.Description>
     </Card>
-  ),
-};
+  )
+}
 
 export const SecondaryNonClickableWithCustomHTML: Story = {
   name: 'Secondary non-clickable card with custom HTML',
   args: {
-    secondary: true,
+    secondary: true
   },
   render: (args) => (
     <Card {...args}>
@@ -541,8 +541,8 @@ export const SecondaryNonClickableWithCustomHTML: Story = {
         in code and how digital teams in the NHS can get started using it.
       </Card.Description>
     </Card>
-  ),
-};
+  )
+}
 
 export const CardGroup: StoryGroup = {
   name: 'Basic card group',
@@ -550,8 +550,8 @@ export const CardGroup: StoryGroup = {
   argTypes: {
     width: {
       control: 'radio',
-      options: ['one-half', 'one-third', 'one-quarter'],
-    },
+      options: ['one-half', 'one-third', 'one-quarter']
+    }
   },
   render: (args) => (
     <Card.Group>
@@ -596,5 +596,5 @@ export const CardGroup: StoryGroup = {
         </Card>
       </Card.GroupItem>
     </Card.Group>
-  ),
-};
+  )
+}

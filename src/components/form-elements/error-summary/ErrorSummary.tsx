@@ -1,7 +1,7 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
-import { type ErrorSummary as ErrorSummaryModule } from 'nhsuk-frontend';
+import classNames from 'classnames'
+import { type ErrorSummary as ErrorSummaryModule } from 'nhsuk-frontend'
 import {
   Children,
   type ComponentPropsWithoutRef,
@@ -9,46 +9,46 @@ import {
   useEffect,
   useImperativeHandle,
   useRef,
-  useState,
-} from 'react';
+  useState
+} from 'react'
 
-import { childIsOfComponentType } from '#util/types/TypeGuards.js';
+import { childIsOfComponentType } from '#util/types/TypeGuards.js'
 
-import { ErrorSummaryList, ErrorSummaryListItem, ErrorSummaryTitle } from './components/index.js';
+import { ErrorSummaryList, ErrorSummaryListItem, ErrorSummaryTitle } from './components/index.js'
 
 export interface ErrorSummaryProps extends ComponentPropsWithoutRef<'div'> {
-  disableAutoFocus?: boolean;
+  disableAutoFocus?: boolean
 }
 
 const ErrorSummaryComponent = forwardRef<HTMLDivElement, ErrorSummaryProps>(
   ({ children, className, disableAutoFocus, ...rest }, forwardedRef) => {
-    const moduleRef = useRef<HTMLDivElement>(null);
-    const importRef = useRef<Promise<ErrorSummaryModule | void>>(null);
-    const [instanceError, setInstanceError] = useState<Error>();
-    const [instance, setInstance] = useState<ErrorSummaryModule>();
+    const moduleRef = useRef<HTMLDivElement>(null)
+    const importRef = useRef<Promise<ErrorSummaryModule | void>>(null)
+    const [instanceError, setInstanceError] = useState<Error>()
+    const [instance, setInstance] = useState<ErrorSummaryModule>()
 
-    useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef]);
+    useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
 
     useEffect(() => {
       if (!moduleRef.current || importRef.current || instance) {
-        return;
+        return
       }
 
       importRef.current = import('nhsuk-frontend')
         .then(({ ErrorSummary }) => setInstance(new ErrorSummary(moduleRef.current)))
-        .catch(setInstanceError);
-    }, [moduleRef, importRef, instance]);
+        .catch(setInstanceError)
+    }, [moduleRef, importRef, instance])
 
-    const items = Children.toArray(children);
+    const items = Children.toArray(children)
 
     const title = items.find((child) =>
-      childIsOfComponentType(child, ErrorSummaryTitle, { className: 'nhsuk-error-summary__title' }),
-    );
+      childIsOfComponentType(child, ErrorSummaryTitle, { className: 'nhsuk-error-summary__title' })
+    )
 
-    const bodyItems = items.filter((child) => child !== title);
+    const bodyItems = items.filter((child) => child !== title)
 
     if (instanceError) {
-      throw instanceError;
+      throw instanceError
     }
 
     return (
@@ -66,14 +66,14 @@ const ErrorSummaryComponent = forwardRef<HTMLDivElement, ErrorSummaryProps>(
           <div className="nhsuk-error-summary__body">{bodyItems}</div>
         </div>
       </div>
-    );
-  },
-);
+    )
+  }
+)
 
-ErrorSummaryComponent.displayName = 'ErrorSummary';
+ErrorSummaryComponent.displayName = 'ErrorSummary'
 
 export const ErrorSummary = Object.assign(ErrorSummaryComponent, {
   Title: ErrorSummaryTitle,
   List: ErrorSummaryList,
-  ListItem: ErrorSummaryListItem,
-});
+  ListItem: ErrorSummaryListItem
+})

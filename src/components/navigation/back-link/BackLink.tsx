@@ -1,11 +1,11 @@
-import classNames from 'classnames';
-import { type ReactElement, forwardRef } from 'react';
+import classNames from 'classnames'
+import { type ReactElement, forwardRef } from 'react'
 
-import { type AsElementLink } from '#util/types/LinkTypes.js';
+import { type AsElementLink } from '#util/types/LinkTypes.js'
 
 export interface BackLinkProps extends AsElementLink<HTMLAnchorElement> {
-  reverse?: boolean;
-  visuallyHiddenText?: string | ReactElement;
+  reverse?: boolean
+  visuallyHiddenText?: string | ReactElement
 }
 
 export const BackLink = forwardRef<HTMLAnchorElement, BackLinkProps>((props, forwardedRef) => {
@@ -16,7 +16,7 @@ export const BackLink = forwardRef<HTMLAnchorElement, BackLinkProps>((props, for
     visuallyHiddenText,
     asElement: Element = 'a',
     ...rest
-  } = props;
+  } = props
 
   return (
     <Element
@@ -39,7 +39,7 @@ export const BackLink = forwardRef<HTMLAnchorElement, BackLinkProps>((props, for
         <>{children}</>
       )}
     </Element>
-  );
-});
+  )
+})
 
-BackLink.displayName = 'BackLink';
+BackLink.displayName = 'BackLink'

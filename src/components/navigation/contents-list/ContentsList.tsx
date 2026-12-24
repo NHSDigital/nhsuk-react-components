@@ -1,18 +1,18 @@
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, type ReactElement, forwardRef } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type ReactElement, forwardRef } from 'react'
 
-import { type AsElementLink } from '#util/types/LinkTypes.js';
+import { type AsElementLink } from '#util/types/LinkTypes.js'
 
 export interface ContentsListItemLinkProps extends AsElementLink<HTMLAnchorElement> {
-  current?: false;
+  current?: false
 }
 
 export interface ContentsListItemSpanProps extends ComponentPropsWithoutRef<'span'> {
-  asElement?: never;
-  current: true;
+  asElement?: never
+  current: true
 }
 
-export type ContentsListItemProps = ContentsListItemLinkProps | ContentsListItemSpanProps;
+export type ContentsListItemProps = ContentsListItemLinkProps | ContentsListItemSpanProps
 
 export const ContentsListItem = forwardRef<HTMLAnchorElement, ContentsListItemProps>(
   ({ className, current, asElement: Element = 'a', ...rest }, forwardedRef) => {
@@ -27,12 +27,12 @@ export const ContentsListItem = forwardRef<HTMLAnchorElement, ContentsListItemPr
           <Element className="nhsuk-contents-list__link" ref={forwardedRef} {...rest} />
         )}
       </li>
-    );
-  },
-);
+    )
+  }
+)
 
 export interface ContentsListProps extends ComponentPropsWithoutRef<'div'> {
-  visuallyHiddenText?: string | ReactElement;
+  visuallyHiddenText?: string | ReactElement
 }
 
 const ContentsListComponent = forwardRef<HTMLElement, ContentsListProps>((props, forwardedRef) => {
@@ -42,7 +42,7 @@ const ContentsListComponent = forwardRef<HTMLElement, ContentsListProps>((props,
     'aria-label': ariaLabel = 'Pages in this guide',
     visuallyHiddenText = 'Contents',
     ...rest
-  } = props;
+  } = props
 
   return (
     <nav
@@ -55,12 +55,12 @@ const ContentsListComponent = forwardRef<HTMLElement, ContentsListProps>((props,
       <h2 className="nhsuk-u-visually-hidden">{visuallyHiddenText}</h2>
       <ol className="nhsuk-contents-list__list">{children}</ol>
     </nav>
-  );
-});
+  )
+})
 
-ContentsListComponent.displayName = 'ContentsList';
-ContentsListItem.displayName = 'ContentsList.Item';
+ContentsListComponent.displayName = 'ContentsList'
+ContentsListItem.displayName = 'ContentsList.Item'
 
 export const ContentsList = Object.assign(ContentsListComponent, {
-  Item: ContentsListItem,
-});
+  Item: ContentsListItem
+})

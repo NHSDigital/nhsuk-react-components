@@ -1,13 +1,13 @@
-import { createRef } from 'react';
+import { createRef } from 'react'
 
-import { renderClient, renderServer } from '#util/components';
+import { renderClient, renderServer } from '#util/components'
 
-import { Select } from '..';
+import { Select } from '..'
 
 describe('Select', () => {
   afterEach(() => {
-    jest.restoreAllMocks();
-  });
+    jest.restoreAllMocks()
+  })
 
   it('matches snapshot', async () => {
     const { container } = await renderClient(
@@ -15,11 +15,11 @@ describe('Select', () => {
         <Select.Option value="1">Option 1</Select.Option>
         <Select.Option value="2">Option 2</Select.Option>
       </Select>,
-      { className: 'nhsuk-select' },
-    );
+      { className: 'nhsuk-select' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot (via server)', async () => {
     const { container, element } = await renderServer(
@@ -27,38 +27,38 @@ describe('Select', () => {
         <Select.Option value="1">Option 1</Select.Option>
         <Select.Option value="2">Option 2</Select.Option>
       </Select>,
-      { className: 'nhsuk-select' },
-    );
+      { className: 'nhsuk-select' }
+    )
 
-    expect(container).toMatchSnapshot('server');
+    expect(container).toMatchSnapshot('server')
 
     await renderClient(element, {
       className: 'nhsuk-select',
       hydrate: true,
-      container,
-    });
+      container
+    })
 
-    expect(container).toMatchSnapshot('client');
-  });
+    expect(container).toMatchSnapshot('client')
+  })
 
   it('forwards refs', async () => {
-    const groupRef = createRef<HTMLDivElement>();
-    const fieldRef = createRef<HTMLSelectElement>();
+    const groupRef = createRef<HTMLDivElement>()
+    const fieldRef = createRef<HTMLSelectElement>()
 
     const { container } = await renderClient(
       <Select formGroupProps={{ ref: groupRef }} ref={fieldRef} />,
-      { className: 'nhsuk-select' },
-    );
+      { className: 'nhsuk-select' }
+    )
 
-    const groupEl = container.querySelector('div');
-    const selectEl = container.querySelector('select');
+    const groupEl = container.querySelector('div')
+    const selectEl = container.querySelector('select')
 
-    expect(groupRef.current).toBe(groupEl);
-    expect(groupRef.current).toHaveClass('nhsuk-form-group');
+    expect(groupRef.current).toBe(groupEl)
+    expect(groupRef.current).toHaveClass('nhsuk-form-group')
 
-    expect(fieldRef.current).toBe(selectEl);
-    expect(fieldRef.current).toHaveClass('nhsuk-select');
-  });
+    expect(fieldRef.current).toBe(selectEl)
+    expect(fieldRef.current).toHaveClass('nhsuk-select')
+  })
 
   it('sets the error class when error message is provided', async () => {
     const { modules } = await renderClient(
@@ -66,31 +66,31 @@ describe('Select', () => {
         <Select error={undefined} />
         <Select error={'Select a location'} />
       </>,
-      { className: 'nhsuk-select' },
-    );
+      { className: 'nhsuk-select' }
+    )
 
-    const [selectEl1, selectEl2] = modules;
+    const [selectEl1, selectEl2] = modules
 
-    expect(selectEl1).not.toHaveClass('nhsuk-select--error');
-    expect(selectEl2).toHaveClass('nhsuk-select--error');
-  });
+    expect(selectEl1).not.toHaveClass('nhsuk-select--error')
+    expect(selectEl2).toHaveClass('nhsuk-select--error')
+  })
 
   it('should handle DOM events where ref exists', async () => {
-    const ref = createRef<HTMLSelectElement>();
-    const mock = jest.fn();
+    const ref = createRef<HTMLSelectElement>()
+    const mock = jest.fn()
 
     const handleClick = () => {
-      if (!ref.current) return;
-      mock();
-    };
+      if (!ref.current) return
+      mock()
+    }
 
     const { modules } = await renderClient(<Select onClick={handleClick} ref={ref} />, {
-      className: 'nhsuk-select',
-    });
+      className: 'nhsuk-select'
+    })
 
-    const [selectEl] = modules;
-    selectEl.click();
+    const [selectEl] = modules
+    selectEl.click()
 
-    expect(mock).toHaveBeenCalledTimes(1);
-  });
-});
+    expect(mock).toHaveBeenCalledTimes(1)
+  })
+})

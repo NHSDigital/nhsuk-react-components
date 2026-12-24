@@ -1,2 +1,2 @@
-export * from './components/index.js';
-export * from './Panel.js';
+export * from './components/index.js'
+export * from './Panel.js'

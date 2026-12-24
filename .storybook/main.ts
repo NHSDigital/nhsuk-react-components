@@ -1,13 +1,13 @@
-import { type StorybookConfig } from '@storybook/react-vite';
-import preserveDirectives from 'rollup-preserve-directives';
-import { type InlineConfig, mergeConfig } from 'vite';
-import tsConfigPaths from 'vite-tsconfig-paths';
+import { type StorybookConfig } from '@storybook/react-vite'
+import preserveDirectives from 'rollup-preserve-directives'
+import { type InlineConfig, mergeConfig } from 'vite'
+import tsConfigPaths from 'vite-tsconfig-paths'
 
 const config: StorybookConfig = {
   addons: ['@storybook/addon-docs'],
   features: {
     actions: false,
-    interactions: false,
+    interactions: false
   },
   framework: '@storybook/react-vite',
 
@@ -18,23 +18,23 @@ const config: StorybookConfig = {
     return mergeConfig(config, {
       build: {
         rollupOptions: {
-          plugins: [preserveDirectives()],
-        },
+          plugins: [preserveDirectives()]
+        }
       },
       css: {
         preprocessorOptions: {
           scss: {
             quietDeps: true,
-            loadPaths: ['node_modules'],
-          },
-        },
+            loadPaths: ['node_modules']
+          }
+        }
       },
       esbuild: {
-        jsx: 'automatic',
+        jsx: 'automatic'
       },
-      plugins: [tsConfigPaths()],
-    } satisfies InlineConfig);
-  },
-};
+      plugins: [tsConfigPaths()]
+    } satisfies InlineConfig)
+  }
+}
 
-export default config;
+export default config

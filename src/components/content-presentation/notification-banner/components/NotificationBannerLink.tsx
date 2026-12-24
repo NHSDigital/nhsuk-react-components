@@ -1,9 +1,9 @@
-import classNames from 'classnames';
-import { forwardRef } from 'react';
+import classNames from 'classnames'
+import { forwardRef } from 'react'
 
-import { type AsElementLink } from '#util/types/index.js';
+import { type AsElementLink } from '#util/types/index.js'
 
-export type NotificationBannerLinkProps = AsElementLink<HTMLAnchorElement>;
+export type NotificationBannerLinkProps = AsElementLink<HTMLAnchorElement>
 
 export const NotificationBannerLink = forwardRef<HTMLAnchorElement, NotificationBannerLinkProps>(
   ({ children, className, asElement: Element = 'a', ...rest }, forwardedRef) => (
@@ -14,7 +14,7 @@ export const NotificationBannerLink = forwardRef<HTMLAnchorElement, Notification
     >
       {children}
     </Element>
-  ),
-);
+  )
+)
 
-NotificationBannerLink.displayName = 'NotificationBanner.Link';
+NotificationBannerLink.displayName = 'NotificationBanner.Link'

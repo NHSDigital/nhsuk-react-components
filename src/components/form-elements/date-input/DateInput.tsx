@@ -1,6 +1,6 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
+import classNames from 'classnames'
 import {
   type ChangeEvent,
   type ComponentPropsWithoutRef,
@@ -8,76 +8,76 @@ import {
   forwardRef,
   useImperativeHandle,
   useRef,
-  useState,
-} from 'react';
+  useState
+} from 'react'
 
-import { FormGroup } from '#components/utils/index.js';
-import { type FormElementProps } from '#util/types/FormTypes.js';
+import { FormGroup } from '#components/utils/index.js'
+import { type FormElementProps } from '#util/types/FormTypes.js'
 
-import { DateInputContext, type IDateInputContext } from './DateInputContext.js';
-import { DateInputDay, DateInputMonth, DateInputYear } from './components/index.js';
+import { DateInputContext, type IDateInputContext } from './DateInputContext.js'
+import { DateInputDay, DateInputMonth, DateInputYear } from './components/index.js'
 
 export interface DateInputValue {
-  day: string;
-  month: string;
-  year: string;
+  day: string
+  month: string
+  year: string
 }
 
 export interface DateInputChangeEvent extends Omit<
   ChangeEvent<DateInputElement>,
   'target' | 'currentTarget'
 > {
-  target: DateInputElement;
-  currentTarget: DateInputElement;
+  target: DateInputElement
+  currentTarget: DateInputElement
 }
 
 export interface DateInputElement extends Omit<HTMLInputElement, 'value' | 'onChange'> {
-  value?: Partial<DateInputValue>;
-  onChange?: EventHandler<DateInputChangeEvent>;
+  value?: Partial<DateInputValue>
+  onChange?: EventHandler<DateInputChangeEvent>
 }
 
 export interface DateInputElementProps extends Omit<
   ComponentPropsWithoutRef<'div'>,
   'defaultValue' | 'onChange'
 > {
-  value?: Partial<DateInputValue>;
-  defaultValue?: Partial<DateInputValue>;
-  onChange?: EventHandler<DateInputChangeEvent>;
+  value?: Partial<DateInputValue>
+  defaultValue?: Partial<DateInputValue>
+  onChange?: EventHandler<DateInputChangeEvent>
 }
 
-export type DateInputProps = DateInputElementProps & Omit<FormElementProps, 'label' | 'labelProps'>;
+export type DateInputProps = DateInputElementProps & Omit<FormElementProps, 'label' | 'labelProps'>
 
-export type DateInputType = 'day' | 'month' | 'year';
+export type DateInputType = 'day' | 'month' | 'year'
 
 const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
   ({ children, onChange, value, defaultValue, formGroupProps, ...rest }, forwardedRef) => {
-    const moduleRef = useRef<HTMLDivElement>(null);
+    const moduleRef = useRef<HTMLDivElement>(null)
 
-    useImperativeHandle(formGroupProps?.ref, () => moduleRef.current!, [moduleRef]);
+    useImperativeHandle(formGroupProps?.ref, () => moduleRef.current!, [moduleRef])
 
     const [internalDate, setInternalDate] = useState<DateInputValue>({
       day: value?.day ?? '',
       month: value?.month ?? '',
-      year: value?.year ?? '',
-    });
+      year: value?.year ?? ''
+    })
 
     const handleChange = (inputType: DateInputType, event: ChangeEvent<HTMLInputElement>): void => {
-      event.stopPropagation();
+      event.stopPropagation()
 
       const newEventValue: DateInputValue = {
         ...internalDate,
-        [inputType]: event.target.value,
-      };
+        [inputType]: event.target.value
+      }
 
       const newEvent: ChangeEvent<DateInputElement> = {
         ...event,
         target: { ...event.target, value: newEventValue },
-        currentTarget: { ...event.currentTarget, value: newEventValue },
-      };
+        currentTarget: { ...event.currentTarget, value: newEventValue }
+      }
 
-      onChange?.(newEvent);
-      setInternalDate(newEventValue);
-    };
+      onChange?.(newEvent)
+      setInternalDate(newEventValue)
+    }
 
     return (
       <FormGroup<Omit<DateInputProps, 'value' | 'defaultValue'>, 'div'>
@@ -93,8 +93,8 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
             error,
             value,
             defaultValue,
-            handleChange,
-          };
+            handleChange
+          }
           return (
             <div
               className={classNames('nhsuk-date-input', className)}
@@ -112,17 +112,17 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
                 )}
               </DateInputContext.Provider>
             </div>
-          );
+          )
         }}
       </FormGroup>
-    );
-  },
-);
+    )
+  }
+)
 
-DateInputComponent.displayName = 'DateInput';
+DateInputComponent.displayName = 'DateInput'
 
 export const DateInput = Object.assign(DateInputComponent, {
   Day: DateInputDay,
   Month: DateInputMonth,
-  Year: DateInputYear,
-});
+  Year: DateInputYear
+})

@@ -1,8 +1,8 @@
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, forwardRef } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, forwardRef } from 'react'
 
 export interface ImagesProps extends ComponentPropsWithoutRef<'img'> {
-  caption?: string;
+  caption?: string
 }
 
 export const Images = forwardRef<HTMLElement, ImagesProps>(
@@ -11,7 +11,7 @@ export const Images = forwardRef<HTMLElement, ImagesProps>(
       <img className={classNames('nhsuk-image__img', className)} alt={alt} {...rest} />
       {caption ? <figcaption className="nhsuk-image__caption">{caption}</figcaption> : null}
     </figure>
-  ),
-);
+  )
+)
 
-Images.displayName = 'Images';
+Images.displayName = 'Images'

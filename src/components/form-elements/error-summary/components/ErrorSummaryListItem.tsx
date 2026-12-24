@@ -1,15 +1,15 @@
-import { forwardRef } from 'react';
+import { forwardRef } from 'react'
 
-import { type AsElementLink } from '#util/types/LinkTypes.js';
+import { type AsElementLink } from '#util/types/LinkTypes.js'
 
-type ErrorSummaryListItemProps = AsElementLink<HTMLAnchorElement>;
+type ErrorSummaryListItemProps = AsElementLink<HTMLAnchorElement>
 
 export const ErrorSummaryListItem = forwardRef<HTMLAnchorElement, ErrorSummaryListItemProps>(
   (props, forwardedRef) => {
-    const { children, asElement: Element = 'a', ...rest } = props;
+    const { children, asElement: Element = 'a', ...rest } = props
 
     if (!children) {
-      return null;
+      return null
     }
 
     return (
@@ -22,8 +22,8 @@ export const ErrorSummaryListItem = forwardRef<HTMLAnchorElement, ErrorSummaryLi
           <>{children}</>
         )}
       </li>
-    );
-  },
-);
+    )
+  }
+)
 
-ErrorSummaryListItem.displayName = 'ErrorSummary.ListItem';
+ErrorSummaryListItem.displayName = 'ErrorSummary.ListItem'

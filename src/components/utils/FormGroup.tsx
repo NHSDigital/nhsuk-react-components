@@ -1,6 +1,6 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
+import classNames from 'classnames'
 import {
   type ComponentPropsWithoutRef,
   type ElementType,
@@ -9,29 +9,29 @@ import {
   type ReactNode,
   useContext,
   useEffect,
-  useState,
-} from 'react';
+  useState
+} from 'react'
 
-import { ErrorMessage } from '#components/form-elements/error-message/index.js';
-import { Fieldset } from '#components/form-elements/fieldset/index.js';
-import { useFormContext } from '#components/form-elements/form/index.js';
-import { HintText } from '#components/form-elements/hint-text/index.js';
-import { Label } from '#components/form-elements/label/index.js';
-import { Legend } from '#components/form-elements/legend/index.js';
-import { generateRandomID } from '#util/tools/index.js';
-import { type FormElementProps, type FormElementRenderProps } from '#util/types/FormTypes.js';
+import { ErrorMessage } from '#components/form-elements/error-message/index.js'
+import { Fieldset } from '#components/form-elements/fieldset/index.js'
+import { useFormContext } from '#components/form-elements/form/index.js'
+import { HintText } from '#components/form-elements/hint-text/index.js'
+import { Label } from '#components/form-elements/label/index.js'
+import { Legend } from '#components/form-elements/legend/index.js'
+import { generateRandomID } from '#util/tools/index.js'
+import { type FormElementProps, type FormElementRenderProps } from '#util/types/FormTypes.js'
 
-import { FormGroupContext, type IFormGroupContext } from './FormGroupContext.js';
+import { FormGroupContext, type IFormGroupContext } from './FormGroupContext.js'
 
 export type FormGroupProps<
   P extends ComponentPropsWithoutRef<T>,
-  T extends ElementType,
+  T extends ElementType
 > = FormElementProps & {
   children:
     | ((props: FormElementRenderProps<P, T>) => ReactNode)
-    | ((props: FormElementRenderProps<P, T>) => ReactNode)[];
-  inputType?: 'input' | 'radios' | 'select' | 'checkboxes' | 'dateinput' | 'textarea';
-};
+    | ((props: FormElementRenderProps<P, T>) => ReactNode)[]
+  inputType?: 'input' | 'radios' | 'select' | 'checkboxes' | 'dateinput' | 'textarea'
+}
 
 export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends ElementType>({
   children,
@@ -51,58 +51,58 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
   name,
   ...rest
 }: FormGroupProps<P, T>): JSX.Element => {
-  const [generatedID] = useState<string>(generateRandomID(inputType));
-  const { registerComponent, passError } = useContext<IFormGroupContext>(FormGroupContext);
-  const { disableErrorFromComponents } = useFormContext();
+  const [generatedID] = useState<string>(generateRandomID(inputType))
+  const { registerComponent, passError } = useContext<IFormGroupContext>(FormGroupContext)
+  const { disableErrorFromComponents } = useFormContext()
 
   // Use `name` prop when `id` is missing, otherwise server-side rendered (SSR)
   // components will use different generated IDs after client-side hydration
   // https://react.dev/link/hydration-mismatch
-  const elementID = name && !id ? `${name}-${inputType}` : (id ?? generatedID);
+  const elementID = name && !id ? `${name}-${inputType}` : (id ?? generatedID)
 
-  const labelID = `${elementID}--label`;
-  const errorID = `${elementID}--error-message`;
-  const hintID = `${elementID}--hint`;
+  const labelID = `${elementID}--label`
+  const errorID = `${elementID}--error-message`
+  const hintID = `${elementID}--hint`
 
-  const hasFieldset = !!(legend || legendProps || fieldsetProps);
-  const hasError = !disableErrorFromComponents && !!error;
+  const hasFieldset = !!(legend || legendProps || fieldsetProps)
+  const hasError = !disableErrorFromComponents && !!error
 
   // Build list of IDs for aria-describedby
-  let { 'aria-describedby': ariaDescribedBy } = rest;
-  const ariaDescribedByIds = ariaDescribedBy ? [ariaDescribedBy] : [];
+  let { 'aria-describedby': ariaDescribedBy } = rest
+  const ariaDescribedByIds = ariaDescribedBy ? [ariaDescribedBy] : []
 
   // Add optional hint ID
   if (hint) {
-    ariaDescribedByIds.push(hintID);
+    ariaDescribedByIds.push(hintID)
   }
 
   // Add optional error ID
   if (hasError) {
-    ariaDescribedByIds.push(errorID);
+    ariaDescribedByIds.push(errorID)
   }
 
   // Update aria-describedby with new IDs
-  ariaDescribedBy = ariaDescribedByIds.join(' ') || undefined;
+  ariaDescribedBy = ariaDescribedByIds.join(' ') || undefined
 
-  const { beforeInput, afterInput, ...formGroupRest } = formGroupProps ?? {};
+  const { beforeInput, afterInput, ...formGroupRest } = formGroupProps ?? {}
 
   const childProps = {
     ...rest,
     error,
     'id': elementID,
     'name': name ?? elementID,
-    'aria-describedby': !hasFieldset ? ariaDescribedBy : undefined,
-  } as FormElementRenderProps<P, T>;
+    'aria-describedby': !hasFieldset ? ariaDescribedBy : undefined
+  } as FormElementRenderProps<P, T>
 
   useEffect(() => {
-    passError(elementID, disableErrorFromComponents ? false : Boolean(error));
-    return () => passError(elementID, false);
-  }, [disableErrorFromComponents, elementID, error, passError]);
+    passError(elementID, disableErrorFromComponents ? false : Boolean(error))
+    return () => passError(elementID, false)
+  }, [disableErrorFromComponents, elementID, error, passError])
 
   useEffect(() => {
-    registerComponent(elementID);
-    return () => registerComponent(elementID, true);
-  }, [elementID, registerComponent]);
+    registerComponent(elementID)
+    return () => registerComponent(elementID, true)
+  }, [elementID, registerComponent])
 
   const input = (
     <>
@@ -114,7 +114,7 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
         : children(childProps)}
       {afterInput}
     </>
-  );
+  )
 
   return (
     <div
@@ -122,7 +122,7 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
       className={classNames(
         'nhsuk-form-group',
         { 'nhsuk-form-group--error': hasError },
-        formGroupRest?.className,
+        formGroupRest?.className
       )}
     >
       {hasFieldset ? (
@@ -158,5 +158,5 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
         </>
       )}
     </div>
-  );
-};
+  )
+}

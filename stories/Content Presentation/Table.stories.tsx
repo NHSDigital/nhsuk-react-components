@@ -1,8 +1,8 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { Table } from '#components/content-presentation/table/index.js';
-import { Card } from '#components/navigation/card/index.js';
+import { Table } from '#components/content-presentation/table/index.js'
+import { Card } from '#components/navigation/card/index.js'
 
 const meta: Meta<typeof Table> = {
   title: 'Content Presentation/Table',
@@ -16,18 +16,18 @@ const meta: Meta<typeof Table> = {
           manual](https://service-manual.nhs.uk/design-system/components/table) for guidance,
           examples and options.
         </Markdown>
-      ),
-    },
-  },
-};
+      )
+    }
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof Table>;
+export default meta
+type Story = StoryObj<typeof Table>
 
 export const Default: Story = {
   name: 'Table default',
   args: {
-    caption: 'Skin symptoms and possible causes',
+    caption: 'Skin symptoms and possible causes'
   },
   render: (args) => (
     <Table {...args}>
@@ -52,13 +52,13 @@ export const Default: Story = {
         </Table.Row>
       </Table.Body>
     </Table>
-  ),
-};
+  )
+}
 
 export const AsACard: Story = {
   name: 'Table as a card',
   args: {
-    caption: 'Impetigo can look similar to other skin conditions',
+    caption: 'Impetigo can look similar to other skin conditions'
   },
   render: (args) => (
     <Card feature>
@@ -86,14 +86,14 @@ export const AsACard: Story = {
         </Table.Body>
       </Table>
     </Card>
-  ),
-};
+  )
+}
 
 export const Responsive: Story = {
   name: 'Table responsive',
   args: {
     caption: 'Ibuprofen syrup dosages for children',
-    responsive: true,
+    responsive: true
   },
   render: (args) => (
     <Table {...args}>
@@ -122,13 +122,13 @@ export const Responsive: Story = {
         </Table.Row>
       </Table.Body>
     </Table>
-  ),
-};
+  )
+}
 
 export const WithCustomHTML: Story = {
   name: 'Table with custom HTML',
   args: {
-    caption: 'Skin symptoms and possible causes',
+    caption: 'Skin symptoms and possible causes'
   },
   render: (args) => (
     <Table {...args}>
@@ -197,13 +197,13 @@ export const WithCustomHTML: Story = {
         </Table.Row>
       </Table.Body>
     </Table>
-  ),
-};
+  )
+}
 
 export const FirstCellAsHeader: Story = {
   name: 'Table with first cell as header',
   args: {
-    firstCellIsHeader: true,
+    firstCellIsHeader: true
   },
   render: (args) => (
     <Table {...args}>
@@ -244,13 +244,13 @@ export const FirstCellAsHeader: Story = {
         </Table.Row>
       </Table.Body>
     </Table>
-  ),
-};
+  )
+}
 
 export const NumericCells: Story = {
   name: 'Table with numeric cells',
   args: {
-    caption: 'Number of cases',
+    caption: 'Number of cases'
   },
   render: (args) => (
     <Table {...args}>
@@ -275,5 +275,5 @@ export const NumericCells: Story = {
         </Table.Row>
       </Table.Body>
     </Table>
-  ),
-};
+  )
+}

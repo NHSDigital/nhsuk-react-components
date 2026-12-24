@@ -1,8 +1,8 @@
-import { createRef } from 'react';
+import { createRef } from 'react'
 
-import { renderClient, renderServer } from '#util/components';
+import { renderClient, renderServer } from '#util/components'
 
-import { CharacterCount } from '..';
+import { CharacterCount } from '..'
 
 describe('Character Count', () => {
   it('matches snapshot', async () => {
@@ -16,11 +16,11 @@ describe('Character Count', () => {
         maxLength={200}
         rows={5}
       />,
-      { moduleName: 'nhsuk-character-count' },
-    );
+      { moduleName: 'nhsuk-character-count' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot (via server)', async () => {
     const { container, element } = await renderServer(
@@ -33,38 +33,38 @@ describe('Character Count', () => {
         maxLength={200}
         rows={5}
       />,
-      { moduleName: 'nhsuk-character-count' },
-    );
+      { moduleName: 'nhsuk-character-count' }
+    )
 
-    expect(container).toMatchSnapshot('server');
+    expect(container).toMatchSnapshot('server')
 
     await renderClient(element, {
       moduleName: 'nhsuk-character-count',
       hydrate: true,
-      container,
-    });
+      container
+    })
 
-    expect(container).toMatchSnapshot('client');
-  });
+    expect(container).toMatchSnapshot('client')
+  })
 
   it('forwards refs', async () => {
-    const groupRef = createRef<HTMLDivElement>();
-    const fieldRef = createRef<HTMLTextAreaElement>();
+    const groupRef = createRef<HTMLDivElement>()
+    const fieldRef = createRef<HTMLTextAreaElement>()
 
     const { container } = await renderClient(
       <CharacterCount formGroupProps={{ ref: groupRef }} ref={fieldRef} maxLength={200} />,
-      { moduleName: 'nhsuk-character-count' },
-    );
+      { moduleName: 'nhsuk-character-count' }
+    )
 
-    const groupEl = container.querySelector('div');
-    const textareaEl = container.querySelector('textarea');
+    const groupEl = container.querySelector('div')
+    const textareaEl = container.querySelector('textarea')
 
-    expect(groupRef.current).toBe(groupEl);
-    expect(groupRef.current).toHaveClass('nhsuk-form-group', 'nhsuk-character-count');
+    expect(groupRef.current).toBe(groupEl)
+    expect(groupRef.current).toHaveClass('nhsuk-form-group', 'nhsuk-character-count')
 
-    expect(fieldRef.current).toBe(textareaEl);
-    expect(fieldRef.current).toHaveClass('nhsuk-textarea');
-  });
+    expect(fieldRef.current).toBe(textareaEl)
+    expect(fieldRef.current).toHaveClass('nhsuk-textarea')
+  })
 
   it('sets data-maxlength attribute when counting characters', async () => {
     const { modules } = await renderClient(
@@ -77,15 +77,15 @@ describe('Character Count', () => {
         maxLength={200}
         rows={5}
       />,
-      { moduleName: 'nhsuk-character-count' },
-    );
+      { moduleName: 'nhsuk-character-count' }
+    )
 
-    const [characterCountEl] = modules;
+    const [characterCountEl] = modules
 
-    expect(characterCountEl).toHaveAttribute('data-maxlength', '200');
-    expect(characterCountEl).not.toHaveAttribute('data-maxwords');
-    expect(characterCountEl).not.toHaveAttribute('data-threshold');
-  });
+    expect(characterCountEl).toHaveAttribute('data-maxlength', '200')
+    expect(characterCountEl).not.toHaveAttribute('data-maxwords')
+    expect(characterCountEl).not.toHaveAttribute('data-threshold')
+  })
 
   it('sets data-maxwords attribute when counting words', async () => {
     const { modules } = await renderClient(
@@ -98,15 +98,15 @@ describe('Character Count', () => {
         maxWords={200}
         rows={5}
       />,
-      { moduleName: 'nhsuk-character-count' },
-    );
+      { moduleName: 'nhsuk-character-count' }
+    )
 
-    const [characterCountEl] = modules;
+    const [characterCountEl] = modules
 
-    expect(characterCountEl).not.toHaveAttribute('data-maxlength');
-    expect(characterCountEl).toHaveAttribute('data-maxwords', '200');
-    expect(characterCountEl).not.toHaveAttribute('data-threshold');
-  });
+    expect(characterCountEl).not.toHaveAttribute('data-maxlength')
+    expect(characterCountEl).toHaveAttribute('data-maxwords', '200')
+    expect(characterCountEl).not.toHaveAttribute('data-threshold')
+  })
 
   it('sets data-threshold attribute when threshold is specified', async () => {
     const { modules } = await renderClient(
@@ -120,15 +120,15 @@ describe('Character Count', () => {
         threshold={50}
         rows={5}
       />,
-      { moduleName: 'nhsuk-character-count' },
-    );
+      { moduleName: 'nhsuk-character-count' }
+    )
 
-    const [characterCountEl] = modules;
+    const [characterCountEl] = modules
 
-    expect(characterCountEl).toHaveAttribute('data-maxlength', '200');
-    expect(characterCountEl).not.toHaveAttribute('data-maxwords');
-    expect(characterCountEl).toHaveAttribute('data-threshold', '50');
-  });
+    expect(characterCountEl).toHaveAttribute('data-maxlength', '200')
+    expect(characterCountEl).not.toHaveAttribute('data-maxwords')
+    expect(characterCountEl).toHaveAttribute('data-threshold', '50')
+  })
 
   it('sets textarea aria-describedby attribute without hint text', async () => {
     const { container } = await renderClient(
@@ -140,13 +140,13 @@ describe('Character Count', () => {
         maxLength={200}
         rows={5}
       />,
-      { moduleName: 'nhsuk-character-count' },
-    );
+      { moduleName: 'nhsuk-character-count' }
+    )
 
-    const textareaEl = container.querySelector('textarea');
+    const textareaEl = container.querySelector('textarea')
 
-    expect(textareaEl).toHaveAttribute('aria-describedby', 'more-detail-info');
-  });
+    expect(textareaEl).toHaveAttribute('aria-describedby', 'more-detail-info')
+  })
 
   it('sets textarea aria-describedby attribute with hint text', async () => {
     const { container } = await renderClient(
@@ -159,11 +159,11 @@ describe('Character Count', () => {
         maxLength={200}
         rows={5}
       />,
-      { moduleName: 'nhsuk-character-count' },
-    );
+      { moduleName: 'nhsuk-character-count' }
+    )
 
-    const textareaEl = container.querySelector('textarea');
+    const textareaEl = container.querySelector('textarea')
 
-    expect(textareaEl).toHaveAttribute('aria-describedby', 'more-detail-info more-detail--hint');
-  });
-});
+    expect(textareaEl).toHaveAttribute('aria-describedby', 'more-detail-info more-detail--hint')
+  })
+})

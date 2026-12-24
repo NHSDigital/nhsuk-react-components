@@ -1,8 +1,8 @@
-import * as index from '..';
+import * as index from '..'
 
 describe('Index', () => {
   it('contains all expected elements', () => {
-    const sortedIndex = Object.keys(index).sort((a, b) => a.localeCompare(b));
+    const sortedIndex = Object.keys(index).sort((a, b) => a.localeCompare(b))
 
     expect(sortedIndex).toEqual([
       '__esModule', // Synthetic default export
@@ -144,7 +144,7 @@ describe('Index', () => {
       'useFormContext',
       'UserIcon',
       'WarningCallout',
-      'WarningCalloutHeading',
-    ]);
-  });
-});
+      'WarningCalloutHeading'
+    ])
+  })
+})

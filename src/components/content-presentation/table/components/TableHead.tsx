@@ -1,15 +1,15 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, type FC, useContext } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type FC, useContext } from 'react'
 
-import { type ITableContext, TableContext } from '../TableContext.js';
-import { TableSection, TableSectionContext } from '../TableSectionContext.js';
+import { type ITableContext, TableContext } from '../TableContext.js'
+import { TableSection, TableSectionContext } from '../TableSectionContext.js'
 
-export type TableHeadProps = ComponentPropsWithoutRef<'thead'>;
+export type TableHeadProps = ComponentPropsWithoutRef<'thead'>
 
 export const TableHead: FC<TableHeadProps> = ({ children, className, ...rest }) => {
-  const { responsive } = useContext<ITableContext>(TableContext);
+  const { responsive } = useContext<ITableContext>(TableContext)
 
   return (
     <thead
@@ -21,7 +21,7 @@ export const TableHead: FC<TableHeadProps> = ({ children, className, ...rest }) 
         {children}
       </TableSectionContext.Provider>
     </thead>
-  );
-};
+  )
+}
 
-TableHead.displayName = 'Table.Head';
+TableHead.displayName = 'Table.Head'

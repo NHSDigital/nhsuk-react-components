@@ -1,23 +1,23 @@
-import { render } from '@testing-library/react';
-import { createRef } from 'react';
+import { render } from '@testing-library/react'
+import { createRef } from 'react'
 
-import { TableContainer } from '..';
+import { TableContainer } from '..'
 
 describe('TableContainer', () => {
   it('matches snapshot', () => {
-    const { container } = render(<TableContainer />);
+    const { container } = render(<TableContainer />)
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('forwards refs', () => {
-    const ref = createRef<HTMLDivElement>();
+    const ref = createRef<HTMLDivElement>()
 
-    const { container } = render(<TableContainer ref={ref} />);
+    const { container } = render(<TableContainer ref={ref} />)
 
-    const containerEl = container.querySelector('div');
+    const containerEl = container.querySelector('div')
 
-    expect(ref.current).toBe(containerEl);
-    expect(ref.current).toHaveClass('nhsuk-table-container');
-  });
-});
+    expect(ref.current).toBe(containerEl)
+    expect(ref.current).toHaveClass('nhsuk-table-container')
+  })
+})

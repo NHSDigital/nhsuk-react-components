@@ -1,11 +1,11 @@
-import classNames from 'classnames';
-import { forwardRef } from 'react';
+import classNames from 'classnames'
+import { forwardRef } from 'react'
 
-import { ArrowRightCircleIcon } from '#components/content-presentation/index.js';
-import { type AsElementLink } from '#util/types/LinkTypes.js';
+import { ArrowRightCircleIcon } from '#components/content-presentation/index.js'
+import { type AsElementLink } from '#util/types/LinkTypes.js'
 
 export interface ActionLinkProps extends AsElementLink<HTMLAnchorElement> {
-  reverse?: boolean;
+  reverse?: boolean
 }
 
 export const ActionLink = forwardRef<HTMLAnchorElement, ActionLinkProps>(
@@ -14,7 +14,7 @@ export const ActionLink = forwardRef<HTMLAnchorElement, ActionLinkProps>(
       className={classNames(
         'nhsuk-action-link',
         { 'nhsuk-action-link--reverse': reverse },
-        className,
+        className
       )}
       ref={forwardedRef}
       {...rest}
@@ -22,7 +22,7 @@ export const ActionLink = forwardRef<HTMLAnchorElement, ActionLinkProps>(
       <ArrowRightCircleIcon />
       <span className="nhsuk-action-link__text">{children}</span>
     </Element>
-  ),
-);
+  )
+)
 
-ActionLink.displayName = 'ActionLink';
+ActionLink.displayName = 'ActionLink'
