@@ -4,12 +4,12 @@
  * @type {Config}
  */
 export default {
-  collectCoverageFrom: ['<rootDir>/src/**/*.{js,mjs,ts,tsx}'],
-  extensionsToTreatAsEsm: ['.jsx', '.ts', '.tsx'],
+  collectCoverageFrom: ['<rootDir>/src/**/*.{js,ts,tsx}'],
+  extensionsToTreatAsEsm: ['.ts', '.tsx'],
   setupFilesAfterEnv: ['<rootDir>/src/setupTests.ts'],
   testEnvironment: 'jsdom',
   transform: {
-    '^.+\\.(js|mjs|ts|tsx)$': ['babel-jest', { rootMode: 'upward' }],
+    '^.+\\.(js|ts|tsx)$': ['babel-jest', { rootMode: 'upward' }],
   },
 };
 

@@ -16,7 +16,7 @@ const gitignorePath = join(rootPath, '.gitignore');
 
 export default defineConfig([
   {
-    files: ['**/*.{js,mjs,ts,tsx}'],
+    files: ['**/*.{js,ts,tsx}'],
     extends: [
       eslint.configs.recommended,
       pluginImportX.configs['flat/recommended'],
@@ -92,7 +92,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['**/*.{cjs,js,mjs}'],
+    files: ['**/*.{cjs,js}'],
     languageOptions: {
       globals: globals.node,
     },
