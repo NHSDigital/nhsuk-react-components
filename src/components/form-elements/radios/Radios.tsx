@@ -63,7 +63,7 @@ const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>((props, forwarde
   }
 
   const leaseReference = (): string => {
-    let reference = ''
+    let reference: string
     do {
       reference = generateRandomName()
     } while (_radioReferences.includes(reference))

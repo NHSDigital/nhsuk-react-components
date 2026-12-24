@@ -62,7 +62,7 @@ const CheckboxesComponent = forwardRef<HTMLDivElement, CheckboxesProps>((props, 
   }
 
   const leaseReference = (): string => {
-    let reference = ''
+    let reference: string
     do {
       reference = generateRandomName()
     } while (_boxReferences.includes(reference))

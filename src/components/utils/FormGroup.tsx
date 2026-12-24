@@ -51,7 +51,7 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
   name,
   ...rest
 }: FormGroupProps<P, T>): JSX.Element => {
-  const [generatedID] = useState<string>(generateRandomID(inputType))
+  const [generatedID] = useState<string>(() => generateRandomID(inputType))
   const { registerComponent, passError } = useContext<IFormGroupContext>(FormGroupContext)
   const { disableErrorFromComponents } = useFormContext()
 
@@ -109,6 +109,7 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
       {beforeInput}
       {Array.isArray(children)
         ? children.map((child, index) => (
+            // eslint-disable-next-line @eslint-react/no-array-index-key
             <Fragment key={`${elementID}-${index}`}>{child(childProps)}</Fragment>
           ))
         : children(childProps)}

@@ -52,7 +52,7 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
     handleChange: ctxHandleChange
   } = useContext<IRadiosContext>(RadiosContext)
 
-  const [radioReference] = useState<string>(leaseReference())
+  const [radioReference] = useState<string>(() => leaseReference())
   const inputID = id || getRadioId(radioReference)
 
   const { className: labelClassName, ...restLabelProps } = labelProps || {}

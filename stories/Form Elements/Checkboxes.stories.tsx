@@ -242,7 +242,7 @@ export const WithValueStateControlled: Story = {
     }
   },
   render: function WithValueStateControlledRender(args) {
-    const [values, setValues] = useState<Set<string>>(new Set(['email', 'text']))
+    const [values, setValues] = useState<Set<string>>(() => new Set(['email', 'text']))
 
     const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
       const updated = new Set(values)
@@ -343,13 +343,13 @@ export const WithConditionalContentValuesStateControlled: Story = {
     }
   },
   render: function WithConditionalContentValuesStateControlledRender(args) {
-    const [values, setValues] = useState<Set<string>>(new Set(['email', 'text']))
-    const [inputs, setInputs] = useState<Map<string, string>>(
-      new Map([
+    const [values, setValues] = useState<Set<string>>(() => new Set(['email', 'text']))
+    const [inputs, setInputs] = useState<Map<string, string>>(() => {
+      return new Map([
         ['contact-by-email', 'karen.francis@example.com'],
         ['contact-by-text', '07700 900362']
       ])
-    )
+    })
 
     const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
       const updated = new Set(values)
@@ -838,7 +838,7 @@ export const OnChangeHandler: Story = {
     }
   },
   render: function OnChangeHandlerRender(args) {
-    const [values, setValues] = useState<Set<string>>(new Set())
+    const [values, setValues] = useState<Set<string>>(() => new Set())
 
     const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
       const updated = new Set(values)

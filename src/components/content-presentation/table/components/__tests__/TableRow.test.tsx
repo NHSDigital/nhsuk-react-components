@@ -1,4 +1,5 @@
 import { render } from '@testing-library/react'
+import { Fragment } from 'react'
 
 import { TableCell, TableRow } from '..'
 import { type ITableContext, TableContext, TableSection, TableSectionContext } from '../..'
@@ -26,9 +27,9 @@ describe('Table.Row', () => {
       headings: [
         'A',
         'B',
-        <>
+        <Fragment key="C">
           C<span className="nhsuk-u-visually-hidden"> description</span>
-        </>
+        </Fragment>
       ],
       setHeadings: jest.fn(),
       responsive: true

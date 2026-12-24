@@ -388,7 +388,7 @@ export const WithConditionalContentValuesStateControlled: Story = {
   render: function WithConditionalContentValuesStateControlledRender(args) {
     const [value, setValue] = useState<string | undefined>('email')
     const [inputs, setInputs] = useState<Map<string, string>>(
-      new Map([['contact-by-email', 'karen.francis@example.com']])
+      () => new Map([['contact-by-email', 'karen.francis@example.com']])
     )
 
     const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) => {

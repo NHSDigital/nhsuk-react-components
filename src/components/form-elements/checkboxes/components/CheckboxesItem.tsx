@@ -57,7 +57,7 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
       handleChange: ctxHandleChange
     } = useContext<ICheckboxesContext>(CheckboxesContext)
 
-    const [checkboxReference] = useState<string>(leaseReference())
+    const [checkboxReference] = useState<string>(() => leaseReference())
     const inputID = id || getBoxId(checkboxReference)
 
     const isChecked =
