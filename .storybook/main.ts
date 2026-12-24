@@ -17,7 +17,7 @@ const config: StorybookConfig = {
   viteFinal(config) {
     return mergeConfig(config, {
       build: {
-        rollupOptions: {
+        rolldownOptions: {
           plugins: [preserveDirectives()]
         }
       },
@@ -29,8 +29,10 @@ const config: StorybookConfig = {
           }
         }
       },
-      esbuild: {
-        jsx: 'automatic'
+      oxc: {
+        jsx: {
+          runtime: 'automatic'
+        }
       },
       plugins: [tsConfigPaths()]
     } satisfies InlineConfig)

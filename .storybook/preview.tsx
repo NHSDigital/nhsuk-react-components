@@ -1,25 +1,30 @@
 import { Description, Stories, Subtitle, Title } from '@storybook/addon-docs/blocks'
 import { type Preview } from '@storybook/react-vite'
 
-import { Col, Container, Row } from '#components/layout/index.js'
+import { Col, type ColProps, Container, Row } from '#components/layout/index.js'
 
 import './storybook.scss'
 
 const preview: Preview = {
-  decorators: (Story, { parameters }) =>
-    parameters.width === false ? (
+  decorators: (Story, { parameters }) => {
+    const { width } = parameters as {
+      width?: ColProps['width'] | false
+    }
+
+    return width === false ? (
       <Story />
     ) : (
       <Container>
         <main className="nhsuk-main-wrapper" id="maincontent">
           <Row>
-            <Col width={parameters.width ?? 'two-thirds'}>
+            <Col width={width ?? 'two-thirds'}>
               <Story />
             </Col>
           </Row>
         </main>
       </Container>
-    ),
+    )
+  },
   parameters: {
     actions: { argTypesRegex: '^on[A-Z].*' },
     backgrounds: {

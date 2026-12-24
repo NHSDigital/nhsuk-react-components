@@ -170,7 +170,7 @@ describe('DateInput', () => {
   })
 
   it('invokes the provided onChange function prop if provided', async () => {
-    const onChange = jest.fn()
+    const onChange = jest.fn<unknown, [DateInputChangeEvent]>()
 
     const { modules } = await renderClient(<DateInput onChange={onChange} />, {
       className: 'nhsuk-input'
@@ -181,46 +181,28 @@ describe('DateInput', () => {
     fireEvent.change(dayInput, { target: { value: '21' } })
 
     expect(onChange).toHaveBeenCalledTimes(1)
-    expect(onChange).toHaveBeenCalledWith(
-      expect.objectContaining<Partial<DateInputChangeEvent>>({
-        target: expect.objectContaining({
-          value: {
-            day: '21',
-            month: '',
-            year: ''
-          }
-        })
-      })
-    )
+    expect(onChange.mock.lastCall?.[0].target.value).toEqual({
+      day: '21',
+      month: '',
+      year: ''
+    })
 
     fireEvent.change(monthInput, { target: { value: '3' } })
 
     expect(onChange).toHaveBeenCalledTimes(2)
-    expect(onChange).toHaveBeenCalledWith(
-      expect.objectContaining<Partial<DateInputChangeEvent>>({
-        target: expect.objectContaining({
-          value: {
-            day: '21',
-            month: '3',
-            year: ''
-          }
-        })
-      })
-    )
+    expect(onChange.mock.lastCall?.[0].target.value).toEqual({
+      day: '21',
+      month: '3',
+      year: ''
+    })
 
     fireEvent.change(yearInput, { target: { value: '2024' } })
 
     expect(onChange).toHaveBeenCalledTimes(3)
-    expect(onChange).toHaveBeenCalledWith(
-      expect.objectContaining<Partial<DateInputChangeEvent>>({
-        target: expect.objectContaining({
-          value: {
-            day: '21',
-            month: '3',
-            year: '2024'
-          }
-        })
-      })
-    )
+    expect(onChange.mock.lastCall?.[0].target.value).toEqual({
+      day: '21',
+      month: '3',
+      year: '2024'
+    })
   })
 })

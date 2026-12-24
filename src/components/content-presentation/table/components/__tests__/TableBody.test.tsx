@@ -15,7 +15,7 @@ describe('Table.Body', () => {
   })
 
   it('exposes TableSectionContext', () => {
-    const mock = jest.fn()
+    const mock = jest.fn<null, [TableSection]>()
 
     render(
       <Table>

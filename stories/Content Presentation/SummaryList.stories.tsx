@@ -22,8 +22,7 @@ const meta: Meta<typeof SummaryList> = {
   },
   argTypes: {
     noBorder: {
-      type: 'boolean',
-      defaultValue: false
+      type: 'boolean'
     }
   }
 }
