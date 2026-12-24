@@ -22,6 +22,7 @@ export interface IconProps extends ComponentPropsWithoutRef<'svg'> {
 export const Icon: FC<IconProps> = ({
   className,
   children,
+  // eslint-disable-next-line @typescript-eslint/no-deprecated
   iconType,
   modifier = iconType
     ?.replace('nhsuk-icon__', '') // NHS.UK frontend v9.x

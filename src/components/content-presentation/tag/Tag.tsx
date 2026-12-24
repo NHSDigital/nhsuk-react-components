@@ -20,7 +20,13 @@ export interface TagProps extends ComponentPropsWithoutRef<'strong'> {
   color?: TagProps['modifier']
 }
 
-export const Tag: FC<TagProps> = ({ className, color, modifier = color, ...rest }) => (
+export const Tag: FC<TagProps> = ({
+  className,
+  // eslint-disable-next-line @typescript-eslint/no-deprecated
+  color,
+  modifier = color,
+  ...rest
+}) => (
   <strong
     className={classNames('nhsuk-tag', { [`nhsuk-tag--${modifier}`]: modifier }, className)}
     {...rest}
