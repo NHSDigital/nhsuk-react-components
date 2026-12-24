@@ -79,13 +79,16 @@ describe('ErrorSummary', () => {
   })
 
   it('has default props with forwarded ref', async () => {
-    const { modules } = await renderClient(<ErrorSummary />, {
+    const ref = createRef<HTMLDivElement>()
+
+    const { modules } = await renderClient(<ErrorSummary ref={ref} />, {
       moduleName: 'nhsuk-error-summary'
     })
 
     const [errorSummaryEl] = modules
     const alertEl = screen.getByRole('alert')
 
+    expect(ref.current).toBe(errorSummaryEl)
     expect(errorSummaryEl).toHaveAttribute('tabindex', '-1')
     expect(errorSummaryEl).toContainElement(alertEl)
   })
