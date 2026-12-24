@@ -4,6 +4,7 @@ import pluginReact from '@eslint-react/eslint-plugin';
 import { includeIgnoreFile } from '@eslint/config-helpers';
 import eslint from '@eslint/js';
 import configPrettier from 'eslint-config-prettier/flat';
+import pluginImportX from 'eslint-plugin-import-x';
 import pluginJsxA11y from 'eslint-plugin-jsx-a11y-x';
 import pluginNodeImport from 'eslint-plugin-node-import';
 import { defineConfig, globalIgnores } from 'eslint/config';
@@ -18,6 +19,7 @@ export default defineConfig([
     files: ['**/*.{js,mjs,ts,tsx}'],
     extends: [
       eslint.configs.recommended,
+      pluginImportX.configs['flat/recommended'],
       pluginTypeScript.configs.recommended,
       pluginNodeImport.configs['flat/recommended'],
       configPrettier,
@@ -30,6 +32,31 @@ export default defineConfig([
       },
     },
     rules: {
+      // Turn off rules that are handled by TypeScript
+      // https://typescript-eslint.io/troubleshooting/typed-linting/performance/#eslint-plugin-import
+      'import-x/default': 'off',
+      'import-x/named': 'off',
+      'import-x/namespace': 'off',
+      'import-x/no-cycle': 'off',
+      'import-x/no-deprecated': 'off',
+      'import-x/no-named-as-default': 'off',
+      'import-x/no-named-as-default-member': 'off',
+      'import-x/no-unresolved': 'off',
+      'import-x/no-unused-modules': 'off',
+
+      // Check import or require statements are A-Z ordered
+      'import-x/order': [
+        'error',
+        {
+          'alphabetize': {
+            order: 'asc',
+          },
+          'groups': ['builtin', 'external', 'internal', ['parent', 'sibling'], 'index'],
+          'named': true,
+          'newlines-between': 'always',
+        },
+      ],
+
       // Prefer rules that are type aware
       'no-redeclare': 'off',
       'no-undef': 'off',
@@ -43,6 +70,9 @@ export default defineConfig([
           ignoreRestSiblings: true,
         },
       ],
+    },
+    settings: {
+      'import-x/internal-regex': '^#(components|patterns|util)(/|$)',
     },
   },
   {
