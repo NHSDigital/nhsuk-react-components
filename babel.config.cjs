@@ -1,4 +1,4 @@
-const { NODE_ENV } = process.env;
+const { NODE_ENV } = process.env
 
 /**
  * Babel config
@@ -19,18 +19,18 @@ module.exports = {
 
         // Apply ES module transforms for Jest
         // https://jestjs.io/docs/ecmascript-modules
-        modules: NODE_ENV === 'test' ? 'auto' : false,
-      },
+        modules: NODE_ENV === 'test' ? 'auto' : false
+      }
     ],
     [
       '@babel/preset-react',
       {
         development: NODE_ENV !== 'production',
         runtime: 'automatic',
-        useBuiltIns: true,
-      },
+        useBuiltIns: true
+      }
     ],
-    '@babel/preset-typescript',
+    '@babel/preset-typescript'
   ],
   env: {
     test: {
@@ -45,9 +45,9 @@ module.exports = {
               '#components': './src/components',
               '#patterns': './src/patterns',
               '#util': './src/util',
-              'nhsuk-react-components': './src/index.ts',
-            },
-          },
+              'nhsuk-react-components': './src/index.ts'
+            }
+          }
         ],
         // Remove mandatory ES module file extensions for Jest
         // https://nodejs.org/api/esm.html#mandatory-file-extensions
@@ -55,14 +55,14 @@ module.exports = {
           'replace-import-extension',
           {
             extMapping: {
-              '.js': '',
-            },
-          },
-        ],
-      ],
-    },
-  },
-};
+              '.js': ''
+            }
+          }
+        ]
+      ]
+    }
+  }
+}
 
 /**
  * @import { TransformOptions } from '@babel/core'

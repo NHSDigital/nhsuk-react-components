@@ -1,11 +1,11 @@
-import { render } from '@testing-library/react';
+import { render } from '@testing-library/react'
 
-import { TableCell, TableRow } from '..';
-import { type ITableContext, TableContext, TableSection, TableSectionContext } from '../..';
+import { TableCell, TableRow } from '..'
+import { type ITableContext, TableContext, TableSection, TableSectionContext } from '../..'
 
 const assertCellText = (container: HTMLElement, cellNumber: number, text: string) => {
-  expect(container.querySelector(`[data-test="cell-${cellNumber}"]`)).toHaveTextContent(text);
-};
+  expect(container.querySelector(`[data-test="cell-${cellNumber}"]`)).toHaveTextContent(text)
+}
 
 describe('Table.Row', () => {
   it('matches snapshot', () => {
@@ -14,11 +14,11 @@ describe('Table.Row', () => {
         <tbody>
           <TableRow />
         </tbody>
-      </table>,
-    );
+      </table>
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('renders headers in the first column if responsive', () => {
     const contextValue: ITableContext = {
@@ -28,11 +28,11 @@ describe('Table.Row', () => {
         'B',
         <>
           C<span className="nhsuk-u-visually-hidden"> description</span>
-        </>,
+        </>
       ],
       setHeadings: jest.fn(),
-      responsive: true,
-    };
+      responsive: true
+    }
     const { container } = render(
       <table>
         <TableContext.Provider value={contextValue}>
@@ -46,22 +46,22 @@ describe('Table.Row', () => {
             </tbody>
           </TableSectionContext.Provider>
         </TableContext.Provider>
-      </table>,
-    );
+      </table>
+    )
 
-    assertCellText(container, 1, 'A 1');
-    assertCellText(container, 2, 'B 2');
-    assertCellText(container, 3, 'C description 3');
-    expect(container.querySelectorAll('.nhsuk-table-responsive__heading').length).toBe(3);
-  });
+    assertCellText(container, 1, 'A 1')
+    assertCellText(container, 2, 'B 2')
+    assertCellText(container, 3, 'C description 3')
+    expect(container.querySelectorAll('.nhsuk-table-responsive__heading').length).toBe(3)
+  })
 
   it('renders row contents without headers in responsive mode if they are not cells', () => {
     const contextValue: ITableContext = {
       firstCellIsHeader: false,
       headings: ['A', 'B', 'C'],
       setHeadings: jest.fn(),
-      responsive: true,
-    };
+      responsive: true
+    }
     const { container } = render(
       <table>
         <TableContext.Provider value={contextValue}>
@@ -75,23 +75,23 @@ describe('Table.Row', () => {
             </tbody>
           </TableSectionContext.Provider>
         </TableContext.Provider>
-      </table>,
-    );
+      </table>
+    )
 
-    assertCellText(container, 1, '1');
-    assertCellText(container, 2, '2');
-    assertCellText(container, 3, '3');
-    expect(container.querySelectorAll('.nhsuk-table-responsive__heading').length).toBe(0);
-  });
+    assertCellText(container, 1, '1')
+    assertCellText(container, 2, '2')
+    assertCellText(container, 3, '3')
+    expect(container.querySelectorAll('.nhsuk-table-responsive__heading').length).toBe(0)
+  })
 
   it('renders row contents as headers in head section in responsive mode', () => {
-    const setHeadings = jest.fn();
+    const setHeadings = jest.fn()
     const contextValue: ITableContext = {
       firstCellIsHeader: false,
       headings: ['A', 'B', 'C'],
       setHeadings,
-      responsive: true,
-    };
+      responsive: true
+    }
     render(
       <table>
         <TableContext.Provider value={contextValue}>
@@ -105,20 +105,20 @@ describe('Table.Row', () => {
             </thead>
           </TableSectionContext.Provider>
         </TableContext.Provider>
-      </table>,
-    );
+      </table>
+    )
 
-    expect(setHeadings).toHaveBeenCalledWith(['1', '2', '3']);
-  });
+    expect(setHeadings).toHaveBeenCalledWith(['1', '2', '3'])
+  })
 
   it('sets headers, skipping contents outside of table cells in responsive mode', () => {
-    const setHeadings = jest.fn();
+    const setHeadings = jest.fn()
     const contextValue: ITableContext = {
       firstCellIsHeader: false,
       headings: ['A', 'B', 'C'],
       setHeadings,
-      responsive: true,
-    };
+      responsive: true
+    }
     render(
       <table>
         <TableContext.Provider value={contextValue}>
@@ -132,19 +132,19 @@ describe('Table.Row', () => {
             </thead>
           </TableSectionContext.Provider>
         </TableContext.Provider>
-      </table>,
-    );
+      </table>
+    )
 
-    expect(setHeadings).toHaveBeenCalledWith(['2']);
-  });
+    expect(setHeadings).toHaveBeenCalledWith(['2'])
+  })
 
   it('does not render row contents as headers in head section in normal mode', () => {
     const contextValue: ITableContext = {
       firstCellIsHeader: false,
       headings: ['A', 'B', 'C'],
       setHeadings: jest.fn(),
-      responsive: false,
-    };
+      responsive: false
+    }
     const { container } = render(
       <table>
         <TableContext.Provider value={contextValue}>
@@ -158,12 +158,12 @@ describe('Table.Row', () => {
             </thead>
           </TableSectionContext.Provider>
         </TableContext.Provider>
-      </table>,
-    );
+      </table>
+    )
 
-    assertCellText(container, 1, '1');
-    assertCellText(container, 2, '2');
-    assertCellText(container, 3, '3');
-    expect(container.querySelectorAll('.nhsuk-table-responsive__heading').length).toBe(0);
-  });
-});
+    assertCellText(container, 1, '1')
+    assertCellText(container, 2, '2')
+    assertCellText(container, 3, '3')
+    expect(container.querySelectorAll('.nhsuk-table-responsive__heading').length).toBe(0)
+  })
+})

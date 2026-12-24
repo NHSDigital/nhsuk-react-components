@@ -1,1 +1,1 @@
-export * from './ContentsList.js';
+export * from './ContentsList.js'

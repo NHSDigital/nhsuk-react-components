@@ -1,133 +1,133 @@
-import { render } from '@testing-library/react';
-import { createRef } from 'react';
+import { render } from '@testing-library/react'
+import { createRef } from 'react'
 
-import { renderClient, renderServer } from '#util/components';
+import { renderClient, renderServer } from '#util/components'
 
-import { DoAndDontList } from '..';
+import { DoAndDontList } from '..'
 
 describe('DoAndDontList', () => {
   describe('list type "do"', () => {
     it('matches snapshot', async () => {
       const { container } = await renderClient(<DoAndDontList listType="do" />, {
-        className: 'nhsuk-do-dont-list',
-      });
+        className: 'nhsuk-do-dont-list'
+      })
 
-      expect(container).toMatchSnapshot('DoDontList-Do');
-    });
+      expect(container).toMatchSnapshot('DoDontList-Do')
+    })
 
     it('matches snapshot (via server)', async () => {
       const { container, element } = await renderServer(<DoAndDontList listType="do" />, {
-        className: 'nhsuk-do-dont-list',
-      });
+        className: 'nhsuk-do-dont-list'
+      })
 
-      expect(container).toMatchSnapshot('server');
+      expect(container).toMatchSnapshot('server')
 
       await renderClient(element, {
         className: 'nhsuk-do-dont-list',
         hydrate: true,
-        container,
-      });
+        container
+      })
 
-      expect(container).toMatchSnapshot('client');
-    });
+      expect(container).toMatchSnapshot('client')
+    })
 
     it('forwards refs', async () => {
-      const ref = createRef<HTMLDivElement>();
+      const ref = createRef<HTMLDivElement>()
 
       const { container } = await renderClient(<DoAndDontList listType="do" ref={ref} />, {
-        className: 'nhsuk-do-dont-list',
-      });
+        className: 'nhsuk-do-dont-list'
+      })
 
-      const listEl = container.querySelector('div');
+      const listEl = container.querySelector('div')
 
-      expect(ref.current).toBe(listEl);
-      expect(ref.current).toHaveClass('nhsuk-do-dont-list');
-    });
+      expect(ref.current).toBe(listEl)
+      expect(ref.current).toHaveClass('nhsuk-do-dont-list')
+    })
 
     it('adds the correct headings', () => {
-      const { container } = render(<DoAndDontList listType="do" />);
+      const { container } = render(<DoAndDontList listType="do" />)
 
-      expect(container.querySelector('h3.nhsuk-do-dont-list__label')?.textContent).toEqual('Do');
-    });
+      expect(container.querySelector('h3.nhsuk-do-dont-list__label')?.textContent).toEqual('Do')
+    })
 
     it('adds the correct classes', () => {
-      const { container } = render(<DoAndDontList listType="do" />);
+      const { container } = render(<DoAndDontList listType="do" />)
 
-      expect(container.querySelector('ul.nhsuk-list--tick')).toBeTruthy();
-      expect(container.querySelector('ul.nhsuk-list--cross')).toBeFalsy();
-    });
+      expect(container.querySelector('ul.nhsuk-list--tick')).toBeTruthy()
+      expect(container.querySelector('ul.nhsuk-list--cross')).toBeFalsy()
+    })
 
     describe('dev warning', () => {
-      jest.spyOn(console, 'warn').mockImplementation();
+      jest.spyOn(console, 'warn').mockImplementation()
       afterEach(() => {
-        jest.clearAllMocks();
-      });
+        jest.clearAllMocks()
+      })
 
       it('should not warn when using do list', () => {
-        render(<DoAndDontList listType="do" />);
+        render(<DoAndDontList listType="do" />)
 
-        expect(console.warn).not.toHaveBeenCalled();
-      });
-    });
-  });
+        expect(console.warn).not.toHaveBeenCalled()
+      })
+    })
+  })
 
   describe('list type "dont"', () => {
     it('matches snapshot', async () => {
       const { container } = await renderClient(<DoAndDontList listType="dont" />, {
-        className: 'nhsuk-do-dont-list',
-      });
+        className: 'nhsuk-do-dont-list'
+      })
 
-      expect(container).toMatchSnapshot('DoDontList-Dont');
-    });
+      expect(container).toMatchSnapshot('DoDontList-Dont')
+    })
 
     it('matches snapshot (via server)', async () => {
       const { container, element } = await renderServer(<DoAndDontList listType="dont" />, {
-        className: 'nhsuk-do-dont-list',
-      });
+        className: 'nhsuk-do-dont-list'
+      })
 
-      expect(container).toMatchSnapshot('server');
+      expect(container).toMatchSnapshot('server')
 
       await renderClient(element, {
         className: 'nhsuk-do-dont-list',
         hydrate: true,
-        container,
-      });
+        container
+      })
 
-      expect(container).toMatchSnapshot('client');
-    });
+      expect(container).toMatchSnapshot('client')
+    })
 
     it('adds the correct headings', () => {
-      const { container } = render(<DoAndDontList listType="dont" />);
+      const { container } = render(<DoAndDontList listType="dont" />)
 
-      expect(container.querySelector('h3.nhsuk-do-dont-list__label')?.textContent).toEqual("Don't");
-    });
+      expect(container.querySelector('h3.nhsuk-do-dont-list__label')?.textContent).toEqual("Don't")
+    })
 
     it('adds the correct classes', () => {
-      const { container } = render(<DoAndDontList listType="dont" />);
+      const { container } = render(<DoAndDontList listType="dont" />)
 
-      expect(container.querySelector('ul.nhsuk-list--tick')).toBeFalsy();
-      expect(container.querySelector('ul.nhsuk-list--cross')).toBeTruthy();
-    });
-  });
+      expect(container.querySelector('ul.nhsuk-list--tick')).toBeFalsy()
+      expect(container.querySelector('ul.nhsuk-list--cross')).toBeTruthy()
+    })
+  })
 
   describe('DoDontList.Item', () => {
     it('matches snapshot', () => {
-      const { container } = render(<DoAndDontList.Item>Text</DoAndDontList.Item>);
+      const { container } = render(<DoAndDontList.Item>Text</DoAndDontList.Item>)
 
-      expect(container).toMatchSnapshot('DoDontList.Item');
-    });
+      expect(container).toMatchSnapshot('DoDontList.Item')
+    })
 
     describe('list type "do"', () => {
       it('inherits type from context', () => {
         const { container } = render(
           <DoAndDontList listType="do">
             <DoAndDontList.Item>Do</DoAndDontList.Item>
-          </DoAndDontList>,
-        );
+          </DoAndDontList>
+        )
 
-        expect(container.querySelector('.nhsuk-icon--tick')).toBeTruthy();
-        expect(container.querySelector('.nhsuk-icon--cross')).toBeFalsy();
-      });
+        expect(container.querySelector('.nhsuk-icon--tick')).toBeTruthy()
+        expect(container.querySelector('.nhsuk-icon--cross')).toBeFalsy()
+      })
 
       it('items render custom prefix text', () => {
         const { container } = render(
@@ -139,49 +139,49 @@ describe('DoAndDontList', () => {
             </DoAndDontList.Item>
             <DoAndDontList.Item prefixText={undefined}>something good 4</DoAndDontList.Item>
             <DoAndDontList.Item prefixText={null}>something good 5</DoAndDontList.Item>
-          </DoAndDontList>,
-        );
+          </DoAndDontList>
+        )
 
         expect(container.querySelector('.nhsuk-list--tick')?.children[0].textContent).toBe(
-          'do something good 1',
-        );
+          'do something good 1'
+        )
         expect(container.querySelector('.nhsuk-list--tick')?.children[1].textContent).toBe(
-          'something good 2',
-        );
+          'something good 2'
+        )
         expect(container.querySelector('.nhsuk-list--tick')?.children[2].textContent).toBe(
-          'also do something good 3',
-        );
+          'also do something good 3'
+        )
         expect(container.querySelector('.nhsuk-list--tick')?.children[3].textContent).toBe(
-          'something good 4',
-        );
+          'something good 4'
+        )
         expect(container.querySelector('.nhsuk-list--tick')?.children[4].textContent).toBe(
-          'something good 5',
-        );
-      });
-    });
+          'something good 5'
+        )
+      })
+    })
 
     describe('list type "dont"', () => {
       it('inherits type from context', () => {
         const { container } = render(
           <DoAndDontList listType="dont">
             <DoAndDontList.Item>Don&apos;t</DoAndDontList.Item>
-          </DoAndDontList>,
-        );
+          </DoAndDontList>
+        )
 
-        expect(container.querySelector('.nhsuk-icon--tick')).toBeFalsy();
-        expect(container.querySelector('.nhsuk-icon--cross')).toBeTruthy();
-      });
+        expect(container.querySelector('.nhsuk-icon--tick')).toBeFalsy()
+        expect(container.querySelector('.nhsuk-icon--cross')).toBeTruthy()
+      })
 
       it("item includes 'do not' by default", () => {
         const { container } = render(
           <DoAndDontList listType="dont">
             <DoAndDontList.Item>do something bad</DoAndDontList.Item>
-          </DoAndDontList>,
-        );
+          </DoAndDontList>
+        )
         expect(container.querySelector('.nhsuk-list--cross')?.textContent).toEqual(
-          'do not do something bad',
-        );
-      });
+          'do not do something bad'
+        )
+      })
 
       it('items render custom prefix text', () => {
         const { container } = render(
@@ -193,25 +193,25 @@ describe('DoAndDontList', () => {
             </DoAndDontList.Item>
             <DoAndDontList.Item prefixText={undefined}>something bad 4</DoAndDontList.Item>
             <DoAndDontList.Item prefixText={null}>something bad 5</DoAndDontList.Item>
-          </DoAndDontList>,
-        );
+          </DoAndDontList>
+        )
 
         expect(container.querySelector('.nhsuk-list--cross')?.children[0].textContent).toBe(
-          'do not do something bad 1',
-        );
+          'do not do something bad 1'
+        )
         expect(container.querySelector('.nhsuk-list--cross')?.children[1].textContent).toBe(
-          'do not do something bad 2',
-        );
+          'do not do something bad 2'
+        )
         expect(container.querySelector('.nhsuk-list--cross')?.children[2].textContent).toBe(
-          "don't do something bad 3",
-        );
+          "don't do something bad 3"
+        )
         expect(container.querySelector('.nhsuk-list--cross')?.children[3].textContent).toBe(
-          'do not something bad 4',
-        );
+          'do not something bad 4'
+        )
         expect(container.querySelector('.nhsuk-list--cross')?.children[4].textContent).toBe(
-          'something bad 5',
-        );
-      });
-    });
-  });
-});
+          'something bad 5'
+        )
+      })
+    })
+  })
+})

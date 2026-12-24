@@ -1,2 +1,2 @@
-export * from './CheckboxesDivider.js';
-export * from './CheckboxesItem.js';
+export * from './CheckboxesDivider.js'
+export * from './CheckboxesItem.js'

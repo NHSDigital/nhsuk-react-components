@@ -1,7 +1,7 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { Tag } from '#components/content-presentation/tag/index.js';
+import { Tag } from '#components/content-presentation/tag/index.js'
 
 const meta: Meta<typeof Tag> = {
   title: 'Content Presentation/Tag',
@@ -14,20 +14,20 @@ const meta: Meta<typeof Tag> = {
           NHS digital service manual](https://service-manual.nhs.uk/design-system/components/tag)
           for guidance, examples and options.
         </Markdown>
-      ),
-    },
-  },
-};
+      )
+    }
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof Tag>;
+export default meta
+type Story = StoryObj<typeof Tag>
 
 export const Default: Story = {
   name: 'Tag default',
   args: {
-    children: 'Active',
-  },
-};
+    children: 'Active'
+  }
+}
 
 export const Colours: Story = {
   name: 'Tag colours',
@@ -64,5 +64,5 @@ export const Colours: Story = {
         <Tag modifier="yellow">Delayed</Tag>
       </p>
     </>
-  ),
-};
+  )
+}

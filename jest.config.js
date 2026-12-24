@@ -9,9 +9,9 @@ export default {
   setupFilesAfterEnv: ['<rootDir>/src/setupTests.ts'],
   testEnvironment: 'jsdom',
   transform: {
-    '^.+\\.(js|ts|tsx)$': ['babel-jest', { rootMode: 'upward' }],
-  },
-};
+    '^.+\\.(js|ts|tsx)$': ['babel-jest', { rootMode: 'upward' }]
+  }
+}
 
 /**
  * @import { Config } from 'jest'

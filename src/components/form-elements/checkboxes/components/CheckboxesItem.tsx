@@ -1,6 +1,6 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
+import classNames from 'classnames'
 import {
   type ChangeEvent,
   type ComponentPropsWithRef,
@@ -9,25 +9,25 @@ import {
   forwardRef,
   useContext,
   useEffect,
-  useState,
-} from 'react';
+  useState
+} from 'react'
 
-import { HintText } from '#components/form-elements/hint-text/index.js';
-import { Label } from '#components/form-elements/label/index.js';
-import { type ComponentPropsWithDataAttributes, type FormElementProps } from '#util/types/index.js';
+import { HintText } from '#components/form-elements/hint-text/index.js'
+import { Label } from '#components/form-elements/label/index.js'
+import { type ComponentPropsWithDataAttributes, type FormElementProps } from '#util/types/index.js'
 
-import { CheckboxesContext, type ICheckboxesContext } from '../CheckboxesContext.js';
+import { CheckboxesContext, type ICheckboxesContext } from '../CheckboxesContext.js'
 
 export interface CheckboxesItemElementProps extends ComponentPropsWithoutRef<'input'> {
-  conditional?: ReactNode;
-  forceShowConditional?: boolean;
-  conditionalProps?: ComponentPropsWithRef<'div'>;
-  exclusive?: true;
-  exclusiveGroup?: string;
+  conditional?: ReactNode
+  forceShowConditional?: boolean
+  conditionalProps?: ComponentPropsWithRef<'div'>
+  exclusive?: true
+  exclusiveGroup?: string
 }
 
 export type CheckboxesItemProps = CheckboxesItemElementProps &
-  Omit<FormElementProps, 'fieldsetProps' | 'label' | 'legend' | 'legendProps'>;
+  Omit<FormElementProps, 'fieldsetProps' | 'label' | 'legend' | 'legendProps'>
 
 export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
   (props, forwardedRef) => {
@@ -47,40 +47,40 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
       exclusiveGroup,
       onChange,
       ...rest
-    } = props;
+    } = props
 
     const {
       name,
       getBoxId,
       leaseReference,
       unleaseReference,
-      handleChange: ctxHandleChange,
-    } = useContext<ICheckboxesContext>(CheckboxesContext);
+      handleChange: ctxHandleChange
+    } = useContext<ICheckboxesContext>(CheckboxesContext)
 
-    const [checkboxReference] = useState<string>(leaseReference());
-    const inputID = id || getBoxId(checkboxReference);
+    const [checkboxReference] = useState<string>(leaseReference())
+    const inputID = id || getBoxId(checkboxReference)
 
     const isChecked =
       // 1. Checkbox is checked via props
       !!(checked || defaultChecked) ||
       // 2. Checkbox should be checked (to show conditional)
-      forceShowConditional;
+      forceShowConditional
 
-    const { className: labelClassName, ...restLabelProps } = labelProps || {};
-    const { className: hintClassName, ...restHintProps } = hintProps || {};
-    const { className: conditionalClassName, ...restConditionalProps } = conditionalProps || {};
+    const { className: labelClassName, ...restLabelProps } = labelProps || {}
+    const { className: hintClassName, ...restHintProps } = hintProps || {}
+    const { className: conditionalClassName, ...restConditionalProps } = conditionalProps || {}
 
-    useEffect(() => () => unleaseReference(checkboxReference));
+    useEffect(() => () => unleaseReference(checkboxReference))
 
-    const inputProps: ComponentPropsWithDataAttributes<'input'> = rest;
+    const inputProps: ComponentPropsWithDataAttributes<'input'> = rest
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
       if (onChange) {
-        onChange(e);
+        onChange(e)
       }
 
-      ctxHandleChange(e);
-    };
+      ctxHandleChange(e)
+    }
 
     return (
       <>
@@ -121,7 +121,7 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
             className={classNames(
               'nhsuk-checkboxes__conditional',
               { 'nhsuk-checkboxes__conditional--hidden': !isChecked },
-              conditionalClassName,
+              conditionalClassName
             )}
             id={`${inputID}--conditional`}
             {...restConditionalProps}
@@ -130,8 +130,8 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
           </div>
         )}
       </>
-    );
-  },
-);
+    )
+  }
+)
 
-CheckboxesItem.displayName = 'Checkboxes.Item';
+CheckboxesItem.displayName = 'Checkboxes.Item'

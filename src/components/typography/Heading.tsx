@@ -1,13 +1,13 @@
-import classNames from 'classnames';
-import { type ElementType, type HTMLAttributes, type ReactElement, forwardRef } from 'react';
+import classNames from 'classnames'
+import { type ElementType, type HTMLAttributes, type ReactElement, forwardRef } from 'react'
 
-import { type NHSUKSize } from '#util/types/NHSUKTypes.js';
+import { type NHSUKSize } from '#util/types/NHSUKTypes.js'
 
 export interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
-  headingLevel?: Extract<ElementType, 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'>;
-  sizePrefix?: string;
-  size?: NHSUKSize;
-  visuallyHiddenText?: string | ReactElement;
+  headingLevel?: Extract<ElementType, 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'>
+  sizePrefix?: string
+  size?: NHSUKSize
+  visuallyHiddenText?: string | ReactElement
 }
 
 export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>((props, forwardedRef) => {
@@ -19,13 +19,13 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>((props, forw
     size,
     visuallyHiddenText,
     ...rest
-  } = props;
+  } = props
 
-  let Element = headingLevel;
+  let Element = headingLevel
 
   if (!['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(Element.toLowerCase())) {
-    console.error(`Heading: Invalid headingLevel prop: ${props.headingLevel}`);
-    Element = 'h1';
+    console.error(`Heading: Invalid headingLevel prop: ${props.headingLevel}`)
+    Element = 'h1'
   }
 
   return (
@@ -52,7 +52,7 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>((props, forw
         <>{children}</>
       )}
     </Element>
-  );
-});
+  )
+})
 
-Heading.displayName = 'Heading';
+Heading.displayName = 'Heading'

@@ -11,17 +11,17 @@ export default {
       files: '*.md',
       options: {
         embeddedLanguageFormatting: 'off',
-        singleQuote: false,
-      },
+        singleQuote: false
+      }
     },
     {
       files: '*.tsx',
       options: {
-        printWidth: 100,
-      },
-    },
-  ],
-};
+        printWidth: 100
+      }
+    }
+  ]
+}
 
 /**
  * @import { Config } from 'prettier'

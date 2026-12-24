@@ -1,17 +1,17 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, forwardRef } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, forwardRef } from 'react'
 
-import { Heading, type HeadingProps } from '#components/typography/Heading.js';
+import { Heading, type HeadingProps } from '#components/typography/Heading.js'
 
-import { DoAndDontListContext, type DoAndDontListType } from './DoAndDontListContext.js';
-import { DoAndDontListItem } from './components/index.js';
+import { DoAndDontListContext, type DoAndDontListType } from './DoAndDontListContext.js'
+import { DoAndDontListItem } from './components/index.js'
 
 export interface DoAndDontListProps
   extends ComponentPropsWithoutRef<'div'>, Pick<HeadingProps, 'headingLevel'> {
-  listType: DoAndDontListType;
-  heading?: string;
+  listType: DoAndDontListType
+  heading?: string
 }
 
 const DoAndDontListComponent = forwardRef<HTMLDivElement, DoAndDontListProps>(
@@ -25,18 +25,18 @@ const DoAndDontListComponent = forwardRef<HTMLDivElement, DoAndDontListProps>(
         className={classNames(
           'nhsuk-list',
           { 'nhsuk-list--tick': listType === 'do' },
-          { 'nhsuk-list--cross': listType === 'dont' },
+          { 'nhsuk-list--cross': listType === 'dont' }
         )}
         role="list"
       >
         <DoAndDontListContext.Provider value={listType}>{children}</DoAndDontListContext.Provider>
       </ul>
     </div>
-  ),
-);
+  )
+)
 
-DoAndDontListComponent.displayName = 'DoAndDontList';
+DoAndDontListComponent.displayName = 'DoAndDontList'
 
 export const DoAndDontList = Object.assign(DoAndDontListComponent, {
-  Item: DoAndDontListItem,
-});
+  Item: DoAndDontListItem
+})

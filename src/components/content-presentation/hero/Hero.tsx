@@ -1,16 +1,16 @@
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, type FC, forwardRef } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type FC, forwardRef } from 'react'
 
-import { Col, Container, Row } from '#components/layout/index.js';
-import { Heading, type HeadingProps } from '#components/typography/Heading.js';
+import { Col, Container, Row } from '#components/layout/index.js'
+import { Heading, type HeadingProps } from '#components/typography/Heading.js'
 
 export interface HeroContentProps extends ComponentPropsWithoutRef<'div'> {
-  hasImage: boolean;
+  hasImage: boolean
 }
 
 export const HeroContent: FC<HeroContentProps> = ({ children, hasImage }) => {
   if (!children) {
-    return null;
+    return null
   }
   return (
     <Container className={classNames({ 'nhsuk-hero--border': hasImage })}>
@@ -27,8 +27,8 @@ export const HeroContent: FC<HeroContentProps> = ({ children, hasImage }) => {
         </Col>
       </Row>
     </Container>
-  );
-};
+  )
+}
 
 export const HeroHeading: FC<HeadingProps> = ({ className, headingLevel = 'h1', ...rest }) => (
   <Heading
@@ -36,14 +36,14 @@ export const HeroHeading: FC<HeadingProps> = ({ className, headingLevel = 'h1', 
     headingLevel={headingLevel}
     {...rest}
   />
-);
+)
 
 export const HeroText: FC<ComponentPropsWithoutRef<'p'>> = ({ className, ...rest }) => (
   <p className={classNames('nhsuk-body-l nhsuk-u-margin-bottom-0', className)} {...rest} />
-);
+)
 
 export interface HeroProps extends ComponentPropsWithoutRef<'div'> {
-  imageSrc?: string;
+  imageSrc?: string
 }
 
 const HeroComponent = forwardRef<HTMLElement, HeroProps>(
@@ -53,7 +53,7 @@ const HeroComponent = forwardRef<HTMLElement, HeroProps>(
         'nhsuk-hero',
         { 'nhsuk-hero--image': imageSrc },
         { 'nhsuk-hero--image-description': imageSrc && children },
-        className,
+        className
       )}
       style={imageSrc ? { backgroundImage: `url('${imageSrc}')` } : undefined}
       ref={forwardedRef}
@@ -67,14 +67,14 @@ const HeroComponent = forwardRef<HTMLElement, HeroProps>(
         <HeroContent hasImage={Boolean(imageSrc)}>{children}</HeroContent>
       )}
     </section>
-  ),
-);
+  )
+)
 
-HeroComponent.displayName = 'Hero';
-HeroHeading.displayName = 'Hero.Heading';
-HeroText.displayName = 'Hero.Text';
+HeroComponent.displayName = 'Hero'
+HeroHeading.displayName = 'Hero.Heading'
+HeroText.displayName = 'Hero.Text'
 
 export const Hero = Object.assign(HeroComponent, {
   Heading: HeroHeading,
-  Text: HeroText,
-});
+  Text: HeroText
+})

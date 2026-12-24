@@ -1,7 +1,7 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { ErrorSummary } from '#components/form-elements/error-summary/index.js';
+import { ErrorSummary } from '#components/form-elements/error-summary/index.js'
 
 const meta: Meta<typeof ErrorSummary> = {
   title: 'Form Elements/Error summary',
@@ -15,13 +15,13 @@ const meta: Meta<typeof ErrorSummary> = {
           manual](https://service-manual.nhs.uk/design-system/components/error-summary) for
           guidance, examples and options.
         </Markdown>
-      ),
-    },
-  },
-};
+      )
+    }
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof ErrorSummary>;
+export default meta
+type Story = StoryObj<typeof ErrorSummary>
 
 export const Default: Story = {
   name: 'Error summary default',
@@ -35,8 +35,8 @@ export const Default: Story = {
         </ErrorSummary.ListItem>
       </ErrorSummary.List>
     </ErrorSummary>
-  ),
-};
+  )
+}
 
 export const WithMultipleErrors: Story = {
   name: 'Error summary with multiple errors',
@@ -52,8 +52,8 @@ export const WithMultipleErrors: Story = {
         </ErrorSummary.ListItem>
       </ErrorSummary.List>
     </ErrorSummary>
-  ),
-};
+  )
+}
 
 export const WithoutDescription: Story = {
   name: 'Error summary without description',
@@ -66,8 +66,8 @@ export const WithoutDescription: Story = {
         </ErrorSummary.ListItem>
       </ErrorSummary.List>
     </ErrorSummary>
-  ),
-};
+  )
+}
 
 export const WithoutErrorList: Story = {
   name: 'Error summary without error list',
@@ -76,13 +76,13 @@ export const WithoutErrorList: Story = {
       <ErrorSummary.Title>There is a problem</ErrorSummary.Title>
       <p>Describe the errors and how to correct them</p>
     </ErrorSummary>
-  ),
-};
+  )
+}
 
 export const WithAutoFocusDisabled: Story = {
   name: 'Error summary with auto-focus disabled',
   args: {
-    disableAutoFocus: true,
+    disableAutoFocus: true
   },
-  render: Default.render,
-};
+  render: Default.render
+}

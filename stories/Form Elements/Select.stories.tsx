@@ -1,8 +1,8 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { Button } from '#components/form-elements/button/Button.js';
-import { Select } from '#components/form-elements/select/index.js';
+import { Button } from '#components/form-elements/button/Button.js'
+import { Select } from '#components/form-elements/select/index.js'
 
 const meta: Meta<typeof Select> = {
   title: 'Form Elements/Select',
@@ -16,12 +16,12 @@ const meta: Meta<typeof Select> = {
           manual](https://service-manual.nhs.uk/design-system/components/select) for guidance,
           examples and options.
         </Markdown>
-      ),
-    },
+      )
+    }
   },
   args: {
     label: 'Sort by',
-    labelProps: { isPageHeading: true },
+    labelProps: { isPageHeading: true }
   },
   render: (args) => (
     <Select {...args}>
@@ -36,11 +36,11 @@ const meta: Meta<typeof Select> = {
       <Select.Option value="westmidlands">West Midlands</Select.Option>
       <Select.Option value="yorkshire">Yorkshire and the Humber</Select.Option>
     </Select>
-  ),
-};
+  )
+}
 
-export default meta;
-type Story = StoryObj<typeof Select>;
+export default meta
+type Story = StoryObj<typeof Select>
 
 export const Default: Story = {
   name: 'Select default',
@@ -51,30 +51,30 @@ export const Default: Story = {
       <Select.Option value="views">Most view</Select.Option>
       <Select.Option value="comments">Most comments</Select.Option>
     </Select>
-  ),
-};
+  )
+}
 
 export const SelectWithHint: Story = {
   name: 'Select with hint',
   args: {
-    hint: 'This can be different to where you went before',
-  },
-};
+    hint: 'This can be different to where you went before'
+  }
+}
 
 export const SelectWithError: Story = {
   name: 'Select with error message',
   args: {
-    error: 'Select a location',
-  },
-};
+    error: 'Select a location'
+  }
+}
 
 export const SelectWithErrorAndHint: Story = {
   name: 'Select with error message and hint',
   args: {
     hint: 'This can be different to where you went before',
-    error: 'Select a location',
-  },
-};
+    error: 'Select a location'
+  }
+}
 
 export const SelectWithDivider: Story = {
   name: 'Select with divider',
@@ -86,8 +86,8 @@ export const SelectWithDivider: Story = {
       <Select.Option value="last-name-ascending">Last name (A to Z)</Select.Option>
       <Select.Option value="last-name-descending">Last name (Z to A)</Select.Option>
     </Select>
-  ),
-};
+  )
+}
 
 export const SelectWithButton: Story = {
   name: 'Select with button',
@@ -97,10 +97,10 @@ export const SelectWithButton: Story = {
         <Button secondary small>
           Search
         </Button>
-      ),
-    },
-  },
-};
+      )
+    }
+  }
+}
 
 export const SelectWithButtonAndError: Story = {
   name: 'Select with button and error message',
@@ -111,7 +111,7 @@ export const SelectWithButtonAndError: Story = {
         <Button secondary small>
           Search
         </Button>
-      ),
-    },
-  },
-};
+      )
+    }
+  }
+}

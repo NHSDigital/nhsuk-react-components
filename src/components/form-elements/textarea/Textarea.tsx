@@ -1,15 +1,15 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, forwardRef } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, forwardRef } from 'react'
 
-import { FormGroup } from '#components/utils/index.js';
-import { type FormElementProps } from '#util/types/FormTypes.js';
+import { FormGroup } from '#components/utils/index.js'
+import { type FormElementProps } from '#util/types/FormTypes.js'
 
-export type TextareaElementProps = ComponentPropsWithoutRef<'textarea'>;
+export type TextareaElementProps = ComponentPropsWithoutRef<'textarea'>
 
 export type TextareaProps = TextareaElementProps &
-  Omit<FormElementProps, 'fieldsetProps' | 'legend' | 'legendProps'>;
+  Omit<FormElementProps, 'fieldsetProps' | 'legend' | 'legendProps'>
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>((props, forwardedRef) => (
   <FormGroup<TextareaProps, 'textarea'> inputType="textarea" {...props}>
@@ -24,6 +24,6 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>((props, f
       </>
     )}
   </FormGroup>
-));
+))
 
-Textarea.displayName = 'Textarea';
+Textarea.displayName = 'Textarea'

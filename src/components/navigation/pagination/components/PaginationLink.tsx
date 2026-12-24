@@ -1,11 +1,11 @@
-import { forwardRef } from 'react';
+import { forwardRef } from 'react'
 
-import { ArrowLeftIcon, ArrowRightIcon } from '#components/content-presentation/index.js';
-import { type AsElementLink } from '#util/types/LinkTypes.js';
+import { ArrowLeftIcon, ArrowRightIcon } from '#components/content-presentation/index.js'
+import { type AsElementLink } from '#util/types/LinkTypes.js'
 
-import { PaginationLinkText, type PaginationLinkTextProps } from './PaginationLinkText.js';
+import { PaginationLinkText, type PaginationLinkTextProps } from './PaginationLinkText.js'
 
-export type PaginationLinkProps = PaginationLinkTextProps & AsElementLink<HTMLAnchorElement>;
+export type PaginationLinkProps = PaginationLinkTextProps & AsElementLink<HTMLAnchorElement>
 
 export const PaginationLink = forwardRef<HTMLAnchorElement, PaginationLinkProps>(
   ({ className, asElement: Element = 'a', ...rest }, forwardedRef) => {
@@ -18,17 +18,17 @@ export const PaginationLink = forwardRef<HTMLAnchorElement, PaginationLinkProps>
       number,
       visuallyHiddenText = `Page ${number}`,
       ...elementRest
-    } = rest;
+    } = rest
 
-    const isPrevious = !!previous && !next;
-    const isNext = !!next && !previous;
+    const isPrevious = !!previous && !next
+    const isNext = !!next && !previous
 
     const classNameLink =
       isPrevious || isNext
         ? isPrevious
           ? 'nhsuk-pagination__previous'
           : 'nhsuk-pagination__next'
-        : undefined;
+        : undefined
 
     return (
       <Element
@@ -52,8 +52,8 @@ export const PaginationLink = forwardRef<HTMLAnchorElement, PaginationLinkProps>
           </>
         )}
       </Element>
-    );
-  },
-);
+    )
+  }
+)
 
-PaginationLink.displayName = 'Pagination.Link';
+PaginationLink.displayName = 'Pagination.Link'

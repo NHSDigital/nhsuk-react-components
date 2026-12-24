@@ -1,7 +1,7 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { WarningCallout } from '#components/content-presentation/warning-callout/index.js';
+import { WarningCallout } from '#components/content-presentation/warning-callout/index.js'
 
 const meta: Meta<typeof WarningCallout> = {
   title: 'Content Presentation/Warning callout',
@@ -15,13 +15,13 @@ const meta: Meta<typeof WarningCallout> = {
           manual](https://service-manual.nhs.uk/design-system/components/warning-callout) for
           guidance, examples and options.
         </Markdown>
-      ),
-    },
-  },
-};
+      )
+    }
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof WarningCallout>;
+export default meta
+type Story = StoryObj<typeof WarningCallout>
 
 export const Default: Story = {
   name: 'Warning callout default',
@@ -33,8 +33,8 @@ export const Default: Story = {
         including herbal medicines, vitamins or supplements.
       </p>
     </WarningCallout>
-  ),
-};
+  )
+}
 
 export const WithCustomHeading: Story = {
   name: 'Warning callout with custom heading',
@@ -46,8 +46,8 @@ export const WithCustomHeading: Story = {
         usually 5 days after the spots first appeared.
       </p>
     </WarningCallout>
-  ),
-};
+  )
+}
 
 export const WithCustomHeadingLevel: Story = {
   name: 'Warning callout with custom heading level',
@@ -59,5 +59,5 @@ export const WithCustomHeadingLevel: Story = {
         usually 5 days after the spots first appeared.
       </p>
     </WarningCallout>
-  ),
-};
+  )
+}

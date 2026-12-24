@@ -1,7 +1,7 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { Tabs } from '#components/content-presentation/tabs/index.js';
+import { Tabs } from '#components/content-presentation/tabs/index.js'
 
 const meta: Meta<typeof Tabs> = {
   title: 'Content Presentation/Tabs',
@@ -14,14 +14,14 @@ const meta: Meta<typeof Tabs> = {
           NHS digital service manual](https://service-manual.nhs.uk/design-system/components/tabs)
           for guidance, examples and options.
         </Markdown>
-      ),
+      )
     },
-    width: 'full',
-  },
-};
+    width: 'full'
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof Tabs>;
+export default meta
+type Story = StoryObj<typeof Tabs>
 
 export const Default: Story = {
   name: 'Tabs default',
@@ -46,5 +46,5 @@ export const Default: Story = {
         <p>Past month contents go here</p>
       </Tabs.Contents>
     </Tabs>
-  ),
-};
+  )
+}

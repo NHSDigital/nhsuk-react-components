@@ -1,8 +1,8 @@
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, type FC, forwardRef } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type FC, forwardRef } from 'react'
 
 export interface DetailsProps extends ComponentPropsWithoutRef<'details'> {
-  expander?: boolean;
+  expander?: boolean
 }
 
 const DetailsComponent = forwardRef<HTMLDetailsElement, DetailsProps>(
@@ -12,8 +12,8 @@ const DetailsComponent = forwardRef<HTMLDetailsElement, DetailsProps>(
       ref={forwardedRef}
       {...rest}
     />
-  ),
-);
+  )
+)
 
 export const DetailsSummary = forwardRef<HTMLElement, ComponentPropsWithoutRef<'div'>>(
   ({ children, className, ...rest }, forwardedRef) => (
@@ -24,25 +24,25 @@ export const DetailsSummary = forwardRef<HTMLElement, ComponentPropsWithoutRef<'
     >
       <span className="nhsuk-details__summary-text">{children}</span>
     </summary>
-  ),
-);
+  )
+)
 
 export const DetailsText: FC<ComponentPropsWithoutRef<'div'>> = ({ className, ...rest }) => (
   <div className={classNames('nhsuk-details__text', className)} {...rest} />
-);
+)
 
 export const DetailsExpanderGroup: FC<ComponentPropsWithoutRef<'div'>> = ({
   className,
   ...rest
-}) => <div className={classNames('nhsuk-expander-group', className)} {...rest} />;
+}) => <div className={classNames('nhsuk-expander-group', className)} {...rest} />
 
-DetailsComponent.displayName = 'Details';
-DetailsSummary.displayName = 'Details.Summary';
-DetailsText.displayName = 'Details.Text';
-DetailsExpanderGroup.displayName = 'Details.ExpanderGroup';
+DetailsComponent.displayName = 'Details'
+DetailsSummary.displayName = 'Details.Summary'
+DetailsText.displayName = 'Details.Text'
+DetailsExpanderGroup.displayName = 'Details.ExpanderGroup'
 
 export const Details = Object.assign(DetailsComponent, {
   Summary: DetailsSummary,
   Text: DetailsText,
-  ExpanderGroup: DetailsExpanderGroup,
-});
+  ExpanderGroup: DetailsExpanderGroup
+})

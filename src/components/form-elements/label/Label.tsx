@@ -1,11 +1,11 @@
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, type FC } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type FC } from 'react'
 
-import { Heading, type HeadingProps } from '#components/typography/Heading.js';
-import { type NHSUKSize } from '#util/types/NHSUKTypes.js';
+import { Heading, type HeadingProps } from '#components/typography/Heading.js'
+import { type NHSUKSize } from '#util/types/NHSUKTypes.js'
 
 export interface LabelComponentProps extends ComponentPropsWithoutRef<'label'> {
-  size?: Exclude<NHSUKSize, 'xxs' | 'xs'>;
+  size?: Exclude<NHSUKSize, 'xxs' | 'xs'>
 }
 
 const LabelComponent: FC<LabelComponentProps> = ({ className, size, ...rest }) => (
@@ -14,19 +14,19 @@ const LabelComponent: FC<LabelComponentProps> = ({ className, size, ...rest }) =
     className={classNames('nhsuk-label', { [`nhsuk-label--${size}`]: size }, className)}
     {...rest}
   />
-);
+)
 
 export interface LabelProps
   extends ComponentPropsWithoutRef<'label'>, Pick<HeadingProps, 'headingLevel'> {
-  isPageHeading?: boolean;
-  size?: Exclude<NHSUKSize, 'xxs' | 'xs'>;
+  isPageHeading?: boolean
+  size?: Exclude<NHSUKSize, 'xxs' | 'xs'>
 }
 
 export const Label: FC<LabelProps> = (props) => {
-  const { children, isPageHeading, headingLevel = 'h1', ...rest } = props;
+  const { children, isPageHeading, headingLevel = 'h1', ...rest } = props
 
   if (!children) {
-    return null;
+    return null
   }
 
   if (isPageHeading || props.headingLevel) {
@@ -34,10 +34,10 @@ export const Label: FC<LabelProps> = (props) => {
       <Heading className="nhsuk-label-wrapper" headingLevel={headingLevel}>
         <LabelComponent {...rest}>{children}</LabelComponent>
       </Heading>
-    );
+    )
   }
 
-  return <LabelComponent {...rest}>{children}</LabelComponent>;
-};
+  return <LabelComponent {...rest}>{children}</LabelComponent>
+}
 
-Label.displayName = 'Label';
+Label.displayName = 'Label'

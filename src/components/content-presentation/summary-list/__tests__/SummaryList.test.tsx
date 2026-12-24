@@ -1,56 +1,56 @@
-import { render } from '@testing-library/react';
-import { type ComponentProps, createRef } from 'react';
+import { render } from '@testing-library/react'
+import { type ComponentProps, createRef } from 'react'
 
-import { SummaryList } from '..';
+import { SummaryList } from '..'
 
 describe('SummaryList', () => {
   it('matches snapshot', () => {
-    const { container } = render(<SummaryList />);
+    const { container } = render(<SummaryList />)
 
-    expect(container).toMatchSnapshot('SummaryList');
-  });
+    expect(container).toMatchSnapshot('SummaryList')
+  })
 
   it('matches snapshot without border', () => {
-    const { container } = render(<SummaryList noBorder />);
+    const { container } = render(<SummaryList noBorder />)
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('forwards refs', () => {
-    const ref = createRef<HTMLDListElement>();
+    const ref = createRef<HTMLDListElement>()
 
-    const { container } = render(<SummaryList ref={ref} />);
+    const { container } = render(<SummaryList ref={ref} />)
 
-    const insetTextEl = container.querySelector('dl');
+    const insetTextEl = container.querySelector('dl')
 
-    expect(ref.current).toBe(insetTextEl);
-    expect(ref.current).toHaveClass('nhsuk-summary-list');
-  });
+    expect(ref.current).toBe(insetTextEl)
+    expect(ref.current).toHaveClass('nhsuk-summary-list')
+  })
 
   it('adds css classes when noBorder prop supplied', () => {
-    const { container } = render(<SummaryList noBorder />);
+    const { container } = render(<SummaryList noBorder />)
 
-    expect(container.querySelector('.nhsuk-summary-list--no-border')).toBeTruthy();
-  });
+    expect(container.querySelector('.nhsuk-summary-list--no-border')).toBeTruthy()
+  })
 
   describe('SummaryList.Row', () => {
     it('matches snapshot', () => {
-      const { container } = render(<SummaryList.Row>Row</SummaryList.Row>);
+      const { container } = render(<SummaryList.Row>Row</SummaryList.Row>)
 
-      expect(container).toHaveTextContent('Row');
-      expect(container).toMatchSnapshot();
-    });
+      expect(container).toHaveTextContent('Row')
+      expect(container).toMatchSnapshot()
+    })
 
     it('matches snapshot with key and value', () => {
       const { container } = render(
         <SummaryList.Row>
           <SummaryList.Key>Name</SummaryList.Key>
           <SummaryList.Value>Karen Francis</SummaryList.Value>
-        </SummaryList.Row>,
-      );
+        </SummaryList.Row>
+      )
 
-      expect(container).toMatchSnapshot();
-    });
+      expect(container).toMatchSnapshot()
+    })
 
     it('matches snapshot with key, value and action', () => {
       const { container } = render(
@@ -60,11 +60,11 @@ describe('SummaryList', () => {
           <SummaryList.Action href="#" visuallyHiddenText="name">
             Change
           </SummaryList.Action>
-        </SummaryList.Row>,
-      );
+        </SummaryList.Row>
+      )
 
-      expect(container).toMatchSnapshot();
-    });
+      expect(container).toMatchSnapshot()
+    })
 
     it('matches snapshot with key, value and multiple actions', () => {
       const { container } = render(
@@ -77,56 +77,56 @@ describe('SummaryList', () => {
           <SummaryList.Action href="#" visuallyHiddenText="name">
             Delete
           </SummaryList.Action>
-        </SummaryList.Row>,
-      );
+        </SummaryList.Row>
+      )
 
-      expect(container).toMatchSnapshot();
-    });
+      expect(container).toMatchSnapshot()
+    })
 
     it('matches snapshot without border', () => {
-      const { container } = render(<SummaryList.Row noBorder>Row</SummaryList.Row>);
+      const { container } = render(<SummaryList.Row noBorder>Row</SummaryList.Row>)
 
-      expect(container).toHaveTextContent('Row');
-      expect(container).toMatchSnapshot();
-    });
-  });
+      expect(container).toHaveTextContent('Row')
+      expect(container).toMatchSnapshot()
+    })
+  })
 
   describe('SummaryList.Key', () => {
     it('matches snapshot', () => {
-      const { container } = render(<SummaryList.Key>Example key</SummaryList.Key>);
+      const { container } = render(<SummaryList.Key>Example key</SummaryList.Key>)
 
-      expect(container).toHaveTextContent('Example key');
-      expect(container).toMatchSnapshot();
-    });
-  });
+      expect(container).toHaveTextContent('Example key')
+      expect(container).toMatchSnapshot()
+    })
+  })
 
   describe('SummaryList.Value', () => {
     it('matches snapshot', () => {
-      const { container } = render(<SummaryList.Value>Example value</SummaryList.Value>);
+      const { container } = render(<SummaryList.Value>Example value</SummaryList.Value>)
 
-      expect(container).toHaveTextContent('Example value');
-      expect(container).toMatchSnapshot();
-    });
-  });
+      expect(container).toHaveTextContent('Example value')
+      expect(container).toMatchSnapshot()
+    })
+  })
 
   describe('SummaryList.Action', () => {
     it('matches snapshot', () => {
-      const { container } = render(<SummaryList.Action href="#">Edit</SummaryList.Action>);
+      const { container } = render(<SummaryList.Action href="#">Edit</SummaryList.Action>)
 
-      expect(container).toHaveTextContent('Edit');
-      expect(container).toMatchSnapshot();
-    });
+      expect(container).toHaveTextContent('Edit')
+      expect(container).toMatchSnapshot()
+    })
 
     it('matches snapshot with visually hidden text', () => {
       const { container } = render(
         <SummaryList.Action href="#" visuallyHiddenText="example key">
           Edit
-        </SummaryList.Action>,
-      );
+        </SummaryList.Action>
+      )
 
-      expect(container).toHaveTextContent('Edit example key');
-      expect(container).toMatchSnapshot();
-    });
+      expect(container).toHaveTextContent('Edit example key')
+      expect(container).toMatchSnapshot()
+    })
 
     it('renders with visually hidden HTML', () => {
       const { container } = render(
@@ -139,15 +139,15 @@ describe('SummaryList', () => {
           }
         >
           Edit
-        </SummaryList.Action>,
-      );
+        </SummaryList.Action>
+      )
 
-      const visuallyHiddenEl = container.querySelector('.nhsuk-u-visually-hidden');
+      const visuallyHiddenEl = container.querySelector('.nhsuk-u-visually-hidden')
 
-      expect(visuallyHiddenEl).toContainHTML('example key <em>with HTML</em>');
-      expect(container).toHaveTextContent('Edit example key with HTML');
-      expect(container).toMatchSnapshot();
-    });
+      expect(visuallyHiddenEl).toContainHTML('example key <em>with HTML</em>')
+      expect(container).toHaveTextContent('Edit example key with HTML')
+      expect(container).toMatchSnapshot()
+    })
 
     it('renders as custom element', () => {
       function CustomLink({ children, href, ...rest }: ComponentProps<'a'>) {
@@ -155,33 +155,33 @@ describe('SummaryList', () => {
           <a href={href} {...rest} data-custom-link="true">
             {children}
           </a>
-        );
+        )
       }
 
       const { container } = render(
         <SummaryList.Action href="#" visuallyHiddenText="example key" asElement={CustomLink}>
           Edit
-        </SummaryList.Action>,
-      );
+        </SummaryList.Action>
+      )
 
-      const rowActionEl = container.querySelector('a');
+      const rowActionEl = container.querySelector('a')
 
-      expect(rowActionEl?.dataset).toHaveProperty('customLink', 'true');
-    });
+      expect(rowActionEl?.dataset).toHaveProperty('customLink', 'true')
+    })
 
     it('forwards refs', () => {
-      const ref = createRef<HTMLAnchorElement>();
+      const ref = createRef<HTMLAnchorElement>()
 
       const { container } = render(
         <SummaryList.Action href="#" visuallyHiddenText="example key" ref={ref}>
           Edit
-        </SummaryList.Action>,
-      );
+        </SummaryList.Action>
+      )
 
-      const rowActionEl = container.querySelector('a');
+      const rowActionEl = container.querySelector('a')
 
-      expect(ref.current).toBe(rowActionEl);
-      expect(ref.current).toHaveAttribute('href', '#');
-    });
-  });
-});
+      expect(ref.current).toBe(rowActionEl)
+      expect(ref.current).toHaveAttribute('href', '#')
+    })
+  })
+})

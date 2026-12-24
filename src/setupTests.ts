@@ -1,10 +1,10 @@
-import { TextDecoder, TextEncoder } from 'node:util';
+import { TextDecoder, TextEncoder } from 'node:util'
 
-import '@testing-library/jest-dom';
-import { configure } from '@testing-library/react';
-import { outdent } from 'outdent';
+import '@testing-library/jest-dom'
+import { configure } from '@testing-library/react'
+import { outdent } from 'outdent'
 
-configure({ reactStrictMode: true });
+configure({ reactStrictMode: true })
 
 /**
  * Polyfill TextEncoder/TextDecoder for ReactDOM
@@ -16,15 +16,15 @@ Object.defineProperties(globalThis, {
     value: TextEncoder,
     configurable: true,
     enumerable: false,
-    writable: true,
+    writable: true
   },
   TextDecoder: {
     value: TextDecoder,
     configurable: true,
     enumerable: false,
-    writable: true,
-  },
-});
+    writable: true
+  }
+})
 
 /**
  * Polyfill Element methods for NHS.UK frontend error summary
@@ -32,8 +32,8 @@ Object.defineProperties(globalThis, {
  * @see {@link https://github.com/jsdom/jsdom/issues/1695}
  */
 Object.defineProperties(Element.prototype, {
-  scrollIntoView: { value: jest.fn() },
-});
+  scrollIntoView: { value: jest.fn() }
+})
 
 /**
  * Polyfill `matchMedia()` for NHS.UK frontend tabs
@@ -48,12 +48,12 @@ Object.defineProperty(globalThis, 'matchMedia', {
     addEventListener: jest.fn(),
     removeListener: jest.fn(),
     removeEventListener: jest.fn(),
-    dispatchEvent: jest.fn(),
-  })),
-});
+    dispatchEvent: jest.fn()
+  }))
+})
 
 beforeEach(() => {
-  const stylesheet = document.createElement('style');
+  const stylesheet = document.createElement('style')
 
   stylesheet.innerHTML = outdent`
     :root {
@@ -62,11 +62,11 @@ beforeEach(() => {
       --nhsuk-breakpoint-desktop: 48.0625rem;
       --nhsuk-breakpoint-large-desktop: 61.875rem;
     }
-  `;
+  `
 
   // Add styles for NHS.UK frontend checks
-  document.head.appendChild(stylesheet);
+  document.head.appendChild(stylesheet)
 
   // Flag NHS.UK frontend as supported
-  document.body.classList.add('nhsuk-frontend-supported');
-});
+  document.body.classList.add('nhsuk-frontend-supported')
+})

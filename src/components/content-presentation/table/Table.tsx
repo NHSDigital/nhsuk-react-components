@@ -1,17 +1,11 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
-import {
-  type ComponentPropsWithoutRef,
-  type ReactNode,
-  forwardRef,
-  useMemo,
-  useState,
-} from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type ReactNode, forwardRef, useMemo, useState } from 'react'
 
-import { type Card as _Card } from '#components/navigation/card/index.js';
+import { type Card as _Card } from '#components/navigation/card/index.js'
 
-import { type ITableContext, TableContext } from './TableContext.js';
+import { type ITableContext, TableContext } from './TableContext.js'
 import {
   TableBody,
   TableCaption,
@@ -19,14 +13,14 @@ import {
   TableCell,
   TableContainer,
   TableHead,
-  TableRow,
-} from './components/index.js';
+  TableRow
+} from './components/index.js'
 
 export interface TableProps extends ComponentPropsWithoutRef<'table'> {
-  firstCellIsHeader?: boolean;
-  responsive?: boolean;
-  caption?: ReactNode;
-  captionProps?: TableCaptionProps;
+  firstCellIsHeader?: boolean
+  responsive?: boolean
+  caption?: ReactNode
+  captionProps?: TableCaptionProps
 }
 
 const TableComponent = forwardRef<HTMLTableElement, TableProps>((props, forwardedRef) => {
@@ -38,18 +32,18 @@ const TableComponent = forwardRef<HTMLTableElement, TableProps>((props, forwarde
     firstCellIsHeader = false,
     responsive = false,
     ...rest
-  } = props;
+  } = props
 
-  const [headings, setHeadings] = useState<ReactNode[]>([]);
+  const [headings, setHeadings] = useState<ReactNode[]>([])
 
   const contextValue: ITableContext = useMemo(() => {
     return {
       firstCellIsHeader,
       headings,
       responsive,
-      setHeadings,
-    };
-  }, [firstCellIsHeader, headings, responsive, setHeadings]);
+      setHeadings
+    }
+  }, [firstCellIsHeader, headings, responsive, setHeadings])
 
   return (
     <TableContext.Provider value={contextValue}>
@@ -57,7 +51,7 @@ const TableComponent = forwardRef<HTMLTableElement, TableProps>((props, forwarde
         className={classNames(
           { 'nhsuk-table': !responsive },
           { 'nhsuk-table-responsive': responsive },
-          className,
+          className
         )}
         role={responsive ? 'table' : undefined}
         ref={forwardedRef}
@@ -67,15 +61,15 @@ const TableComponent = forwardRef<HTMLTableElement, TableProps>((props, forwarde
         {children}
       </table>
     </TableContext.Provider>
-  );
-});
+  )
+})
 
-TableComponent.displayName = 'Table';
+TableComponent.displayName = 'Table'
 
 export const Table = Object.assign(TableComponent, {
   Container: TableContainer,
   Head: TableHead,
   Body: TableBody,
   Row: TableRow,
-  Cell: TableCell,
-});
+  Cell: TableCell
+})

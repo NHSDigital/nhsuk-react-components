@@ -1,18 +1,18 @@
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, type FC } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type FC } from 'react'
 
-export type HintTextProps = ComponentPropsWithoutRef<'div'>;
+export type HintTextProps = ComponentPropsWithoutRef<'div'>
 
 export const HintText: FC<HintTextProps> = ({ children, className, ...rest }) => {
   if (!children) {
-    return null;
+    return null
   }
 
   return (
     <div className={classNames('nhsuk-hint', className)} {...rest}>
       {children}
     </div>
-  );
-};
+  )
+}
 
-HintText.displayName = 'HintText';
+HintText.displayName = 'HintText'

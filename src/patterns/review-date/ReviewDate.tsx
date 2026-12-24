@@ -1,9 +1,9 @@
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, type FC } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type FC } from 'react'
 
 export interface ReviewDateProps extends ComponentPropsWithoutRef<'div'> {
-  lastReviewed?: string;
-  nextReview?: string;
+  lastReviewed?: string
+  nextReview?: string
 }
 
 export const ReviewDate: FC<ReviewDateProps> = ({
@@ -15,7 +15,7 @@ export const ReviewDate: FC<ReviewDateProps> = ({
   <p
     className={classNames(
       'nhsuk-body-s nhsuk-u-secondary-text-colour nhsuk-u-margin-top-7',
-      className,
+      className
     )}
     {...rest}
   >
@@ -23,4 +23,4 @@ export const ReviewDate: FC<ReviewDateProps> = ({
     {lastReviewed && nextReview ? <br /> : null}
     {nextReview ? `Next review due: ${nextReview}` : null}
   </p>
-);
+)

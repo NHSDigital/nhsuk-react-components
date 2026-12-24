@@ -1,11 +1,11 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, type FC } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type FC } from 'react'
 
-import { TableSection, TableSectionContext } from '../TableSectionContext.js';
+import { TableSection, TableSectionContext } from '../TableSectionContext.js'
 
-export type TableBodyProps = ComponentPropsWithoutRef<'tbody'>;
+export type TableBodyProps = ComponentPropsWithoutRef<'tbody'>
 
 export const TableBody: FC<TableBodyProps> = ({ children, className, ...rest }) => (
   <tbody className={classNames('nhsuk-table__body', className)} {...rest}>
@@ -13,6 +13,6 @@ export const TableBody: FC<TableBodyProps> = ({ children, className, ...rest }) 
       {children}
     </TableSectionContext.Provider>
   </tbody>
-);
+)
 
-TableBody.displayName = 'Table.Body';
+TableBody.displayName = 'Table.Body'

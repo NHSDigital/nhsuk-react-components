@@ -1,12 +1,12 @@
-import classNames from 'classnames';
-import { Children, type ComponentPropsWithoutRef, type FC } from 'react';
+import classNames from 'classnames'
+import { Children, type ComponentPropsWithoutRef, type FC } from 'react'
 
-import { childIsOfComponentType } from '#util/types/index.js';
+import { childIsOfComponentType } from '#util/types/index.js'
 
-import { SummaryListAction } from './SummaryListAction.js';
+import { SummaryListAction } from './SummaryListAction.js'
 
 export interface SummaryListRowProps extends ComponentPropsWithoutRef<'div'> {
-  noBorder?: boolean;
+  noBorder?: boolean
 }
 
 export const SummaryListRow: FC<SummaryListRowProps> = ({
@@ -15,13 +15,13 @@ export const SummaryListRow: FC<SummaryListRowProps> = ({
   noBorder,
   ...rest
 }) => {
-  const items = Children.toArray(children);
+  const items = Children.toArray(children)
 
   // Allow multiple actions
-  const actionItems = items.filter((child) => childIsOfComponentType(child, SummaryListAction));
+  const actionItems = items.filter((child) => childIsOfComponentType(child, SummaryListAction))
 
   // Only row content items remain
-  const contentItems = items.filter((child) => !childIsOfComponentType(child, SummaryListAction));
+  const contentItems = items.filter((child) => !childIsOfComponentType(child, SummaryListAction))
 
   // Determine actions item
   const actionsItem = (
@@ -37,7 +37,7 @@ export const SummaryListRow: FC<SummaryListRowProps> = ({
         </ul>
       ) : null}
     </>
-  );
+  )
 
   return (
     <div
@@ -45,14 +45,14 @@ export const SummaryListRow: FC<SummaryListRowProps> = ({
         'nhsuk-summary-list__row',
         { 'nhsuk-summary-list__row--no-actions': !actionItems.length },
         { 'nhsuk-summary-list__row--no-border': noBorder },
-        className,
+        className
       )}
       {...rest}
     >
       {contentItems}
       {actionItems.length ? <dd className="nhsuk-summary-list__actions">{actionsItem}</dd> : null}
     </div>
-  );
-};
+  )
+}
 
-SummaryListRow.displayName = 'SummaryList.Row';
+SummaryListRow.displayName = 'SummaryList.Row'

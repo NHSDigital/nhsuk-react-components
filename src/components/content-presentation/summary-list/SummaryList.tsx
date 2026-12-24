@@ -1,15 +1,15 @@
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, forwardRef } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, forwardRef } from 'react'
 
 import {
   SummaryListAction,
   SummaryListKey,
   SummaryListRow,
-  SummaryListValue,
-} from './components/index.js';
+  SummaryListValue
+} from './components/index.js'
 
 export interface SummaryListProps extends ComponentPropsWithoutRef<'dl'> {
-  noBorder?: boolean;
+  noBorder?: boolean
 }
 
 const SummaryListComponent = forwardRef<HTMLDListElement, SummaryListProps>(
@@ -18,19 +18,19 @@ const SummaryListComponent = forwardRef<HTMLDListElement, SummaryListProps>(
       className={classNames(
         'nhsuk-summary-list',
         { 'nhsuk-summary-list--no-border': noBorder },
-        className,
+        className
       )}
       ref={forwardedRef}
       {...rest}
     />
-  ),
-);
+  )
+)
 
-SummaryListComponent.displayName = 'SummaryList';
+SummaryListComponent.displayName = 'SummaryList'
 
 export const SummaryList = Object.assign(SummaryListComponent, {
   Row: SummaryListRow,
   Key: SummaryListKey,
   Value: SummaryListValue,
-  Action: SummaryListAction,
-});
+  Action: SummaryListAction
+})

@@ -1,8 +1,8 @@
-import { createRef } from 'react';
+import { createRef } from 'react'
 
-import { renderClient, renderServer } from '#util/components';
+import { renderClient, renderServer } from '#util/components'
 
-import { Table } from '../..';
+import { Table } from '../..'
 
 describe('Table', () => {
   const Example = (props: Parameters<typeof Table>[0]) => (
@@ -28,7 +28,7 @@ describe('Table', () => {
         </Table.Row>
       </Table.Body>
     </Table>
-  );
+  )
 
   const ExampleWithHtml = (props: Parameters<typeof Table>[0]) => (
     <Table caption="Skin symptoms and possible causes" {...props}>
@@ -97,98 +97,98 @@ describe('Table', () => {
         </Table.Row>
       </Table.Body>
     </Table>
-  );
+  )
 
   it('matches snapshot', async () => {
     const { container } = await renderClient(<Example />, {
-      className: 'nhsuk-table',
-    });
+      className: 'nhsuk-table'
+    })
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot when responsive', async () => {
     const { container } = await renderClient(<Example responsive />, {
-      className: 'nhsuk-table-responsive',
-    });
+      className: 'nhsuk-table-responsive'
+    })
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot when first cell is header', async () => {
     const { container } = await renderClient(<Example firstCellIsHeader />, {
-      className: 'nhsuk-table',
-    });
+      className: 'nhsuk-table'
+    })
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot (via server)', async () => {
     const { container, element } = await renderServer(<Example />, {
-      className: 'nhsuk-table',
-    });
+      className: 'nhsuk-table'
+    })
 
-    expect(container).toMatchSnapshot();
+    expect(container).toMatchSnapshot()
 
     await renderClient(element, {
       className: 'nhsuk-table',
       hydrate: true,
-      container,
-    });
+      container
+    })
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with custom HTML', async () => {
     const { container } = await renderClient(<ExampleWithHtml />, {
-      className: 'nhsuk-table',
-    });
+      className: 'nhsuk-table'
+    })
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with custom HTML when responsive', async () => {
     const { container } = await renderClient(<ExampleWithHtml responsive />, {
-      className: 'nhsuk-table-responsive',
-    });
+      className: 'nhsuk-table-responsive'
+    })
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with custom HTML when first cell is header', async () => {
     const { container } = await renderClient(<ExampleWithHtml firstCellIsHeader />, {
-      className: 'nhsuk-table',
-    });
+      className: 'nhsuk-table'
+    })
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with custom HTML (via server)', async () => {
     const { container, element } = await renderServer(<ExampleWithHtml />, {
-      className: 'nhsuk-table',
-    });
+      className: 'nhsuk-table'
+    })
 
-    expect(container).toMatchSnapshot();
+    expect(container).toMatchSnapshot()
 
     await renderClient(element, {
       className: 'nhsuk-table',
       hydrate: true,
-      container,
-    });
+      container
+    })
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('forwards refs', async () => {
-    const ref = createRef<HTMLTableElement>();
+    const ref = createRef<HTMLTableElement>()
 
     const { container } = await renderClient(<Table ref={ref} />, {
-      className: 'nhsuk-table',
-    });
+      className: 'nhsuk-table'
+    })
 
-    const tableEl = container.querySelector('table');
+    const tableEl = container.querySelector('table')
 
-    expect(ref.current).toBe(tableEl);
-    expect(ref.current).toHaveClass('nhsuk-table');
-  });
-});
+    expect(ref.current).toBe(tableEl)
+    expect(ref.current).toHaveClass('nhsuk-table')
+  })
+})

@@ -1,13 +1,14 @@
-'use client';
+'use client'
 
-import { createContext, useContext } from 'react';
+import { createContext, useContext } from 'react'
 
 export interface IFormContext {
-  disableErrorFromComponents: boolean;
+  disableErrorFromComponents: boolean
 }
 
 export const FormContext = createContext<IFormContext>({
-  disableErrorFromComponents: false,
-});
+  disableErrorFromComponents: false
+})
 
-export const useFormContext = (): IFormContext => useContext<IFormContext>(FormContext);
+export const useFormContext = (): IFormContext =>
+  useContext<IFormContext>(FormContext)

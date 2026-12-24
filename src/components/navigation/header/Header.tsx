@@ -1,7 +1,7 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
-import { type Header as HeaderModule } from 'nhsuk-frontend';
+import classNames from 'classnames'
+import { type Header as HeaderModule } from 'nhsuk-frontend'
 import {
   Children,
   type ComponentPropsWithoutRef,
@@ -10,13 +10,13 @@ import {
   useImperativeHandle,
   useMemo,
   useRef,
-  useState,
-} from 'react';
+  useState
+} from 'react'
 
-import { Container } from '#components/layout/index.js';
-import { childIsOfComponentType } from '#util/types/index.js';
+import { Container } from '#components/layout/index.js'
+import { childIsOfComponentType } from '#util/types/index.js'
 
-import { HeaderContext, type IHeaderContext } from './HeaderContext.js';
+import { HeaderContext, type IHeaderContext } from './HeaderContext.js'
 import {
   HeaderAccount,
   HeaderAccountItem,
@@ -25,68 +25,68 @@ import {
   HeaderNavigationItem,
   HeaderSearch,
   HeaderServiceName,
-  type HeaderServiceNameProps,
-} from './components/index.js';
+  type HeaderServiceNameProps
+} from './components/index.js'
 
 export interface HeaderProps extends ComponentPropsWithoutRef<'div'>, HeaderServiceNameProps {
-  containerClasses?: string;
-  white?: boolean;
+  containerClasses?: string
+  white?: boolean
 }
 
 const HeaderComponent = forwardRef<HTMLElement, HeaderProps>((props, forwardedRef) => {
   const { className, containerClasses, children, logo, service, organisation, white, ...rest } =
-    props;
+    props
 
-  const moduleRef = useRef<HTMLElement>(null);
-  const importRef = useRef<Promise<HeaderModule | void>>(null);
-  const [instanceError, setInstanceError] = useState<Error>();
-  const [instance, setInstance] = useState<HeaderModule>();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const moduleRef = useRef<HTMLElement>(null)
+  const importRef = useRef<Promise<HeaderModule | void>>(null)
+  const [instanceError, setInstanceError] = useState<Error>()
+  const [instance, setInstance] = useState<HeaderModule>()
+  const [menuOpen, setMenuOpen] = useState(false)
 
-  useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef]);
+  useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
 
   useEffect(() => {
     if (!moduleRef.current || importRef.current || instance) {
       if (!instance) {
-        return;
+        return
       }
 
       // Sync menu open state
       if (menuOpen && !instance.menuIsOpen) {
-        instance.openMenu();
+        instance.openMenu()
       }
 
       // Sync menu close state
       if (!menuOpen && instance.menuIsOpen) {
-        instance.closeMenu();
+        instance.closeMenu()
       }
 
-      return;
+      return
     }
 
     importRef.current = import('nhsuk-frontend')
       .then(({ Header }) => setInstance(new Header(moduleRef.current)))
-      .catch(setInstanceError);
-  }, [moduleRef, importRef, instance, menuOpen]);
+      .catch(setInstanceError)
+  }, [moduleRef, importRef, instance, menuOpen])
 
   const contextValue: IHeaderContext = useMemo(() => {
-    return { menuOpen, setMenuOpen };
-  }, [menuOpen]);
+    return { menuOpen, setMenuOpen }
+  }, [menuOpen])
 
-  const items = Children.toArray(children);
+  const items = Children.toArray(children)
 
   const childSearch = items.find((child) =>
-    childIsOfComponentType(child, HeaderSearch, { className: 'nhsuk-header__search' }),
-  );
+    childIsOfComponentType(child, HeaderSearch, { className: 'nhsuk-header__search' })
+  )
 
   const childAccount = items.find((child) =>
-    childIsOfComponentType(child, HeaderAccount, { className: 'nhsuk-header__account' }),
-  );
+    childIsOfComponentType(child, HeaderAccount, { className: 'nhsuk-header__account' })
+  )
 
-  const childNavigation = items.find((child) => child !== childSearch && child !== childAccount);
+  const childNavigation = items.find((child) => child !== childSearch && child !== childAccount)
 
   if (instanceError) {
-    throw instanceError;
+    throw instanceError
   }
 
   return (
@@ -95,7 +95,7 @@ const HeaderComponent = forwardRef<HTMLElement, HeaderProps>((props, forwardedRe
         'nhsuk-header',
         { 'nhsuk-header--organisation': !!organisation },
         { 'nhsuk-header--white': !!white },
-        className,
+        className
       )}
       data-module="nhsuk-header"
       role="banner"
@@ -113,15 +113,15 @@ const HeaderComponent = forwardRef<HTMLElement, HeaderProps>((props, forwardedRe
         {childNavigation}
       </HeaderContext.Provider>
     </header>
-  );
-});
+  )
+})
 
-HeaderComponent.displayName = 'Header';
+HeaderComponent.displayName = 'Header'
 
 export const Header = Object.assign(HeaderComponent, {
   Account: HeaderAccount,
   AccountItem: HeaderAccountItem,
   Search: HeaderSearch,
   Navigation: HeaderNavigation,
-  NavigationItem: HeaderNavigationItem,
-});
+  NavigationItem: HeaderNavigationItem
+})

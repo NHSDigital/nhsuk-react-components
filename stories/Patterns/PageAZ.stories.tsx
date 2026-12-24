@@ -1,9 +1,9 @@
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { Col, Container, Row } from '#components/layout/index.js';
-import { Card } from '#components/navigation/card/index.js';
-import { Heading } from '#components/typography/index.js';
-import { NavAZ } from '#patterns/nav-a-z/index.js';
+import { Col, Container, Row } from '#components/layout/index.js'
+import { Card } from '#components/navigation/card/index.js'
+import { Heading } from '#components/typography/index.js'
+import { NavAZ } from '#patterns/nav-a-z/index.js'
 
 const meta: Meta = {
   title: 'Patterns/A to Z page',
@@ -11,16 +11,16 @@ const meta: Meta = {
     fullAlphabet: false,
     removedLetters: [],
     disabledLetters: [],
-    letters: [],
+    letters: []
   },
   parameters: {
     layout: 'fullscreen',
-    width: false,
-  },
-};
+    width: false
+  }
+}
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const Default: Story = {
   name: 'A to Z page default',
@@ -136,5 +136,5 @@ export const Default: Story = {
         </Row>
       </main>
     </Container>
-  ),
-};
+  )
+}

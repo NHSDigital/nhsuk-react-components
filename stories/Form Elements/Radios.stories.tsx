@@ -1,11 +1,11 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
-import { type ChangeEvent, Fragment, useState } from 'react';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
+import { type ChangeEvent, Fragment, useState } from 'react'
 
-import { SummaryList } from '#components/content-presentation/summary-list/index.js';
-import { Radios } from '#components/form-elements/radios/index.js';
+import { SummaryList } from '#components/content-presentation/summary-list/index.js'
+import { Radios } from '#components/form-elements/radios/index.js'
 
-import { ExampleEmail, ExampleMobilePhoneNumber, ExamplePhoneNumber } from './TextInput.stories.js';
+import { ExampleEmail, ExampleMobilePhoneNumber, ExamplePhoneNumber } from './TextInput.stories.js'
 
 const meta: Meta<typeof Radios> = {
   title: 'Form Elements/Radios',
@@ -19,32 +19,32 @@ const meta: Meta<typeof Radios> = {
           manual](https://service-manual.nhs.uk/design-system/components/radios) for guidance,
           examples and options.
         </Markdown>
-      ),
-    },
+      )
+    }
   },
   args: {
     legend: 'How do you want to be contacted about this?',
     legendProps: { isPageHeading: true, size: 'l' },
-    name: 'example',
-  },
-};
+    name: 'example'
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof Radios>;
+export default meta
+type Story = StoryObj<typeof Radios>
 
 export const Default: Story = {
   name: 'Radios default',
   args: {
     legend: 'Are you 18 or over?',
-    name: 'default',
+    name: 'default'
   },
   render: (args) => (
     <Radios {...args}>
       <Radios.Item value="yes">Yes</Radios.Item>
       <Radios.Item value="no">No</Radios.Item>
     </Radios>
-  ),
-};
+  )
+}
 
 export const Small: Story = {
   name: 'Radios small',
@@ -52,7 +52,7 @@ export const Small: Story = {
     ...Default.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small',
-    small: true,
+    small: true
   },
   render: (args) => (
     <Radios {...args}>
@@ -61,23 +61,23 @@ export const Small: Story = {
       </Radios.Item>
       <Radios.Item value="no">No</Radios.Item>
     </Radios>
-  ),
-};
+  )
+}
 
 export const Inline: Story = {
   name: 'Radios inline',
   args: {
     legend: 'Are you 18 or over?',
     name: 'inline',
-    inline: true,
+    inline: true
   },
   render: (args) => (
     <Radios {...args}>
       <Radios.Item value="yes">Yes</Radios.Item>
       <Radios.Item value="no">No</Radios.Item>
     </Radios>
-  ),
-};
+  )
+}
 
 export const SmallInline: Story = {
   name: 'Radios inline, small',
@@ -85,10 +85,10 @@ export const SmallInline: Story = {
     ...Inline.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-inline',
-    small: true,
+    small: true
   },
-  render: Inline.render,
-};
+  render: Inline.render
+}
 
 export const WithCaption: Story = {
   name: 'Radios with caption',
@@ -98,15 +98,15 @@ export const WithCaption: Story = {
         <span className="nhsuk-caption-l">About you</span> Are you 18 or over?
       </>
     ),
-    name: 'with-caption',
+    name: 'with-caption'
   },
   render: (args) => (
     <Radios {...args}>
       <Radios.Item value="yes">Yes</Radios.Item>
       <Radios.Item value="no">No</Radios.Item>
     </Radios>
-  ),
-};
+  )
+}
 
 export const SmallWithCaption: Story = {
   name: 'Radios with caption, small',
@@ -119,16 +119,16 @@ export const SmallWithCaption: Story = {
     ),
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-caption',
-    small: true,
+    small: true
   },
-  render: WithCaption.render,
-};
+  render: WithCaption.render
+}
 
 export const WithHint: Story = {
   name: 'Radios with hint',
   args: {
     hint: 'Select 1 option',
-    name: 'with-hint',
+    name: 'with-hint'
   },
   render: (args) => (
     <Radios {...args}>
@@ -136,8 +136,8 @@ export const WithHint: Story = {
       <Radios.Item value="phone">Phone</Radios.Item>
       <Radios.Item value="text">Text message</Radios.Item>
     </Radios>
-  ),
-};
+  )
+}
 
 export const SmallWithHint: Story = {
   name: 'Radios with hint, small',
@@ -145,16 +145,16 @@ export const SmallWithHint: Story = {
     ...WithHint.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-hint',
-    small: true,
+    small: true
   },
-  render: WithHint.render,
-};
+  render: WithHint.render
+}
 
 export const WithHintOnItems: Story = {
   name: 'Radios with hints on items',
   args: {
     legend: 'Do you have a mobile phone with signal?',
-    name: 'with-hint-on-items',
+    name: 'with-hint-on-items'
   },
   render: (args) => (
     <Radios {...args}>
@@ -165,8 +165,8 @@ export const WithHintOnItems: Story = {
         No, I want to use my landline
       </Radios.Item>
     </Radios>
-  ),
-};
+  )
+}
 
 export const SmallWithHintOnItems: Story = {
   name: 'Radios with hints on items, small',
@@ -174,19 +174,19 @@ export const SmallWithHintOnItems: Story = {
     ...WithHintOnItems.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-hint-on-items',
-    small: true,
+    small: true
   },
-  render: WithHintOnItems.render,
-};
+  render: WithHintOnItems.render
+}
 
 export const WithError: Story = {
   name: 'Radios with error message',
   args: {
     error: 'Select how you want to be contacted',
-    name: 'with-error',
+    name: 'with-error'
   },
-  render: WithHint.render,
-};
+  render: WithHint.render
+}
 
 export const SmallWithError: Story = {
   name: 'Radios with error message, small',
@@ -194,20 +194,20 @@ export const SmallWithError: Story = {
     ...WithError.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-error',
-    small: true,
+    small: true
   },
-  render: WithError.render,
-};
+  render: WithError.render
+}
 
 export const WithHintAndError: Story = {
   name: 'Radios with error message and hint',
   args: {
     hint: 'Select 1 option',
     error: 'Select how you want to be contacted',
-    name: 'with-hint-and-error',
+    name: 'with-hint-and-error'
   },
-  render: WithHint.render,
-};
+  render: WithHint.render
+}
 
 export const SmallWithHintAndError: Story = {
   name: 'Radios with error message and hint, small',
@@ -215,15 +215,15 @@ export const SmallWithHintAndError: Story = {
     ...WithHintAndError.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-hint-and-error',
-    small: true,
+    small: true
   },
-  render: WithHintAndError.render,
-};
+  render: WithHintAndError.render
+}
 
 export const WithDisabledItems: Story = {
   name: 'Radios with disabled items',
   args: {
-    name: 'with-disabled-items',
+    name: 'with-disabled-items'
   },
   render: (args) => (
     <Radios {...args}>
@@ -234,8 +234,8 @@ export const WithDisabledItems: Story = {
         No
       </Radios.Item>
     </Radios>
-  ),
-};
+  )
+}
 
 export const SmallWithDisabledItems: Story = {
   name: 'Radios with disabled items, small',
@@ -243,17 +243,17 @@ export const SmallWithDisabledItems: Story = {
     ...WithDisabledItems.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-disabled-items',
-    small: true,
+    small: true
   },
-  render: WithDisabledItems.render,
-};
+  render: WithDisabledItems.render
+}
 
 export const WithDivider: Story = {
   name: 'Radios with divider',
   args: {
     legend: "Have you had all the vaccinations you're eligible for in the UK?",
     hint: 'You would have got these vaccinations at school, from your GP surgery or another healthcare provider',
-    name: 'with-divider',
+    name: 'with-divider'
   },
   render: (args) => (
     <Radios {...args}>
@@ -262,8 +262,8 @@ export const WithDivider: Story = {
       <Radios.Divider>or</Radios.Divider>
       <Radios.Item value="unknown">I do not know</Radios.Item>
     </Radios>
-  ),
-};
+  )
+}
 
 export const SmallWithDivider: Story = {
   name: 'Radios divider, small',
@@ -271,15 +271,15 @@ export const SmallWithDivider: Story = {
     ...WithDivider.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-divider',
-    small: true,
+    small: true
   },
-  render: WithDivider.render,
-};
+  render: WithDivider.render
+}
 
 export const WithValues: Story = {
   name: 'Radios with pre-checked value',
   args: {
-    name: 'with-values',
+    name: 'with-values'
   },
   render: (args) => (
     <Radios {...args}>
@@ -289,22 +289,22 @@ export const WithValues: Story = {
       <Radios.Item value="phone">Phone</Radios.Item>
       <Radios.Item value="text">Text message</Radios.Item>
     </Radios>
-  ),
-};
+  )
+}
 
 export const WithValueStateControlled: Story = {
   name: 'Radios with pre-checked value state, controlled',
   parameters: {
     chromatic: {
-      disableSnapshot: true,
-    },
+      disableSnapshot: true
+    }
   },
   render: function WithValueStateControlledRender(args) {
-    const [value, setValue] = useState<string | undefined>('email');
+    const [value, setValue] = useState<string | undefined>('email')
 
     const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
-      setValue(target.value);
-    };
+      setValue(target.value)
+    }
 
     return (
       <>
@@ -329,15 +329,15 @@ export const WithValueStateControlled: Story = {
           </SummaryList.Row>
         </SummaryList>
       </>
-    );
-  },
-};
+    )
+  }
+}
 
 export const WithConditionalContent: Story = {
   name: 'Radios with conditional content',
   args: {
     hint: 'Select 1 option',
-    name: 'with-conditional-content',
+    name: 'with-conditional-content'
   },
   render: (args) => (
     <Radios {...args}>
@@ -351,13 +351,13 @@ export const WithConditionalContent: Story = {
         Text message
       </Radios.Item>
     </Radios>
-  ),
-};
+  )
+}
 
 export const WithConditionalContentValues: Story = {
   name: 'Radios with conditional content and pre-checked value',
   args: {
-    name: 'with-conditional-content-values',
+    name: 'with-conditional-content-values'
   },
   render: (args) => (
     <Radios {...args}>
@@ -375,32 +375,32 @@ export const WithConditionalContentValues: Story = {
         Text message
       </Radios.Item>
     </Radios>
-  ),
-};
+  )
+}
 
 export const WithConditionalContentValuesStateControlled: Story = {
   name: 'Radios with conditional content and pre-checked value state, controlled',
   parameters: {
     chromatic: {
-      disableSnapshot: true,
-    },
+      disableSnapshot: true
+    }
   },
   render: function WithConditionalContentValuesStateControlledRender(args) {
-    const [value, setValue] = useState<string | undefined>('email');
+    const [value, setValue] = useState<string | undefined>('email')
     const [inputs, setInputs] = useState<Map<string, string>>(
-      new Map([['contact-by-email', 'karen.francis@example.com']]),
-    );
+      new Map([['contact-by-email', 'karen.francis@example.com']])
+    )
 
     const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
-      setValue(target.value);
-    };
+      setValue(target.value)
+    }
 
     const handleInput = ({ target }: ChangeEvent<HTMLInputElement>) => {
-      const updated = new Map(inputs);
+      const updated = new Map(inputs)
 
-      updated.set(target.name, target.value);
-      setInputs(updated);
-    };
+      updated.set(target.name, target.value)
+      setInputs(updated)
+    }
 
     return (
       <>
@@ -464,25 +464,25 @@ export const WithConditionalContentValuesStateControlled: Story = {
           </SummaryList.Row>
         </SummaryList>
       </>
-    );
-  },
-};
+    )
+  }
+}
 
 export const WithConditionalContentError: Story = {
   name: 'Radios with conditional content, error message',
   args: {
     hint: 'Select 1 option',
     error: 'Select how you like to be contacted',
-    name: 'with-conditional-content-error',
+    name: 'with-conditional-content-error'
   },
-  render: WithConditionalContent.render,
-};
+  render: WithConditionalContent.render
+}
 
 export const WithConditionalContentErrorNested: Story = {
   name: 'Radios with conditional content, error message (nested)',
   args: {
     hint: 'Select 1 option',
-    name: 'with-conditional-content-error-nested',
+    name: 'with-conditional-content-error-nested'
   },
   render: (args) => (
     <Radios {...args}>
@@ -500,25 +500,25 @@ export const WithConditionalContentErrorNested: Story = {
         Text message
       </Radios.Item>
     </Radios>
-  ),
-};
+  )
+}
 
 export const OnChangeHandler: Story = {
   name: 'Radios change handler',
   args: {
-    name: 'change-handler',
+    name: 'change-handler'
   },
   parameters: {
     chromatic: {
-      disableSnapshot: true,
-    },
+      disableSnapshot: true
+    }
   },
   render: function OnChangeHandlerRender(args) {
-    const [value, setValue] = useState<string | undefined>();
+    const [value, setValue] = useState<string | undefined>()
 
     const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
-      setValue(target.value);
-    };
+      setValue(target.value)
+    }
 
     return (
       <>
@@ -537,6 +537,6 @@ export const OnChangeHandler: Story = {
           </SummaryList.Row>
         </SummaryList>
       </>
-    );
-  },
-};
+    )
+  }
+}

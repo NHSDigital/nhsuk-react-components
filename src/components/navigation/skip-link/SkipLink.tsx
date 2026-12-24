@@ -1,40 +1,40 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
-import { type SkipLink as SkipLinkModule } from 'nhsuk-frontend';
+import classNames from 'classnames'
+import { type SkipLink as SkipLinkModule } from 'nhsuk-frontend'
 import {
   type ComponentPropsWithoutRef,
   forwardRef,
   useEffect,
   useImperativeHandle,
   useRef,
-  useState,
-} from 'react';
+  useState
+} from 'react'
 
-export type SkipLinkProps = ComponentPropsWithoutRef<'a'>;
+export type SkipLinkProps = ComponentPropsWithoutRef<'a'>
 
 export const SkipLink = forwardRef<HTMLAnchorElement, SkipLinkProps>((props, forwardedRef) => {
-  const { children = 'Skip to main content', className, href = '#maincontent', ...rest } = props;
+  const { children = 'Skip to main content', className, href = '#maincontent', ...rest } = props
 
-  const moduleRef = useRef<HTMLAnchorElement>(null);
-  const importRef = useRef<Promise<SkipLinkModule | void>>(null);
-  const [instanceError, setInstanceError] = useState<Error>();
-  const [instance, setInstance] = useState<SkipLinkModule>();
+  const moduleRef = useRef<HTMLAnchorElement>(null)
+  const importRef = useRef<Promise<SkipLinkModule | void>>(null)
+  const [instanceError, setInstanceError] = useState<Error>()
+  const [instance, setInstance] = useState<SkipLinkModule>()
 
-  useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef]);
+  useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
 
   useEffect(() => {
     if (!moduleRef.current || importRef.current || instance) {
-      return;
+      return
     }
 
     importRef.current = import('nhsuk-frontend')
       .then(({ SkipLink }) => setInstance(new SkipLink(moduleRef.current)))
-      .catch(setInstanceError);
-  }, [moduleRef, importRef, instance]);
+      .catch(setInstanceError)
+  }, [moduleRef, importRef, instance])
 
   if (instanceError) {
-    throw instanceError;
+    throw instanceError
   }
 
   return (
@@ -47,7 +47,7 @@ export const SkipLink = forwardRef<HTMLAnchorElement, SkipLinkProps>((props, for
     >
       {children}
     </a>
-  );
-});
+  )
+})
 
-SkipLink.displayName = 'SkipLink';
+SkipLink.displayName = 'SkipLink'

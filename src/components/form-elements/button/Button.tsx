@@ -1,7 +1,7 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
-import { type Button as ButtonModule } from 'nhsuk-frontend';
+import classNames from 'classnames'
+import { type Button as ButtonModule } from 'nhsuk-frontend'
 import {
   type ForwardedRef,
   type MouseEvent,
@@ -9,30 +9,30 @@ import {
   useEffect,
   useImperativeHandle,
   useRef,
-  useState,
-} from 'react';
+  useState
+} from 'react'
 
-import { type AsElementLink } from '#util/types/LinkTypes.js';
+import { type AsElementLink } from '#util/types/LinkTypes.js'
 
 export interface ButtonProps extends ButtonBaseProps, AsElementLink<HTMLButtonElement> {
-  href?: never;
-  as?: 'button';
+  href?: never
+  as?: 'button'
 }
 
 export interface ButtonLinkProps extends ButtonBaseProps, AsElementLink<HTMLAnchorElement> {
-  href: string;
-  type?: never;
-  as?: 'a';
+  href: string
+  type?: never
+  as?: 'a'
 }
 
 interface ButtonBaseProps {
-  secondary?: boolean;
-  secondarySolid?: boolean;
-  reverse?: boolean;
-  warning?: boolean;
-  login?: boolean;
-  small?: boolean;
-  preventDoubleClick?: boolean;
+  secondary?: boolean
+  secondarySolid?: boolean
+  reverse?: boolean
+  warning?: boolean
+  login?: boolean
+  small?: boolean
+  preventDoubleClick?: boolean
 }
 
 function getButtonClassNames(props: ButtonProps | ButtonLinkProps) {
@@ -44,8 +44,8 @@ function getButtonClassNames(props: ButtonProps | ButtonLinkProps) {
     { 'nhsuk-button--warning': props.warning },
     { 'nhsuk-button--login': props.login },
     { 'nhsuk-button--small': props.small },
-    props.className,
-  );
+    props.className
+  )
 }
 
 const ButtonComponent = forwardRef<HTMLButtonElement, ButtonProps>((props, forwardedRef) => {
@@ -63,27 +63,27 @@ const ButtonComponent = forwardRef<HTMLButtonElement, ButtonProps>((props, forwa
     preventDoubleClick,
     onClick,
     ...rest
-  } = props;
+  } = props
 
-  const moduleRef = useRef<HTMLButtonElement>(null);
-  const importRef = useRef<Promise<ButtonModule | void>>(null);
-  const [instanceError, setInstanceError] = useState<Error>();
-  const [instance, setInstance] = useState<ButtonModule>();
+  const moduleRef = useRef<HTMLButtonElement>(null)
+  const importRef = useRef<Promise<ButtonModule | void>>(null)
+  const [instanceError, setInstanceError] = useState<Error>()
+  const [instance, setInstance] = useState<ButtonModule>()
 
-  useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef]);
+  useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
 
   useEffect(() => {
     if (!moduleRef.current || importRef.current || instance) {
-      return;
+      return
     }
 
     importRef.current = import('nhsuk-frontend')
       .then(({ Button }) => setInstance(new Button(moduleRef.current)))
-      .catch(setInstanceError);
-  }, [moduleRef, importRef, instance]);
+      .catch(setInstanceError)
+  }, [moduleRef, importRef, instance])
 
   if (instanceError) {
-    throw instanceError;
+    throw instanceError
   }
 
   return (
@@ -96,17 +96,17 @@ const ButtonComponent = forwardRef<HTMLButtonElement, ButtonProps>((props, forwa
       type={type}
       onClick={(event: MouseEvent<HTMLButtonElement>) => {
         if (event.nativeEvent.defaultPrevented) {
-          event.preventDefault();
-          return;
+          event.preventDefault()
+          return
         }
 
-        onClick?.(event);
+        onClick?.(event)
       }}
       ref={moduleRef}
       {...rest}
     />
-  );
-});
+  )
+})
 
 const ButtonLinkComponent = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
   (props, forwardedRef) => {
@@ -122,27 +122,27 @@ const ButtonLinkComponent = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
       preventDoubleClick,
       onClick,
       ...rest
-    } = props;
+    } = props
 
-    const moduleRef = useRef<HTMLAnchorElement>(null);
-    const importRef = useRef<Promise<ButtonModule | void>>(null);
-    const [instanceError, setInstanceError] = useState<Error>();
-    const [instance, setInstance] = useState<ButtonModule>();
+    const moduleRef = useRef<HTMLAnchorElement>(null)
+    const importRef = useRef<Promise<ButtonModule | void>>(null)
+    const [instanceError, setInstanceError] = useState<Error>()
+    const [instance, setInstance] = useState<ButtonModule>()
 
-    useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef]);
+    useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
 
     useEffect(() => {
       if (!moduleRef.current || importRef.current || instance) {
-        return;
+        return
       }
 
       importRef.current = import('nhsuk-frontend')
         .then(({ Button }) => setInstance(new Button(moduleRef.current)))
-        .catch(setInstanceError);
-    }, [moduleRef, importRef, instance]);
+        .catch(setInstanceError)
+    }, [moduleRef, importRef, instance])
 
     if (instanceError) {
-      throw instanceError;
+      throw instanceError
     }
 
     return (
@@ -154,18 +154,18 @@ const ButtonLinkComponent = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
         draggable="false"
         onClick={(event: MouseEvent<HTMLAnchorElement>) => {
           if (event.nativeEvent.defaultPrevented) {
-            event.preventDefault();
-            return;
+            event.preventDefault()
+            return
           }
 
-          onClick?.(event);
+          onClick?.(event)
         }}
         ref={moduleRef}
         {...rest}
       />
-    );
-  },
-);
+    )
+  }
+)
 
 export const Button = forwardRef<
   HTMLAnchorElement | HTMLButtonElement,
@@ -175,9 +175,9 @@ export const Button = forwardRef<
     <ButtonLinkComponent ref={forwardedRef as ForwardedRef<HTMLAnchorElement>} {...props} />
   ) : (
     <ButtonComponent ref={forwardedRef as ForwardedRef<HTMLButtonElement>} {...props} />
-  );
-});
+  )
+})
 
-ButtonLinkComponent.displayName = 'Button.Link';
-ButtonComponent.displayName = 'Button';
-Button.displayName = 'Button';
+ButtonLinkComponent.displayName = 'Button.Link'
+ButtonComponent.displayName = 'Button'
+Button.displayName = 'Button'
