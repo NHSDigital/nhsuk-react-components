@@ -1,13 +1,13 @@
 import { join } from 'node:path';
 
-import pluginReact from '@eslint-react/eslint-plugin';
 import { includeIgnoreFile } from '@eslint/config-helpers';
 import eslint from '@eslint/js';
+import pluginReact from '@eslint-react/eslint-plugin';
+import { defineConfig, globalIgnores } from 'eslint/config';
 import configPrettier from 'eslint-config-prettier/flat';
 import pluginImportX from 'eslint-plugin-import-x';
 import pluginJsxA11y from 'eslint-plugin-jsx-a11y-x';
 import pluginNodeImport from 'eslint-plugin-node-import';
-import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import pluginTypeScript from 'typescript-eslint';
 
