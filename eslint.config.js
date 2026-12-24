@@ -57,7 +57,7 @@ export default defineConfig([
     },
     settings: {
       'react-x': {
-        version: 'detect',
+        version: '18.2.0',
       },
     },
   },
