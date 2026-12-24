@@ -36,7 +36,7 @@ export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>((props, forw
     >
       {visuallyHiddenText ? (
         <>
-          {/* eslint-disable-next-line jsx-a11y/aria-role */}
+          {/* eslint-disable-next-line jsx-a11y-x/aria-role */}
           <span role="text">
             <span className="nhsuk-u-visually-hidden">
               {typeof visuallyHiddenText === 'string' ? (

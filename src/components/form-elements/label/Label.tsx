@@ -9,7 +9,7 @@ export interface LabelComponentProps extends ComponentPropsWithoutRef<'label'> {
 }
 
 const LabelComponent: FC<LabelComponentProps> = ({ className, size, ...rest }) => (
-  // eslint-disable-next-line jsx-a11y/label-has-associated-control
+  // eslint-disable-next-line jsx-a11y-x/label-has-associated-control
   <label
     className={classNames('nhsuk-label', { [`nhsuk-label--${size}`]: size }, className)}
     {...rest}

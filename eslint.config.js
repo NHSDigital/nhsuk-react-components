@@ -1,12 +1,11 @@
 import { join } from 'node:path';
 
+import pluginReact from '@eslint-react/eslint-plugin';
 import { includeIgnoreFile } from '@eslint/config-helpers';
 import eslint from '@eslint/js';
 import configPrettier from 'eslint-config-prettier/flat';
-import pluginJsxA11y from 'eslint-plugin-jsx-a11y';
+import pluginJsxA11y from 'eslint-plugin-jsx-a11y-x';
 import pluginNodeImport from 'eslint-plugin-node-import';
-import pluginReact from 'eslint-plugin-react';
-import pluginReactHooks from 'eslint-plugin-react-hooks';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import pluginTypeScript from 'typescript-eslint';
@@ -24,7 +23,6 @@ export default defineConfig([
       configPrettier,
     ],
     languageOptions: {
-      parser: pluginTypeScript.parser,
       parserOptions: {
         ecmaVersion: 'latest',
         projectService: true,
@@ -49,12 +47,7 @@ export default defineConfig([
   },
   {
     files: ['**/*.{ts,tsx}'],
-    extends: [
-      pluginJsxA11y.flatConfigs.recommended,
-      pluginReact.configs.flat.recommended,
-      pluginReact.configs.flat['jsx-runtime'],
-      pluginReactHooks.configs.flat.recommended,
-    ],
+    extends: [pluginJsxA11y.configs.recommended, pluginReact.configs['recommended-typescript']],
     languageOptions: {
       globals: globals.browser,
       parserOptions: {
@@ -63,7 +56,7 @@ export default defineConfig([
       },
     },
     settings: {
-      react: {
+      'react-x': {
         version: 'detect',
       },
     },

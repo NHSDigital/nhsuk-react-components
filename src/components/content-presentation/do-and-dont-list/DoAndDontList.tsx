@@ -20,7 +20,7 @@ const DoAndDontListComponent = forwardRef<HTMLDivElement, DoAndDontListProps>(
       <Heading className="nhsuk-do-dont-list__label" headingLevel={headingLevel}>
         {heading || (listType === 'do' ? 'Do' : "Don't")}
       </Heading>
-      {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
+      {/* eslint-disable-next-line jsx-a11y-x/no-redundant-roles */}
       <ul
         className={classNames(
           'nhsuk-list',
