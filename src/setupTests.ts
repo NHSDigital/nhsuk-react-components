@@ -40,7 +40,7 @@ Object.defineProperties(Element.prototype, {
  */
 Object.defineProperty(globalThis, 'matchMedia', {
   writable: true,
-  value: jest.fn().mockImplementation((query) => ({
+  value: jest.fn().mockImplementation((query: string) => ({
     matches: true,
     media: query,
     onchange: null,

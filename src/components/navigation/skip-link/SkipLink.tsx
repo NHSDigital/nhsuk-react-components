@@ -17,10 +17,11 @@ export const SkipLink = forwardRef<HTMLAnchorElement, SkipLinkProps>((props, for
   const { children = 'Skip to main content', className, href = '#maincontent', ...rest } = props
 
   const moduleRef = useRef<HTMLAnchorElement>(null)
-  const importRef = useRef<Promise<SkipLinkModule | void>>(null)
+  const importRef = useRef<Promise<void>>(null)
   const [instanceError, setInstanceError] = useState<Error>()
   const [instance, setInstance] = useState<SkipLinkModule>()
 
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
 
   useEffect(() => {

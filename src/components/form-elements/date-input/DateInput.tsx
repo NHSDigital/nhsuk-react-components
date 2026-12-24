@@ -53,6 +53,7 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
   ({ children, onChange, value, defaultValue, formGroupProps, ...rest }, forwardedRef) => {
     const moduleRef = useRef<HTMLDivElement>(null)
 
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     useImperativeHandle(formGroupProps?.ref, () => moduleRef.current!, [moduleRef])
 
     const [internalDate, setInternalDate] = useState<DateInputValue>({
@@ -71,7 +72,9 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
 
       const newEvent: ChangeEvent<DateInputElement> = {
         ...event,
+        // eslint-disable-next-line @typescript-eslint/no-misused-spread
         target: { ...event.target, value: newEventValue },
+        // eslint-disable-next-line @typescript-eslint/no-misused-spread
         currentTarget: { ...event.currentTarget, value: newEventValue }
       }
 

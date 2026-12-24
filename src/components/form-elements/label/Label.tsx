@@ -8,10 +8,10 @@ export interface LabelComponentProps extends ComponentPropsWithoutRef<'label'> {
   size?: Exclude<NHSUKSize, 'xxs' | 'xs'>
 }
 
-const LabelComponent: FC<LabelComponentProps> = ({ className, size, ...rest }) => (
-  // eslint-disable-next-line jsx-a11y-x/label-has-associated-control
+const LabelComponent: FC<LabelComponentProps> = ({ className, htmlFor, size, ...rest }) => (
   <label
     className={classNames('nhsuk-label', { [`nhsuk-label--${size}`]: size }, className)}
+    htmlFor={htmlFor}
     {...rest}
   />
 )

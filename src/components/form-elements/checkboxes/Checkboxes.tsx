@@ -31,7 +31,7 @@ const CheckboxesComponent = forwardRef<HTMLDivElement, CheckboxesProps>((props, 
   const { children, idPrefix = props.name, onChange, ...rest } = props
 
   const moduleRef = useRef<HTMLDivElement>(null)
-  const importRef = useRef<Promise<CheckboxesModule | void>>(null)
+  const importRef = useRef<Promise<void>>(null)
   const [instanceError, setInstanceError] = useState<Error>()
   const [instance, setInstance] = useState<CheckboxesModule>()
 
@@ -39,6 +39,7 @@ const CheckboxesComponent = forwardRef<HTMLDivElement, CheckboxesProps>((props, 
   let _boxCount = 0
   let _boxIds: Record<string, string> = {}
 
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
 
   useEffect(() => {
@@ -62,7 +63,7 @@ const CheckboxesComponent = forwardRef<HTMLDivElement, CheckboxesProps>((props, 
   }
 
   const leaseReference = (): string => {
-    let reference = ''
+    let reference: string
     do {
       reference = generateRandomName()
     } while (_boxReferences.includes(reference))

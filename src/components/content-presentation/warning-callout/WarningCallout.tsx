@@ -13,6 +13,7 @@ export const WarningCalloutHeading: FC<HeadingProps> = ({
     headingLevel={headingLevel}
     visuallyHiddenText={
       visuallyHiddenText ??
+      // eslint-disable-next-line @typescript-eslint/no-base-to-string
       (children?.toString().toLowerCase().includes('important') ? undefined : 'Important')
     }
     {...rest}

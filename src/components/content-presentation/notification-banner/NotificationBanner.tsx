@@ -31,10 +31,11 @@ const NotificationBannerComponent = forwardRef<HTMLDivElement, NotificationBanne
     const { children, className, title, titleId, success, role, disableAutoFocus, ...rest } = props
 
     const moduleRef = useRef<HTMLDivElement>(null)
-    const importRef = useRef<Promise<NotificationBannerModule | void>>(null)
+    const importRef = useRef<Promise<void>>(null)
     const [instanceError, setInstanceError] = useState<Error>()
     const [instance, setInstance] = useState<NotificationBannerModule>()
 
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
 
     useEffect(() => {

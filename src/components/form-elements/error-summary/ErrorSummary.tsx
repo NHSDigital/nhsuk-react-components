@@ -23,10 +23,11 @@ export interface ErrorSummaryProps extends ComponentPropsWithoutRef<'div'> {
 const ErrorSummaryComponent = forwardRef<HTMLDivElement, ErrorSummaryProps>(
   ({ children, className, disableAutoFocus, ...rest }, forwardedRef) => {
     const moduleRef = useRef<HTMLDivElement>(null)
-    const importRef = useRef<Promise<ErrorSummaryModule | void>>(null)
+    const importRef = useRef<Promise<void>>(null)
     const [instanceError, setInstanceError] = useState<Error>()
     const [instance, setInstance] = useState<ErrorSummaryModule>()
 
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
 
     useEffect(() => {

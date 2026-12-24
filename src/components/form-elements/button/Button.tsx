@@ -66,10 +66,11 @@ const ButtonComponent = forwardRef<HTMLButtonElement, ButtonProps>((props, forwa
   } = props
 
   const moduleRef = useRef<HTMLButtonElement>(null)
-  const importRef = useRef<Promise<ButtonModule | void>>(null)
+  const importRef = useRef<Promise<void>>(null)
   const [instanceError, setInstanceError] = useState<Error>()
   const [instance, setInstance] = useState<ButtonModule>()
 
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
 
   useEffect(() => {
@@ -125,10 +126,11 @@ const ButtonLinkComponent = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
     } = props
 
     const moduleRef = useRef<HTMLAnchorElement>(null)
-    const importRef = useRef<Promise<ButtonModule | void>>(null)
+    const importRef = useRef<Promise<void>>(null)
     const [instanceError, setInstanceError] = useState<Error>()
     const [instance, setInstance] = useState<ButtonModule>()
 
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
 
     useEffect(() => {

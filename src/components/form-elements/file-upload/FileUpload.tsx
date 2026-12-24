@@ -27,10 +27,11 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
     const { chooseFilesButtonClassList, i18n = {}, ...rest } = props
 
     const moduleRef = useRef<HTMLDivElement>(null)
-    const importRef = useRef<Promise<FileUploadModule | void>>(null)
+    const importRef = useRef<Promise<void>>(null)
     const [instanceError, setInstanceError] = useState<Error>()
     const [instance, setInstance] = useState<FileUploadModule>()
 
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     useImperativeHandle(formGroupProps?.ref, () => moduleRef.current!, [moduleRef])
 
     useEffect(() => {

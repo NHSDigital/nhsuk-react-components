@@ -26,7 +26,7 @@ const PanelComponent = forwardRef<HTMLDivElement, PanelProps>(
         {...rest}
       >
         {title}
-        {bodyItems ? <div className="nhsuk-panel__body">{bodyItems}</div> : null}
+        {bodyItems.length ? <div className="nhsuk-panel__body">{bodyItems}</div> : null}
       </div>
     )
   }

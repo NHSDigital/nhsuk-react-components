@@ -54,10 +54,11 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     const { showPasswordText, showPasswordAriaLabelText, ...rest } = props
 
     const moduleRef = useRef<HTMLDivElement>(null)
-    const importRef = useRef<Promise<PasswordInputModule | void>>(null)
+    const importRef = useRef<Promise<void>>(null)
     const [instanceError, setInstanceError] = useState<Error>()
     const [instance, setInstance] = useState<PasswordInputModule>()
 
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     useImperativeHandle(formGroupProps?.ref, () => moduleRef.current!, [moduleRef])
 
     useEffect(() => {

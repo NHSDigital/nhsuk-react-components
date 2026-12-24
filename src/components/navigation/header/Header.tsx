@@ -38,11 +38,12 @@ const HeaderComponent = forwardRef<HTMLElement, HeaderProps>((props, forwardedRe
     props
 
   const moduleRef = useRef<HTMLElement>(null)
-  const importRef = useRef<Promise<HeaderModule | void>>(null)
+  const importRef = useRef<Promise<void>>(null)
   const [instanceError, setInstanceError] = useState<Error>()
   const [instance, setInstance] = useState<HeaderModule>()
   const [menuOpen, setMenuOpen] = useState(false)
 
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
 
   useEffect(() => {

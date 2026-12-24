@@ -30,10 +30,11 @@ export type CharacterCountProps = CharacterCountElementProps &
 export const CharacterCount = forwardRef<HTMLTextAreaElement, CharacterCountProps>(
   ({ maxLength, maxWords, threshold, formGroupProps, i18n = {}, ...rest }, forwardedRef) => {
     const moduleRef = useRef<HTMLDivElement>(null)
-    const importRef = useRef<Promise<CharacterCountModule | void>>(null)
+    const importRef = useRef<Promise<void>>(null)
     const [instanceError, setInstanceError] = useState<Error>()
     const [instance, setInstance] = useState<CharacterCountModule>()
 
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     useImperativeHandle(formGroupProps?.ref, () => moduleRef.current!, [moduleRef])
 
     useEffect(() => {

@@ -6,7 +6,7 @@ export interface ITableContext {
   firstCellIsHeader: boolean
   headings: ReactNode[]
   responsive: boolean
-  setHeadings(headings: ReactNode[]): void
+  setHeadings: (headings: ReactNode[]) => void
 }
 
 export const TableContext = createContext<ITableContext>({

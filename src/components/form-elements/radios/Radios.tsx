@@ -31,7 +31,7 @@ const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>((props, forwarde
   const { children, idPrefix = props.name, onChange, ...rest } = props
 
   const moduleRef = useRef<HTMLDivElement>(null)
-  const importRef = useRef<Promise<RadiosModule | void>>(null)
+  const importRef = useRef<Promise<void>>(null)
   const [instanceError, setInstanceError] = useState<Error>()
   const [instance, setInstance] = useState<RadiosModule>()
 
@@ -39,6 +39,7 @@ const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>((props, forwarde
   let _radioCount = 0
   let _radioIds: Record<string, string> = {}
 
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
 
   useEffect(() => {
@@ -63,7 +64,7 @@ const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>((props, forwarde
   }
 
   const leaseReference = (): string => {
-    let reference = ''
+    let reference: string
     do {
       reference = generateRandomName()
     } while (_radioReferences.includes(reference))
