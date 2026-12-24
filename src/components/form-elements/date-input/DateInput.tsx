@@ -8,7 +8,9 @@ import {
   type FC,
   type ReactNode,
   forwardRef,
+  useCallback,
   useImperativeHandle,
+  useMemo,
   useRef,
   useState
 } from 'react'
@@ -64,14 +66,10 @@ const DateInputProvider: FC<DateInputProviderProps> = ({
   defaultValue,
   handleChange
 }) => {
-  const contextValue: IDateInputContext = {
-    id,
-    name,
-    error,
-    value,
-    defaultValue,
-    handleChange
-  }
+  const contextValue = useMemo<IDateInputContext>(
+    () => ({ id, name, error, value, defaultValue, handleChange }),
+    [id, name, error, value, defaultValue, handleChange]
+  )
 
   return <DateInputContext.Provider value={contextValue}>{children}</DateInputContext.Provider>
 }
@@ -89,25 +87,28 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
       year: value?.year ?? ''
     })
 
-    const handleChange = (inputType: DateInputType, event: ChangeEvent<HTMLInputElement>): void => {
-      event.stopPropagation()
+    const handleChange = useCallback(
+      (inputType: DateInputType, event: ChangeEvent<HTMLInputElement>): void => {
+        event.stopPropagation()
 
-      const newEventValue: DateInputValue = {
-        ...internalDate,
-        [inputType]: event.target.value
-      }
+        const newEventValue: DateInputValue = {
+          ...internalDate,
+          [inputType]: event.target.value
+        }
 
-      const newEvent: ChangeEvent<DateInputElement> = {
-        ...event,
-        // eslint-disable-next-line @typescript-eslint/no-misused-spread
-        target: { ...event.target, value: newEventValue },
-        // eslint-disable-next-line @typescript-eslint/no-misused-spread
-        currentTarget: { ...event.currentTarget, value: newEventValue }
-      }
+        const newEvent: ChangeEvent<DateInputElement> = {
+          ...event,
+          // eslint-disable-next-line @typescript-eslint/no-misused-spread
+          target: { ...event.target, value: newEventValue },
+          // eslint-disable-next-line @typescript-eslint/no-misused-spread
+          currentTarget: { ...event.currentTarget, value: newEventValue }
+        }
 
-      onChange?.(newEvent)
-      setInternalDate(newEventValue)
-    }
+        onChange?.(newEvent)
+        setInternalDate(newEventValue)
+      },
+      [internalDate, onChange]
+    )
 
     return (
       <FormGroup<Omit<DateInputProps, 'value' | 'defaultValue'>, 'div'>

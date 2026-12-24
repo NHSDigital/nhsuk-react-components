@@ -10,6 +10,7 @@ import {
   forwardRef,
   useEffect,
   useImperativeHandle,
+  useMemo,
   useRef,
   useState
 } from 'react'
@@ -89,7 +90,10 @@ const CheckboxesProvider: FC<CheckboxesProviderProps> = ({
   name,
   onChange
 }) => {
-  const contextValue = createCheckboxesContext({ idPrefix, name, onChange })
+  const contextValue = useMemo(
+    () => createCheckboxesContext({ idPrefix, name, onChange }),
+    [idPrefix, name, onChange]
+  )
 
   return <CheckboxesContext.Provider value={contextValue}>{children}</CheckboxesContext.Provider>
 }

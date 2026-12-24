@@ -10,6 +10,7 @@ import {
   forwardRef,
   useEffect,
   useImperativeHandle,
+  useMemo,
   useRef,
   useState
 } from 'react'
@@ -85,7 +86,10 @@ const createRadiosContext = ({
 }
 
 const RadiosProvider: FC<RadiosProviderProps> = ({ children, idPrefix, name, onChange }) => {
-  const contextValue = createRadiosContext({ idPrefix, name, onChange })
+  const contextValue = useMemo(
+    () => createRadiosContext({ idPrefix, name, onChange }),
+    [idPrefix, name, onChange]
+  )
 
   return <RadiosContext.Provider value={contextValue}>{children}</RadiosContext.Provider>
 }
