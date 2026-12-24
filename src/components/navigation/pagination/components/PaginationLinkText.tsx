@@ -50,7 +50,7 @@ export const PaginationLinkText: FC<PaginationLinkTextProps> = ({
     <>
       {children || previous || next ? (
         <span className="nhsuk-pagination__title">
-          {children || (
+          {children ?? (
             <>
               {previous ? 'Previous' : 'Next'}
               <span className="nhsuk-u-visually-hidden"> page</span>

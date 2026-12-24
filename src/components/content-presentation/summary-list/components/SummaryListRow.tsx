@@ -28,8 +28,8 @@ export const SummaryListRow: FC<SummaryListRowProps> = ({
   // Determine actions item
   const actionsItem = (
     <>
-      {actionItems?.length === 1 ? actionItems : null}
-      {actionItems?.length > 1 ? (
+      {actionItems.length === 1 ? actionItems : null}
+      {actionItems.length > 1 ? (
         <ul className="nhsuk-summary-list__actions-list">
           {actionItems.map(({ key, props }) => (
             <li className="nhsuk-summary-list__actions-list-item" key={key}>

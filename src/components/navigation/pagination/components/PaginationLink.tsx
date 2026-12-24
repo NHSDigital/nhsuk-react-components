@@ -23,7 +23,7 @@ export const PaginationLink = forwardRef<HTMLAnchorElement, PaginationLinkProps>
     const isPrevious = !!previous && !next
     const isNext = !!next && !previous
 
-    const classNameLink =
+    const linkClassName =
       isPrevious || isNext
         ? isPrevious
           ? 'nhsuk-pagination__previous'
@@ -32,7 +32,7 @@ export const PaginationLink = forwardRef<HTMLAnchorElement, PaginationLinkProps>
 
     return (
       <Element
-        className={className || classNameLink}
+        className={className ?? linkClassName}
         aria-label={typeof number === 'number' ? visuallyHiddenText : undefined}
         rel={isPrevious || isNext ? (isPrevious ? 'prev' : 'next') : undefined}
         ref={forwardedRef}

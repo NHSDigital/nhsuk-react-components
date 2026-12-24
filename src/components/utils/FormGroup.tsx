@@ -122,7 +122,7 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
       className={classNames(
         'nhsuk-form-group',
         { 'nhsuk-form-group--error': hasError },
-        formGroupRest?.className
+        formGroupRest.className
       )}
     >
       {hasFieldset ? (

@@ -55,9 +55,9 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
   const [radioReference] = useState<string>(leaseReference())
   const inputID = id || getRadioId(radioReference)
 
-  const { className: labelClassName, ...restLabelProps } = labelProps || {}
-  const { className: hintClassName, ...restHintProps } = hintProps || {}
-  const { className: conditionalClassName, ...restConditionalProps } = conditionalProps || {}
+  const { className: labelClassName, ...restLabelProps } = labelProps ?? {}
+  const { className: hintClassName, ...restHintProps } = hintProps ?? {}
+  const { className: conditionalClassName, ...restConditionalProps } = conditionalProps ?? {}
 
   const isChecked =
     // 1. Radio is checked via props

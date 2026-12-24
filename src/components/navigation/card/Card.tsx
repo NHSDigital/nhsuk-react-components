@@ -60,12 +60,12 @@ const CardComponent = forwardRef<HTMLDivElement, CardProps>((props, forwardedRef
   // Determine actions item
   const actionsItem = (
     <>
-      {actionItems?.length === 1 ? (
+      {actionItems.length === 1 ? (
         <div className="nhsuk-card__actions">
           <CardAction heading={headingText} {...actionItems[0].props} />
         </div>
       ) : null}
-      {actionItems?.length > 1 ? (
+      {actionItems.length > 1 ? (
         <ul className="nhsuk-card__actions">
           {actionItems.map(({ key, props }) => (
             <li className="nhsuk-card__action" key={key}>

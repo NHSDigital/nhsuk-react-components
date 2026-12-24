@@ -18,7 +18,7 @@ const PaginationComponent = forwardRef<HTMLElement, PaginationProps>(
 
     // Filter numbered list items
     const listItems = items.filter((child) => childIsOfComponentType(child, PaginationItem))
-    const listItemsNumbered = listItems.filter(({ props }) => props.number || props.ellipsis)
+    const listItemsNumbered = listItems.filter(({ props }) => !!props.number || props.ellipsis)
 
     return (
       <nav

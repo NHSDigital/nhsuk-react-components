@@ -17,11 +17,11 @@ export const DoAndDontListItem: FC<DoAndDontListItemProps> = ({
   ...rest
 }) => {
   const listItem = useContext(DoAndDontListContext)
-  const defaultPrefix = (listItemType || listItem) === 'do' ? null : 'do not '
+  const defaultPrefix = (listItemType ?? listItem) === 'do' ? null : 'do not '
   const actualPrefix = prefixText === undefined ? defaultPrefix : prefixText
   return (
     <li {...rest}>
-      {(listItemType || listItem) === 'do' ? (
+      {(listItemType ?? listItem) === 'do' ? (
         <>
           <TickIcon />
           {actualPrefix}

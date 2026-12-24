@@ -66,9 +66,9 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
       // 2. Checkbox should be checked (to show conditional)
       forceShowConditional
 
-    const { className: labelClassName, ...restLabelProps } = labelProps || {}
-    const { className: hintClassName, ...restHintProps } = hintProps || {}
-    const { className: conditionalClassName, ...restConditionalProps } = conditionalProps || {}
+    const { className: labelClassName, ...restLabelProps } = labelProps ?? {}
+    const { className: hintClassName, ...restHintProps } = hintProps ?? {}
+    const { className: conditionalClassName, ...restConditionalProps } = conditionalProps ?? {}
 
     useEffect(() => () => unleaseReference(checkboxReference))
 

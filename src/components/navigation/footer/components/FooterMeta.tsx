@@ -38,7 +38,7 @@ export const FooterMeta: FC<FooterMetaProps> = ({
         </>
       ) : null}
       {metaContentItems}
-      {metaCopyright ? metaCopyright : <FooterCopyright />}
+      {metaCopyright ?? <FooterCopyright />}
     </div>
   )
 }

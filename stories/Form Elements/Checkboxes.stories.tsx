@@ -259,13 +259,13 @@ export const WithValueStateControlled: Story = {
     return (
       <>
         <Checkboxes {...args}>
-          <Checkboxes.Item value="email" checked={values?.has('email')} onChange={handleChange}>
+          <Checkboxes.Item value="email" checked={values.has('email')} onChange={handleChange}>
             Email
           </Checkboxes.Item>
-          <Checkboxes.Item value="phone" checked={values?.has('phone')} onChange={handleChange}>
+          <Checkboxes.Item value="phone" checked={values.has('phone')} onChange={handleChange}>
             Phone
           </Checkboxes.Item>
-          <Checkboxes.Item value="text" checked={values?.has('text')} onChange={handleChange}>
+          <Checkboxes.Item value="text" checked={values.has('text')} onChange={handleChange}>
             Text message
           </Checkboxes.Item>
         </Checkboxes>
@@ -376,9 +376,9 @@ export const WithConditionalContentValuesStateControlled: Story = {
           <Checkboxes.Item
             value="email"
             conditional={
-              <ExampleEmail value={inputs?.get('contact-by-email')} onChange={handleInput} />
+              <ExampleEmail value={inputs.get('contact-by-email')} onChange={handleInput} />
             }
-            checked={values?.has('email')}
+            checked={values.has('email')}
             onChange={handleChange}
           >
             Email
@@ -386,9 +386,9 @@ export const WithConditionalContentValuesStateControlled: Story = {
           <Checkboxes.Item
             value="phone"
             conditional={
-              <ExamplePhoneNumber value={inputs?.get('contact-by-phone')} onChange={handleInput} />
+              <ExamplePhoneNumber value={inputs.get('contact-by-phone')} onChange={handleInput} />
             }
-            checked={values?.has('phone')}
+            checked={values.has('phone')}
             onChange={handleChange}
           >
             Phone
@@ -397,11 +397,11 @@ export const WithConditionalContentValuesStateControlled: Story = {
             value="text"
             conditional={
               <ExampleMobilePhoneNumber
-                value={inputs?.get('contact-by-text')}
+                value={inputs.get('contact-by-text')}
                 onChange={handleInput}
               />
             }
-            checked={values?.has('text')}
+            checked={values.has('text')}
             onChange={handleChange}
           >
             Text message

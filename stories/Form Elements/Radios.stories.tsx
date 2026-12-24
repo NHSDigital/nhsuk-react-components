@@ -408,7 +408,7 @@ export const WithConditionalContentValuesStateControlled: Story = {
           <Radios.Item
             value="email"
             conditional={
-              <ExampleEmail value={inputs?.get('contact-by-email')} onChange={handleInput} />
+              <ExampleEmail value={inputs.get('contact-by-email')} onChange={handleInput} />
             }
             checked={value === 'email'}
             onChange={handleChange}
@@ -418,7 +418,7 @@ export const WithConditionalContentValuesStateControlled: Story = {
           <Radios.Item
             value="phone"
             conditional={
-              <ExamplePhoneNumber value={inputs?.get('contact-by-phone')} onChange={handleInput} />
+              <ExamplePhoneNumber value={inputs.get('contact-by-phone')} onChange={handleInput} />
             }
             checked={value === 'phone'}
             onChange={handleChange}
@@ -429,7 +429,7 @@ export const WithConditionalContentValuesStateControlled: Story = {
             value="text"
             conditional={
               <ExampleMobilePhoneNumber
-                value={inputs?.get('contact-by-text')}
+                value={inputs.get('contact-by-text')}
                 onChange={handleInput}
               />
             }

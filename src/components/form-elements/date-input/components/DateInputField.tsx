@@ -53,13 +53,12 @@ const IndividualDateInput = forwardRef<HTMLInputElement, IndividualDateInputProp
       handleChange: ctxHandleChange
     } = useContext<IDateInputContext>(DateInputContext)
 
-    const { className: labelClassName, ...restLabelProps } = labelProps || {}
+    const { className: labelClassName, ...restLabelProps } = labelProps ?? {}
 
     const inputID = id || `${ctxId}-${inputType}`
     const inputName = name || `${ctxName}-${inputType}`
-    const inputValue = value === undefined ? ctxValue?.[inputType] : value
-    const inputDefaultValue =
-      defaultValue === undefined ? ctxDefaultValue?.[inputType] : defaultValue
+    const inputValue = value ?? ctxValue?.[inputType]
+    const inputDefaultValue = defaultValue ?? ctxDefaultValue?.[inputType]
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
       e.persist()
@@ -85,7 +84,7 @@ const IndividualDateInput = forwardRef<HTMLInputElement, IndividualDateInputProp
               'nhsuk-input nhsuk-date-input__input',
               { 'nhsuk-input--width-2': inputType === 'day' || inputType === 'month' },
               { 'nhsuk-input--width-4': inputType === 'year' },
-              { 'nhsuk-input--error': error === undefined ? ctxError : error },
+              { 'nhsuk-input--error': error ?? ctxError },
               className
             )}
             value={inputValue}
