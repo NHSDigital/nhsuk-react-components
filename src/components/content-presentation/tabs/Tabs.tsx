@@ -28,28 +28,37 @@ export interface TabsContentsProps extends ComponentPropsWithoutRef<'div'> {
   id: string
 }
 
-export const TabsTitle: FC<TabsTitleProps> = ({ children, headingLevel = 'h2', ...rest }) => (
-  <Heading className="nhsuk-tabs__title" headingLevel={headingLevel} {...rest}>
+export const TabsTitle: FC<TabsTitleProps> = ({
+  children,
+  className,
+  headingLevel = 'h2',
+  ...rest
+}) => (
+  <Heading
+    className={classNames('nhsuk-tabs__title', className)}
+    headingLevel={headingLevel}
+    {...rest}
+  >
     {children}
   </Heading>
 )
 
-export const TabsList: FC<TabsListProps> = ({ children, ...rest }) => (
-  <ul className="nhsuk-tabs__list" {...rest}>
+export const TabsList: FC<TabsListProps> = ({ children, className, ...rest }) => (
+  <ul className={classNames('nhsuk-tabs__list', className)} {...rest}>
     {children}
   </ul>
 )
 
-export const TabsListItem: FC<TabsListItemProps> = ({ children, id, ...rest }) => (
+export const TabsListItem: FC<TabsListItemProps> = ({ children, className, id, ...rest }) => (
   <li className="nhsuk-tabs__list-item">
-    <a className="nhsuk-tabs__tab" href={`#${id}`} {...rest}>
+    <a className={classNames('nhsuk-tabs__tab', className)} href={`#${id}`} {...rest}>
       {children}
     </a>
   </li>
 )
 
-export const TabsContents: FC<TabsContentsProps> = ({ children, id, ...rest }) => (
-  <div className="nhsuk-tabs__panel" id={id} {...rest}>
+export const TabsContents: FC<TabsContentsProps> = ({ children, className, id, ...rest }) => (
+  <div className={classNames('nhsuk-tabs__panel', className)} id={id} {...rest}>
     {children}
   </div>
 )

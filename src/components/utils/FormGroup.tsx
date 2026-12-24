@@ -147,7 +147,10 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
           </ErrorMessage>
           {(inputType === 'input' || inputType === 'select') &&
           !!(beforeInput || afterInput || Array.isArray(children) || inputWrapperProps) ? (
-            <div className="nhsuk-input-wrapper" {...inputWrapperProps}>
+            <div
+              {...inputWrapperProps}
+              className={classNames('nhsuk-input-wrapper', inputWrapperProps?.className)}
+            >
               {input}
             </div>
           ) : (

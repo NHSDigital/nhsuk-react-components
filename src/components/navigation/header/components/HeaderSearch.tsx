@@ -1,3 +1,4 @@
+import classNames from 'classnames'
 import { type ComponentPropsWithoutRef, type FC } from 'react'
 
 import { SearchIcon } from '#components/content-presentation/index.js'
@@ -19,12 +20,13 @@ export const HeaderSearch: FC<HeaderSearchProps> = ({
   placeholder = 'Search',
   visuallyHiddenLabel = 'Search the NHS website',
   visuallyHiddenButton = 'Search',
+  className,
   ...rest
 }) => {
   return (
     <search className="nhsuk-header__search">
       <form
-        className="nhsuk-header__search-form"
+        className={classNames('nhsuk-header__search-form', className)}
         id={id}
         action={action}
         method={method}

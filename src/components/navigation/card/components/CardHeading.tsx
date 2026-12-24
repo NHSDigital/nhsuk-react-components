@@ -25,7 +25,7 @@ export interface CardHeadingProps extends HeadingProps {
 
 export const CardHeadingContainer = forwardRef<HTMLDivElement, CardHeadingProps>(
   (props, forwardedRef) => {
-    const { children, cardType, ...rest } = props
+    const { children, className, cardType, ...rest } = props
     const items = Children.toArray(children)
 
     // Allow single heading
@@ -35,7 +35,11 @@ export const CardHeadingContainer = forwardRef<HTMLDivElement, CardHeadingProps>
     const actionsItem = items.filter((child) => child !== headingItem)
 
     return (
-      <div className="nhsuk-card__heading-container" ref={forwardedRef} {...rest}>
+      <div
+        className={classNames('nhsuk-card__heading-container', className)}
+        ref={forwardedRef}
+        {...rest}
+      >
         {headingItem ? <CardHeading cardType={cardType} {...headingItem.props} /> : null}
         {actionsItem}
         {cardType ? <span className="nhsuk-card--care__arrow" aria-hidden="true"></span> : null}

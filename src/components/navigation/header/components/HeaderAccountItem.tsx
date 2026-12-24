@@ -19,10 +19,14 @@ export interface HeaderAccountItemLinkProps extends AsElementLink<HTMLAnchorElem
 const HeaderAccountItemButton = forwardRef<HTMLButtonElement, HeaderAccountItemButtonProps>(
   (props, forwardedRef) => {
     const { className, as, asElement: Element = as ?? 'button', ...rest } = props
-    const { formProps, ...buttonRest } = rest
+    const { formProps: { className: formClassName, ...formRest } = {}, ...buttonRest } = rest
 
     return (
-      <form className="nhsuk-header__account-form" {...formProps} noValidate>
+      <form
+        className={classNames('nhsuk-header__account-form', formClassName)}
+        {...formRest}
+        noValidate
+      >
         <Element
           className={classNames('nhsuk-header__account-button', className)}
           ref={forwardedRef}

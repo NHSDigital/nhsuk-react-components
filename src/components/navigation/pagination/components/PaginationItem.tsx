@@ -11,7 +11,7 @@ export type PaginationItemProps = PaginationLinkProps & {
 }
 
 export const PaginationItem = forwardRef<HTMLAnchorElement, PaginationItemProps>(
-  ({ children, ...rest }, forwardedRef) => {
+  ({ children, className: linkClassName, ...rest }, forwardedRef) => {
     const isPrevious = !!rest.previous && !rest.next
     const isNext = !!rest.next && !rest.previous
 
@@ -38,7 +38,8 @@ export const PaginationItem = forwardRef<HTMLAnchorElement, PaginationItemProps>
             className={classNames(
               'nhsuk-pagination__link',
               { 'nhsuk-pagination__link--prev': isPrevious },
-              { 'nhsuk-pagination__link--next': isNext }
+              { 'nhsuk-pagination__link--next': isNext },
+              linkClassName
             )}
             ref={forwardedRef}
             {...rest}

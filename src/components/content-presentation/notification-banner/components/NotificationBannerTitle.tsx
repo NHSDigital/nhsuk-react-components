@@ -1,3 +1,4 @@
+import classNames from 'classnames'
 import { type FC } from 'react'
 
 import { Heading, type HeadingProps } from '#components/typography/Heading.js'
@@ -8,13 +9,14 @@ export interface NotificationBannerTitleProps extends HeadingProps {
 
 export const NotificationBannerTitle: FC<NotificationBannerTitleProps> = ({
   children,
+  className,
   headingLevel = 'h2',
   id = 'nhsuk-notification-banner-title',
   success,
   ...rest
 }) => (
   <Heading
-    className="nhsuk-notification-banner__title"
+    className={classNames('nhsuk-notification-banner__title', className)}
     headingLevel={headingLevel}
     id={id}
     {...rest}

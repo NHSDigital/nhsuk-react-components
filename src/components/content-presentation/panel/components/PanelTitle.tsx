@@ -1,3 +1,4 @@
+import classNames from 'classnames'
 import { type FC, type HTMLAttributes } from 'react'
 
 import { Heading, type HeadingProps } from '#components/typography/Heading.js'
@@ -8,9 +9,14 @@ export interface PanelTitleProps
   size?: Exclude<NHSUKSize, 'xxs' | 'xs' | 's'>
 }
 
-export const PanelTitle: FC<PanelTitleProps> = ({ children, headingLevel = 'h1', ...rest }) => (
+export const PanelTitle: FC<PanelTitleProps> = ({
+  children,
+  className,
+  headingLevel = 'h1',
+  ...rest
+}) => (
   <Heading
-    className="nhsuk-panel__title"
+    className={classNames('nhsuk-panel__title', className)}
     sizePrefix="nhsuk-panel__title--"
     headingLevel={headingLevel}
     {...rest}
