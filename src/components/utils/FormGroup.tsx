@@ -2,9 +2,9 @@
 
 import classNames from 'classnames'
 import {
+  Children,
   type ComponentPropsWithoutRef,
   type ElementType,
-  Fragment,
   type JSX,
   type ReactNode,
   useContext,
@@ -108,10 +108,7 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
     <>
       {beforeInput}
       {Array.isArray(children)
-        ? children.map((child, index) => (
-            // eslint-disable-next-line @eslint-react/no-array-index-key
-            <Fragment key={`${elementID}-${index}`}>{child(childProps)}</Fragment>
-          ))
+        ? Children.toArray(children.map((child) => child(childProps)))
         : children(childProps)}
       {afterInput}
     </>
