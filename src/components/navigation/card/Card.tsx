@@ -44,8 +44,11 @@ const CardComponent = forwardRef<HTMLDivElement, CardProps>((props, forwardedRef
 
   // Allow single heading
   const headingItem = items.find((child) => childIsOfComponentType(child, CardHeading))
-  // eslint-disable-next-line @typescript-eslint/no-base-to-string
-  const headingText = headingItem?.props.children?.toString()
+  const headingContent = Children.map(headingItem?.props.children, (child) =>
+    childIsOfComponentType(child, CardLink) ? child.props.children : child
+  )
+
+  const headingText = headingContent?.length ? <>{headingContent}</> : undefined
 
   // Allow multiple actions
   const actionItems = items.filter((child) => childIsOfComponentType(child, CardAction))

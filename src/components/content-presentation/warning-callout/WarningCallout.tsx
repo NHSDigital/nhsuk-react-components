@@ -2,6 +2,7 @@ import { type ComponentPropsWithoutRef, type FC, forwardRef } from 'react'
 
 import { Card, CardHeading } from '#components/navigation/card/index.js'
 import { type HeadingProps } from '#components/typography/Heading.js'
+import { getTextContent } from '#util/tools/TextContent.js'
 
 export const WarningCalloutHeading: FC<HeadingProps> = ({
   children,
@@ -13,8 +14,7 @@ export const WarningCalloutHeading: FC<HeadingProps> = ({
     headingLevel={headingLevel}
     visuallyHiddenText={
       visuallyHiddenText ??
-      // eslint-disable-next-line @typescript-eslint/no-base-to-string
-      (children?.toString().toLowerCase().includes('important') ? undefined : 'Important')
+      (getTextContent(children).toLowerCase().includes('important') ? undefined : 'Important')
     }
     {...rest}
   >
