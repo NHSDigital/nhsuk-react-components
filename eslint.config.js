@@ -85,6 +85,11 @@ export default defineConfig([
         sourceType: 'module',
       },
     },
+    rules: {
+      '@eslint-react/no-children-map': 'off',
+      '@eslint-react/no-children-to-array': 'off',
+      '@eslint-react/no-clone-element': 'off',
+    },
     settings: {
       'react-x': {
         version: '18.2.0',
