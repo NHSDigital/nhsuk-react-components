@@ -1,9 +1,9 @@
-import { type FC } from 'react';
+import { type FC } from 'react'
 
-import { Heading, type HeadingProps } from '#components/typography/Heading.js';
+import { Heading, type HeadingProps } from '#components/typography/Heading.js'
 
 export interface NotificationBannerTitleProps extends HeadingProps {
-  success?: boolean;
+  success?: boolean
 }
 
 export const NotificationBannerTitle: FC<NotificationBannerTitleProps> = ({
@@ -21,6 +21,6 @@ export const NotificationBannerTitle: FC<NotificationBannerTitleProps> = ({
   >
     {children || (success ? 'Success' : 'Important')}
   </Heading>
-);
+)
 
-NotificationBannerTitle.displayName = 'NotificationBanner.Title';
+NotificationBannerTitle.displayName = 'NotificationBanner.Title'

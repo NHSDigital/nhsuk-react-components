@@ -1,7 +1,7 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { CharacterCount } from '#components/form-elements/character-count/index.js';
+import { CharacterCount } from '#components/form-elements/character-count/index.js'
 
 const meta: Meta<typeof CharacterCount> = {
   title: 'Form Elements/Character count',
@@ -15,44 +15,44 @@ const meta: Meta<typeof CharacterCount> = {
           manual](https://service-manual.nhs.uk/design-system/components/character-count) for
           guidance, examples and options.
         </Markdown>
-      ),
-    },
+      )
+    }
   },
   args: {
     label: 'Can you provide more detail?',
     labelProps: { isPageHeading: true, size: 'l' },
     hint: 'Do not include personal information like your name, date of birth or NHS number',
     name: 'example',
-    rows: 5,
-  },
-};
+    rows: 5
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof CharacterCount>;
+export default meta
+type Story = StoryObj<typeof CharacterCount>
 
 export const Default: Story = {
   name: 'Character count default',
   args: {
-    maxLength: 200,
-  },
-};
+    maxLength: 200
+  }
+}
 
 export const WordCountLimit: Story = {
   name: 'Character count with maxwords',
   args: {
     id: 'with-word-count',
-    maxWords: 150,
-  },
-};
+    maxWords: 150
+  }
+}
 
 export const MessageThreshold: Story = {
   name: 'Character count with threshold',
   args: {
     id: 'with-threshold',
     maxLength: 112,
-    threshold: 75,
-  },
-};
+    threshold: 75
+  }
+}
 
 export const WithTranslations: Story = {
   name: 'Character count with translations',
@@ -67,7 +67,7 @@ export const WithTranslations: Story = {
         two: 'Mae gennych %{count} nod ar ôl',
         few: 'Mae gennych %{count} nod ar ôl',
         many: 'Mae gennych %{count} nod ar ôl',
-        other: 'Mae gennych %{count} nod ar ôl',
+        other: 'Mae gennych %{count} nod ar ôl'
       },
       charactersAtLimit: 'Mae gennych 0 nod ar ôl',
       charactersOverLimit: {
@@ -75,8 +75,8 @@ export const WithTranslations: Story = {
         two: 'Mae gennych %{count} nod yn ormod',
         few: 'Mae gennych %{count} nod yn ormod',
         many: 'Mae gennych %{count} nod yn ormod',
-        other: 'Mae gennych chi %{count} nod yn ormod',
-      },
-    },
-  },
-};
+        other: 'Mae gennych chi %{count} nod yn ormod'
+      }
+    }
+  }
+}

@@ -1,8 +1,8 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
-import { type ComponentProps } from 'react';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
+import { type ComponentProps } from 'react'
 
-import { Header } from '#components/navigation/header/index.js';
+import { Header } from '#components/navigation/header/index.js'
 
 const meta: Meta<typeof Header> = {
   title: 'Navigation/Header',
@@ -16,23 +16,23 @@ const meta: Meta<typeof Header> = {
           manual](https://service-manual.nhs.uk/design-system/components/header) for guidance,
           examples and options.
         </Markdown>
-      ),
+      )
     },
     layout: 'fullscreen',
-    width: false,
-  },
-};
+    width: false
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof Header>;
+export default meta
+type Story = StoryObj<typeof Header>
 
 export const Default: Story = {
   name: 'Header default',
   args: {
     service: {
       text: 'Digital service manual',
-      href: '/',
-    },
+      href: '/'
+    }
   },
   render: (args) => (
     <Header {...args}>
@@ -48,50 +48,50 @@ export const Default: Story = {
         <Header.NavigationItem href="#">Community and contribution</Header.NavigationItem>
       </Header.Navigation>
     </Header>
-  ),
-};
+  )
+}
 
 export const Basic: Story = {
   name: 'Header basic',
   args: {
     logo: {
-      href: '/',
-    },
+      href: '/'
+    }
   },
-  render: (args) => <Header {...args} />,
-};
+  render: (args) => <Header {...args} />
+}
 
 export const WithServiceName: Story = {
   name: 'Header with service name',
   args: {
     service: {
       text: 'Manage patients',
-      href: '/',
-    },
+      href: '/'
+    }
   },
-  render: (args) => <Header {...args} />,
-};
+  render: (args) => <Header {...args} />
+}
 
 export const WithSearch: Story = {
   name: 'Header with search',
   args: {
     logo: {
-      href: '/',
-    },
+      href: '/'
+    }
   },
   render: (args) => (
     <Header {...args}>
       <Header.Search />
     </Header>
-  ),
-};
+  )
+}
 
 export const WithNavigation: Story = {
   name: 'Header with navigation',
   args: {
     logo: {
-      href: '/',
-    },
+      href: '/'
+    }
   },
   render: (args) => (
     <Header {...args}>
@@ -105,16 +105,16 @@ export const WithNavigation: Story = {
         <Header.NavigationItem href="#">Community and contribution</Header.NavigationItem>
       </Header.Navigation>
     </Header>
-  ),
-};
+  )
+}
 
 export const WithAccount: Story = {
   name: 'Header with account',
   args: {
     service: {
       text: 'Manage patients',
-      href: '/',
-    },
+      href: '/'
+    }
   },
   render: (args) => (
     <Header {...args}>
@@ -127,16 +127,16 @@ export const WithAccount: Story = {
         </Header.AccountItem>
       </Header.Account>
     </Header>
-  ),
-};
+  )
+}
 
 export const WithAccountComplex: Story = {
   name: 'Header with account (complex)',
   args: {
     service: {
       text: 'Manage patients',
-      href: '/',
-    },
+      href: '/'
+    }
   },
   render: (args) => (
     <Header {...args}>
@@ -155,8 +155,8 @@ export const WithAccountComplex: Story = {
         <Header.NavigationItem href="#">Find a patient</Header.NavigationItem>
       </Header.Navigation>
     </Header>
-  ),
-};
+  )
+}
 
 export const BlueWithNavigation: Story = {
   name: 'Header blue with navigation',
@@ -165,8 +165,8 @@ export const BlueWithNavigation: Story = {
     organisation: {
       name: 'Anytown Anyplace',
       split: 'Anywhere',
-      descriptor: 'NHS Foundation Trust',
-    },
+      descriptor: 'NHS Foundation Trust'
+    }
   },
   render: (args) => (
     <Header {...args}>
@@ -181,8 +181,8 @@ export const BlueWithNavigation: Story = {
         <Header.NavigationItem href="#">Our research</Header.NavigationItem>
       </Header.Navigation>
     </Header>
-  ),
-};
+  )
+}
 
 export const WhiteWithNavigation: Story = {
   name: 'Header white with navigation',
@@ -191,9 +191,9 @@ export const WhiteWithNavigation: Story = {
     organisation: {
       name: 'Anytown Anyplace',
       split: 'Anywhere',
-      descriptor: 'NHS Foundation Trust',
+      descriptor: 'NHS Foundation Trust'
     },
-    white: true,
+    white: true
   },
   render: (args) => (
     <Header {...args}>
@@ -208,8 +208,8 @@ export const WhiteWithNavigation: Story = {
         <Header.NavigationItem href="#">Our research</Header.NavigationItem>
       </Header.Navigation>
     </Header>
-  ),
-};
+  )
+}
 
 export const WhiteWithNavigationWhite: Story = {
   name: 'Header white with navigation (white)',
@@ -218,9 +218,9 @@ export const WhiteWithNavigationWhite: Story = {
     organisation: {
       name: 'Anytown Anyplace',
       split: 'Anywhere',
-      descriptor: 'NHS Foundation Trust',
+      descriptor: 'NHS Foundation Trust'
     },
-    white: true,
+    white: true
   },
   render: (args) => (
     <Header {...args}>
@@ -235,8 +235,8 @@ export const WhiteWithNavigationWhite: Story = {
         <Header.NavigationItem href="#">Our research</Header.NavigationItem>
       </Header.Navigation>
     </Header>
-  ),
-};
+  )
+}
 
 export const WithCustomNavigationItemComponent: Story = {
   name: 'Header with custom navigation item component',
@@ -245,8 +245,8 @@ export const WithCustomNavigationItemComponent: Story = {
     organisation: {
       name: 'Anytown Anyplace',
       split: 'Anywhere',
-      descriptor: 'NHS Foundation Trust',
-    },
+      descriptor: 'NHS Foundation Trust'
+    }
   },
   render: (args) => {
     function CustomLink({ children, href, ...rest }: ComponentProps<'a'>) {
@@ -254,7 +254,7 @@ export const WithCustomNavigationItemComponent: Story = {
         <a href={href} {...rest} data-custom-link="true">
           {children}
         </a>
-      );
+      )
     }
 
     return (
@@ -270,6 +270,6 @@ export const WithCustomNavigationItemComponent: Story = {
           </Header.NavigationItem>
         </Header.Navigation>
       </Header>
-    );
-  },
-};
+    )
+  }
+}

@@ -1,8 +1,8 @@
-import { createRef } from 'react';
+import { createRef } from 'react'
 
-import { renderClient, renderServer } from '#util/components';
+import { renderClient, renderServer } from '#util/components'
 
-import { Textarea } from '..';
+import { Textarea } from '..'
 
 describe('Textarea', () => {
   it('matches snapshot', async () => {
@@ -13,11 +13,11 @@ describe('Textarea', () => {
         hint="Do not include personal information like your name, date of birth or NHS number"
         id="more-detail"
       />,
-      { className: 'nhsuk-textarea' },
-    );
+      { className: 'nhsuk-textarea' }
+    )
 
-    expect(container).toMatchSnapshot('Textarea');
-  });
+    expect(container).toMatchSnapshot('Textarea')
+  })
 
   it('matches snapshot (via server)', async () => {
     const { container, element } = await renderServer(
@@ -27,36 +27,36 @@ describe('Textarea', () => {
         hint="Do not include personal information like your name, date of birth or NHS number"
         id="more-detail"
       />,
-      { className: 'nhsuk-textarea' },
-    );
+      { className: 'nhsuk-textarea' }
+    )
 
-    expect(container).toMatchSnapshot('server');
+    expect(container).toMatchSnapshot('server')
 
     await renderClient(element, {
       className: 'nhsuk-textarea',
       hydrate: true,
-      container,
-    });
+      container
+    })
 
-    expect(container).toMatchSnapshot('client');
-  });
+    expect(container).toMatchSnapshot('client')
+  })
 
   it('forwards refs', async () => {
-    const groupRef = createRef<HTMLDivElement>();
-    const fieldRef = createRef<HTMLTextAreaElement>();
+    const groupRef = createRef<HTMLDivElement>()
+    const fieldRef = createRef<HTMLTextAreaElement>()
 
     const { container } = await renderClient(
       <Textarea formGroupProps={{ ref: groupRef }} ref={fieldRef} />,
-      { className: 'nhsuk-textarea' },
-    );
+      { className: 'nhsuk-textarea' }
+    )
 
-    const groupEl = container.querySelector('div');
-    const textareaEl = container.querySelector('textarea');
+    const groupEl = container.querySelector('div')
+    const textareaEl = container.querySelector('textarea')
 
-    expect(groupRef.current).toBe(groupEl);
-    expect(groupRef.current).toHaveClass('nhsuk-form-group');
+    expect(groupRef.current).toBe(groupEl)
+    expect(groupRef.current).toHaveClass('nhsuk-form-group')
 
-    expect(fieldRef.current).toBe(textareaEl);
-    expect(fieldRef.current).toHaveClass('nhsuk-textarea');
-  });
-});
+    expect(fieldRef.current).toBe(textareaEl)
+    expect(fieldRef.current).toHaveClass('nhsuk-textarea')
+  })
+})

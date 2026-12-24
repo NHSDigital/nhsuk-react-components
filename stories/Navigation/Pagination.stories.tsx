@@ -1,7 +1,7 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { Pagination } from '#components/navigation/pagination/index.js';
+import { Pagination } from '#components/navigation/pagination/index.js'
 
 const meta: Meta<typeof Pagination> = {
   title: 'Navigation/Pagination',
@@ -15,14 +15,14 @@ const meta: Meta<typeof Pagination> = {
           manual](https://service-manual.nhs.uk/design-system/components/pagination) for guidance,
           examples and options.
         </Markdown>
-      ),
+      )
     },
-    width: 'full',
-  },
-};
+    width: 'full'
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof Pagination>;
+export default meta
+type Story = StoryObj<typeof Pagination>
 
 export const Default: Story = {
   name: 'Pagination default',
@@ -31,8 +31,8 @@ export const Default: Story = {
       <Pagination.Item href="/section/treatments" labelText="Treatments" previous />
       <Pagination.Item href="/section/symptoms" labelText="Symptoms" next />
     </Pagination>
-  ),
-};
+  )
+}
 
 export const WithOnlyNext: Story = {
   name: 'Pagination with only next',
@@ -40,8 +40,8 @@ export const WithOnlyNext: Story = {
     <Pagination {...args}>
       <Pagination.Item href="/section/treatments" labelText="Symptoms" next />
     </Pagination>
-  ),
-};
+  )
+}
 
 export const WithOnlyPrevious: Story = {
   name: 'Pagination with only previous',
@@ -49,8 +49,8 @@ export const WithOnlyPrevious: Story = {
     <Pagination {...args}>
       <Pagination.Item href="/section/treatments" labelText="Treatments" previous />
     </Pagination>
-  ),
-};
+  )
+}
 
 export const WithTranslations: Story = {
   name: 'Pagination with translations',
@@ -63,8 +63,8 @@ export const WithTranslations: Story = {
         Nesaf
       </Pagination.Item>
     </Pagination>
-  ),
-};
+  )
+}
 
 export const Numbered: Story = {
   name: 'Pagination numbered',
@@ -76,8 +76,8 @@ export const Numbered: Story = {
       <Pagination.Item href="/results?page=3" number={3} />
       <Pagination.Link href="/results?page=3" next />
     </Pagination>
-  ),
-};
+  )
+}
 
 export const NumberedFirstPage: Story = {
   name: 'Pagination numbered first page',
@@ -88,8 +88,8 @@ export const NumberedFirstPage: Story = {
       <Pagination.Item href="/results?page=3" number={3} />
       <Pagination.Link href="/results?page=2" next />
     </Pagination>
-  ),
-};
+  )
+}
 
 export const NumberedLastPage: Story = {
   name: 'Pagination numbered last page',
@@ -100,8 +100,8 @@ export const NumberedLastPage: Story = {
       <Pagination.Item href="/results?page=2" number={2} />
       <Pagination.Item href="/results?page=3" number={3} current />
     </Pagination>
-  ),
-};
+  )
+}
 
 export const NumberedWithManyPages: Story = {
   name: 'Pagination numbered with many pages',
@@ -119,8 +119,8 @@ export const NumberedWithManyPages: Story = {
       <Pagination.Item href="/results?page=40" number={40} />
       <Pagination.Link href="/results?page=11" next />
     </Pagination>
-  ),
-};
+  )
+}
 
 export const NumberedWithTranslations: Story = {
   name: 'Pagination numbered with translations',
@@ -136,5 +136,5 @@ export const NumberedWithTranslations: Story = {
         Nesaf
       </Pagination.Link>
     </Pagination>
-  ),
-};
+  )
+}

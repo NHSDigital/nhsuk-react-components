@@ -1,8 +1,8 @@
-import classNames from 'classnames';
-import { Children, type ComponentPropsWithoutRef, forwardRef } from 'react';
+import classNames from 'classnames'
+import { Children, type ComponentPropsWithoutRef, forwardRef } from 'react'
 
-import { ChevronRightCircleIcon } from '#components/content-presentation/icons/individual/index.js';
-import { type CareCardType, childIsOfComponentType } from '#util/types/index.js';
+import { ChevronRightCircleIcon } from '#components/content-presentation/icons/individual/index.js'
+import { type CareCardType, childIsOfComponentType } from '#util/types/index.js'
 
 import {
   CardAction,
@@ -12,16 +12,16 @@ import {
   CardHeading,
   CardHeadingContainer,
   CardImage,
-  CardLink,
-} from './components/index.js';
+  CardLink
+} from './components/index.js'
 
 export interface CardProps extends ComponentPropsWithoutRef<'div'> {
-  clickable?: boolean;
-  feature?: boolean;
-  primary?: boolean;
-  secondary?: boolean;
-  warning?: boolean;
-  cardType?: CareCardType;
+  clickable?: boolean
+  feature?: boolean
+  primary?: boolean
+  secondary?: boolean
+  warning?: boolean
+  cardType?: CareCardType
 }
 
 const CardComponent = forwardRef<HTMLDivElement, CardProps>((props, forwardedRef) => {
@@ -35,27 +35,27 @@ const CardComponent = forwardRef<HTMLDivElement, CardProps>((props, forwardedRef
     warning,
     cardType,
     ...rest
-  } = props;
+  } = props
 
-  const items = Children.toArray(children);
+  const items = Children.toArray(children)
 
   // Allow single image
-  const imageItem = items.find((child) => childIsOfComponentType(child, CardImage));
+  const imageItem = items.find((child) => childIsOfComponentType(child, CardImage))
 
   // Allow single heading
-  const headingItem = items.find((child) => childIsOfComponentType(child, CardHeading));
-  const headingText = headingItem?.props.children?.toString();
+  const headingItem = items.find((child) => childIsOfComponentType(child, CardHeading))
+  const headingText = headingItem?.props.children?.toString()
 
   // Allow multiple actions
-  const actionItems = items.filter((child) => childIsOfComponentType(child, CardAction));
+  const actionItems = items.filter((child) => childIsOfComponentType(child, CardAction))
 
   // Only content items remain
   const contentItems = items.filter(
     (child) =>
       child !== imageItem &&
       child !== headingItem &&
-      !actionItems.some((action) => action === child),
-  );
+      !actionItems.some((action) => action === child)
+  )
 
   // Determine actions item
   const actionsItem = (
@@ -75,7 +75,7 @@ const CardComponent = forwardRef<HTMLDivElement, CardProps>((props, forwardedRef
         </ul>
       ) : null}
     </>
-  );
+  )
 
   return (
     <div
@@ -88,7 +88,7 @@ const CardComponent = forwardRef<HTMLDivElement, CardProps>((props, forwardedRef
         { 'nhsuk-card--warning': warning },
         { 'nhsuk-card--care': cardType },
         { [`nhsuk-card--care--${cardType}`]: cardType },
-        className,
+        className
       )}
       ref={forwardedRef}
       {...rest}
@@ -117,10 +117,10 @@ const CardComponent = forwardRef<HTMLDivElement, CardProps>((props, forwardedRef
         </>
       )}
     </div>
-  );
-});
+  )
+})
 
-CardComponent.displayName = 'Card';
+CardComponent.displayName = 'Card'
 
 export const Card = Object.assign(CardComponent, {
   Heading: CardHeading,
@@ -129,5 +129,5 @@ export const Card = Object.assign(CardComponent, {
   Link: CardLink,
   Group: CardGroup,
   GroupItem: CardGroupItem,
-  Action: CardAction,
-});
+  Action: CardAction
+})

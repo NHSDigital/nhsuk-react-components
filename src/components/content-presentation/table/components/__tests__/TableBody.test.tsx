@@ -1,34 +1,34 @@
-import { render } from '@testing-library/react';
+import { render } from '@testing-library/react'
 
-import { TableBody } from '..';
-import { Table, TableSection, TableSectionContext } from '../..';
+import { TableBody } from '..'
+import { Table, TableSection, TableSectionContext } from '../..'
 
 describe('Table.Body', () => {
   it('matches snapshot', () => {
     const { container } = render(
       <table>
         <TableBody />
-      </table>,
-    );
+      </table>
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('exposes TableSectionContext', () => {
-    const mock = jest.fn();
+    const mock = jest.fn()
 
     render(
       <Table>
         <TableBody>
           <TableSectionContext.Consumer>
             {(section) => {
-              return mock(section);
+              return mock(section)
             }}
           </TableSectionContext.Consumer>
         </TableBody>
-      </Table>,
-    );
+      </Table>
+    )
 
-    expect(mock).toHaveBeenCalledWith(TableSection.BODY);
-  });
-});
+    expect(mock).toHaveBeenCalledWith(TableSection.BODY)
+  })
+})

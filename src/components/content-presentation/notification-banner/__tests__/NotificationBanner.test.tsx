@@ -1,8 +1,8 @@
-import { createRef } from 'react';
+import { createRef } from 'react'
 
-import { NotificationBanner } from '#components/content-presentation/notification-banner';
-import { NotificationBannerLink } from '#components/content-presentation/notification-banner/components';
-import { renderClient, renderServer } from '#util/components';
+import { NotificationBanner } from '#components/content-presentation/notification-banner'
+import { NotificationBannerLink } from '#components/content-presentation/notification-banner/components'
+import { renderClient, renderServer } from '#util/components'
 
 describe('NotificationBanner', () => {
   it('matches snapshot', async () => {
@@ -12,22 +12,22 @@ describe('NotificationBanner', () => {
           The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
         </NotificationBanner.Heading>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot success', async () => {
     const { container } = await renderClient(
       <NotificationBanner success>
         <NotificationBanner.Heading>Patient record updated</NotificationBanner.Heading>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot custom title', async () => {
     const { container } = await renderClient(
@@ -36,11 +36,11 @@ describe('NotificationBanner', () => {
           The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
         </NotificationBanner.Heading>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot custom title html', async () => {
     const { container } = await renderClient(
@@ -52,11 +52,11 @@ describe('NotificationBanner', () => {
           The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
         </NotificationBanner.Heading>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with link in heading', async () => {
     const { container } = await renderClient(
@@ -66,11 +66,11 @@ describe('NotificationBanner', () => {
           <NotificationBanner.Link href="#">View application</NotificationBanner.Link>.
         </NotificationBanner.Heading>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with link in body', async () => {
     const { container } = await renderClient(
@@ -82,22 +82,22 @@ describe('NotificationBanner', () => {
           you think there&#39;s a problem.
         </p>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with no sub elements', async () => {
     const { container } = await renderClient(
       <NotificationBanner>
         The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with list', async () => {
     const { container } = await renderClient(
@@ -118,11 +118,11 @@ describe('NotificationBanner', () => {
           </li>
         </ul>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with long heading', async () => {
     const { container } = await renderClient(
@@ -133,11 +133,11 @@ describe('NotificationBanner', () => {
           peat for three months and recycled as firelighters.
         </NotificationBanner.Heading>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with lots of content', async () => {
     const { container } = await renderClient(
@@ -163,11 +163,11 @@ describe('NotificationBanner', () => {
           </li>
         </ul>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot (via server)', async () => {
     const { container } = await renderServer(
@@ -176,22 +176,22 @@ describe('NotificationBanner', () => {
           The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
         </NotificationBanner.Heading>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot success (via server)', async () => {
     const { container } = await renderServer(
       <NotificationBanner success>
         <NotificationBanner.Heading>Patient record updated</NotificationBanner.Heading>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot custom title (via server)', async () => {
     const { container } = await renderServer(
@@ -200,11 +200,11 @@ describe('NotificationBanner', () => {
           The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
         </NotificationBanner.Heading>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot custom title html (via server)', async () => {
     const { container } = await renderServer(
@@ -216,11 +216,11 @@ describe('NotificationBanner', () => {
           The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
         </NotificationBanner.Heading>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with link in heading (via server)', async () => {
     const { container } = await renderServer(
@@ -230,11 +230,11 @@ describe('NotificationBanner', () => {
           <NotificationBanner.Link href="#">View application</NotificationBanner.Link>.
         </NotificationBanner.Heading>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with link in body (via server)', async () => {
     const { container } = await renderServer(
@@ -246,22 +246,22 @@ describe('NotificationBanner', () => {
           you think there&#39;s a problem.
         </p>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with no sub elements (via server)', async () => {
     const { container } = await renderServer(
       <NotificationBanner>
         The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with list (via server)', async () => {
     const { container } = await renderServer(
@@ -282,11 +282,11 @@ describe('NotificationBanner', () => {
           </li>
         </ul>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with long heading (via server)', async () => {
     const { container } = await renderServer(
@@ -297,11 +297,11 @@ describe('NotificationBanner', () => {
           peat for three months and recycled as firelighters.
         </NotificationBanner.Heading>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with lots of content (via server)', async () => {
     const { container } = await renderServer(
@@ -327,67 +327,67 @@ describe('NotificationBanner', () => {
           </li>
         </ul>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('forwards refs', async () => {
-    const ref = createRef<HTMLDivElement>();
+    const ref = createRef<HTMLDivElement>()
 
     const { modules } = await renderClient(
       <NotificationBanner ref={ref}>
         The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    const [notificationBannerEl] = modules;
+    const [notificationBannerEl] = modules
 
-    expect(ref.current).toBe(notificationBannerEl);
-    expect(ref.current).toHaveClass('nhsuk-notification-banner');
-  });
+    expect(ref.current).toBe(notificationBannerEl)
+    expect(ref.current).toHaveClass('nhsuk-notification-banner')
+  })
 
   it('has default role and autofocus', async () => {
     const { modules } = await renderClient(
       <NotificationBanner>
         The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    const [notificationBannerEl] = modules;
+    const [notificationBannerEl] = modules
 
-    expect(notificationBannerEl?.getAttribute('role')).toBe('region');
-    expect(notificationBannerEl?.dataset?.disableAutoFocus).toBe(undefined);
-  });
+    expect(notificationBannerEl?.getAttribute('role')).toBe('region')
+    expect(notificationBannerEl?.dataset?.disableAutoFocus).toBe(undefined)
+  })
 
   it('has alert role', async () => {
     const { modules } = await renderClient(
       <NotificationBanner success>
         The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    const [notificationBannerEl] = modules;
+    const [notificationBannerEl] = modules
 
-    expect(notificationBannerEl?.getAttribute('role')).toBe('alert');
-  });
+    expect(notificationBannerEl?.getAttribute('role')).toBe('alert')
+  })
 
   it('has disabled autofocus', async () => {
     const { modules } = await renderClient(
       <NotificationBanner disableAutoFocus>
         The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    const [notificationBannerEl] = modules;
+    const [notificationBannerEl] = modules
 
-    expect(notificationBannerEl?.dataset?.disableAutoFocus).toBe('true');
-  });
+    expect(notificationBannerEl?.dataset?.disableAutoFocus).toBe('true')
+  })
 
   it('prioritises id of title element over provided title id', async () => {
     const { modules } = await renderClient(
@@ -397,11 +397,11 @@ describe('NotificationBanner', () => {
           The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
         </NotificationBanner.Heading>
       </NotificationBanner>,
-      { className: 'nhsuk-notification-banner' },
-    );
+      { className: 'nhsuk-notification-banner' }
+    )
 
-    const [notificationBannerEl] = modules;
+    const [notificationBannerEl] = modules
 
-    expect(notificationBannerEl?.getAttribute('aria-labelledby')).toEqual('correct-id');
-  });
-});
+    expect(notificationBannerEl?.getAttribute('aria-labelledby')).toEqual('correct-id')
+  })
+})

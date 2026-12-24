@@ -10,3 +10,4 @@ dist/
 # Files to ignore
 .yarnrc.yml
 package-lock.json
+*.html

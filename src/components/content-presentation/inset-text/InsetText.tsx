@@ -1,7 +1,7 @@
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, forwardRef } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, forwardRef } from 'react'
 
-export type InsetTextProps = ComponentPropsWithoutRef<'div'>;
+export type InsetTextProps = ComponentPropsWithoutRef<'div'>
 
 export const InsetText = forwardRef<HTMLDivElement, InsetTextProps>(
   ({ className, children, ...rest }, forwardedRef) => (
@@ -9,7 +9,7 @@ export const InsetText = forwardRef<HTMLDivElement, InsetTextProps>(
       <span className="nhsuk-u-visually-hidden">Information: </span>
       {children}
     </div>
-  ),
-);
+  )
+)
 
-InsetText.displayName = 'InsetText';
+InsetText.displayName = 'InsetText'

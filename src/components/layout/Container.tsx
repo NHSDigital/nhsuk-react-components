@@ -1,8 +1,8 @@
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, type FC } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type FC } from 'react'
 
 export interface ContainerProps extends ComponentPropsWithoutRef<'div'> {
-  fluid?: boolean;
+  fluid?: boolean
 }
 
 export const Container: FC<ContainerProps> = ({ className, fluid, ...rest }) => (
@@ -10,8 +10,8 @@ export const Container: FC<ContainerProps> = ({ className, fluid, ...rest }) => 
     className={classNames(
       { 'nhsuk-width-container': !fluid },
       { 'nhsuk-width-container-fluid': fluid },
-      className,
+      className
     )}
     {...rest}
   />
-);
+)

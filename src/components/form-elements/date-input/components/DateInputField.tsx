@@ -1,32 +1,32 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
+import classNames from 'classnames'
 import {
   type ChangeEvent,
   type ComponentPropsWithoutRef,
   type ReactElement,
   forwardRef,
-  useContext,
-} from 'react';
+  useContext
+} from 'react'
 
-import { Label } from '#components/form-elements/label/index.js';
-import { type FormElementProps } from '#util/types/FormTypes.js';
+import { Label } from '#components/form-elements/label/index.js'
+import { type FormElementProps } from '#util/types/FormTypes.js'
 
-import { DateInputContext, type IDateInputContext } from '../DateInputContext.js';
+import { DateInputContext, type IDateInputContext } from '../DateInputContext.js'
 
 export interface IndividualDateInputElementProps extends ComponentPropsWithoutRef<'input'> {
-  error?: string | ReactElement | false;
-  inputType: 'day' | 'month' | 'year';
+  error?: string | ReactElement | false
+  inputType: 'day' | 'month' | 'year'
 }
 
 export type IndividualDateInputProps = IndividualDateInputElementProps &
-  Omit<FormElementProps, 'error' | 'fieldsetProps' | 'legend' | 'legendProps'>;
+  Omit<FormElementProps, 'error' | 'fieldsetProps' | 'legend' | 'legendProps'>
 
 const labels: Record<'day' | 'month' | 'year', string> = {
   day: 'Day',
   month: 'Month',
-  year: 'Year',
-};
+  year: 'Year'
+}
 
 const IndividualDateInput = forwardRef<HTMLInputElement, IndividualDateInputProps>(
   (props, forwardedRef) => {
@@ -42,7 +42,7 @@ const IndividualDateInput = forwardRef<HTMLInputElement, IndividualDateInputProp
       value,
       defaultValue,
       ...rest
-    } = props;
+    } = props
 
     const {
       id: ctxId,
@@ -50,24 +50,24 @@ const IndividualDateInput = forwardRef<HTMLInputElement, IndividualDateInputProp
       error: ctxError,
       value: ctxValue,
       defaultValue: ctxDefaultValue,
-      handleChange: ctxHandleChange,
-    } = useContext<IDateInputContext>(DateInputContext);
+      handleChange: ctxHandleChange
+    } = useContext<IDateInputContext>(DateInputContext)
 
-    const { className: labelClassName, ...restLabelProps } = labelProps || {};
+    const { className: labelClassName, ...restLabelProps } = labelProps || {}
 
-    const inputID = id || `${ctxId}-${inputType}`;
-    const inputName = name || `${ctxName}-${inputType}`;
-    const inputValue = value === undefined ? ctxValue?.[inputType] : value;
+    const inputID = id || `${ctxId}-${inputType}`
+    const inputName = name || `${ctxName}-${inputType}`
+    const inputValue = value === undefined ? ctxValue?.[inputType] : value
     const inputDefaultValue =
-      defaultValue === undefined ? ctxDefaultValue?.[inputType] : defaultValue;
+      defaultValue === undefined ? ctxDefaultValue?.[inputType] : defaultValue
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-      e.persist();
-      if (onChange) onChange(e);
+      e.persist()
+      if (onChange) onChange(e)
       if (!e.isPropagationStopped()) {
-        ctxHandleChange(inputType, e);
+        ctxHandleChange(inputType, e)
       }
-    };
+    }
 
     return (
       <div className="nhsuk-date-input__item">
@@ -86,7 +86,7 @@ const IndividualDateInput = forwardRef<HTMLInputElement, IndividualDateInputProp
               { 'nhsuk-input--width-2': inputType === 'day' || inputType === 'month' },
               { 'nhsuk-input--width-4': inputType === 'year' },
               { 'nhsuk-input--error': error === undefined ? ctxError : error },
-              className,
+              className
             )}
             value={inputValue}
             defaultValue={inputDefaultValue}
@@ -100,26 +100,26 @@ const IndividualDateInput = forwardRef<HTMLInputElement, IndividualDateInputProp
           />
         </div>
       </div>
-    );
-  },
-);
+    )
+  }
+)
 
 export const DateInputDay = forwardRef<
   HTMLInputElement,
   Omit<IndividualDateInputProps, 'inputType'>
->((props, forwardedRef) => <IndividualDateInput inputType="day" ref={forwardedRef} {...props} />);
+>((props, forwardedRef) => <IndividualDateInput inputType="day" ref={forwardedRef} {...props} />)
 
 export const DateInputMonth = forwardRef<
   HTMLInputElement,
   Omit<IndividualDateInputProps, 'inputType'>
->((props, forwardedRef) => <IndividualDateInput inputType="month" ref={forwardedRef} {...props} />);
+>((props, forwardedRef) => <IndividualDateInput inputType="month" ref={forwardedRef} {...props} />)
 
 export const DateInputYear = forwardRef<
   HTMLInputElement,
   Omit<IndividualDateInputProps, 'inputType'>
->((props, forwardedRef) => <IndividualDateInput inputType="year" ref={forwardedRef} {...props} />);
+>((props, forwardedRef) => <IndividualDateInput inputType="year" ref={forwardedRef} {...props} />)
 
-IndividualDateInput.displayName = 'DateInput.Field';
-DateInputDay.displayName = 'DateInput.Day';
-DateInputMonth.displayName = 'DateInput.Month';
-DateInputYear.displayName = 'DateInput.Year';
+IndividualDateInput.displayName = 'DateInput.Field'
+DateInputDay.displayName = 'DateInput.Day'
+DateInputMonth.displayName = 'DateInput.Month'
+DateInputYear.displayName = 'DateInput.Year'

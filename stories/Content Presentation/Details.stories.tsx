@@ -1,7 +1,7 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { Details } from '#components/content-presentation/details/index.js';
+import { Details } from '#components/content-presentation/details/index.js'
 
 const meta: Meta<typeof Details> = {
   title: 'Content Presentation/Details',
@@ -15,22 +15,22 @@ const meta: Meta<typeof Details> = {
           manual](https://service-manual.nhs.uk/design-system/components/details) for guidance,
           examples and options.
         </Markdown>
-      ),
-    },
-  },
-};
+      )
+    }
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof Details>;
+export default meta
+type Story = StoryObj<typeof Details>
 
 export const Default: Story = {
   name: 'Details default',
   argTypes: {
     expander: {
       table: {
-        disable: true,
-      },
-    },
+        disable: true
+      }
+    }
   },
   render: ({ expander }) => (
     <Details expander={expander}>
@@ -50,13 +50,13 @@ export const Default: Story = {
         <p>Ask your GP practice for help if you can&apos;t find your NHS number.</p>
       </Details.Text>
     </Details>
-  ),
-};
+  )
+}
 
 export const Expander: Story = {
   name: 'Expander',
   args: {
-    expander: true,
+    expander: true
   },
   render: ({ expander }) => (
     <Details expander={expander}>
@@ -104,8 +104,8 @@ export const Expander: Story = {
         </table>
       </Details.Text>
     </Details>
-  ),
-};
+  )
+}
 
 export const ExpanderGroup: Story = {
   name: 'Expander group',
@@ -143,5 +143,5 @@ export const ExpanderGroup: Story = {
         </Details.Text>
       </Details>
     </Details.ExpanderGroup>
-  ),
-};
+  )
+}

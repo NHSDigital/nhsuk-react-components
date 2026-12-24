@@ -1,14 +1,14 @@
-import { Children, type FC, type ReactElement } from 'react';
+import { Children, type FC, type ReactElement } from 'react'
 
-import { childIsOfComponentType } from '#util/types/index.js';
+import { childIsOfComponentType } from '#util/types/index.js'
 
-import { type FooterContentProps } from './FooterContent.js';
-import { FooterCopyright } from './FooterCopyright.js';
-import { FooterList } from './FooterList.js';
-import { FooterListItem } from './FooterListItem.js';
+import { type FooterContentProps } from './FooterContent.js'
+import { FooterCopyright } from './FooterCopyright.js'
+import { FooterList } from './FooterList.js'
+import { FooterListItem } from './FooterListItem.js'
 
 export interface FooterMetaProps extends FooterContentProps {
-  visuallyHiddenText?: string | ReactElement;
+  visuallyHiddenText?: string | ReactElement
 }
 
 export const FooterMeta: FC<FooterMetaProps> = ({
@@ -16,18 +16,18 @@ export const FooterMeta: FC<FooterMetaProps> = ({
   visuallyHiddenText = 'Support links',
   ...rest
 }) => {
-  const items = Children.toArray(children);
+  const items = Children.toArray(children)
 
   // Allow custom copyright
-  const metaCopyright = items.find((child) => childIsOfComponentType(child, FooterCopyright));
+  const metaCopyright = items.find((child) => childIsOfComponentType(child, FooterCopyright))
 
   // Allow meta list item
-  const metaListItems = items.filter((child) => childIsOfComponentType(child, FooterListItem));
+  const metaListItems = items.filter((child) => childIsOfComponentType(child, FooterListItem))
 
   // Only meta content items remain
   const metaContentItems = items.filter(
-    (child) => child !== metaCopyright && !metaListItems.some((listItem) => listItem === child),
-  );
+    (child) => child !== metaCopyright && !metaListItems.some((listItem) => listItem === child)
+  )
 
   return (
     <div className="nhsuk-footer__meta">
@@ -40,7 +40,7 @@ export const FooterMeta: FC<FooterMetaProps> = ({
       {metaContentItems}
       {metaCopyright ? metaCopyright : <FooterCopyright />}
     </div>
-  );
-};
+  )
+}
 
-FooterMeta.displayName = 'Footer.Meta';
+FooterMeta.displayName = 'Footer.Meta'

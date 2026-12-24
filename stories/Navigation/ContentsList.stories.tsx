@@ -1,7 +1,7 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { ContentsList } from '#components/navigation/contents-list/index.js';
+import { ContentsList } from '#components/navigation/contents-list/index.js'
 
 const meta: Meta<typeof ContentsList> = {
   title: 'Navigation/Contents list',
@@ -15,28 +15,28 @@ const meta: Meta<typeof ContentsList> = {
           manual](https://service-manual.nhs.uk/design-system/components/contents-list) for
           guidance, examples and options.
         </Markdown>
-      ),
-    },
-  },
-};
+      )
+    }
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof ContentsList>;
+export default meta
+type Story = StoryObj<typeof ContentsList>
 
 export const Default: Story = {
   argTypes: {
     'aria-label': {
       control: 'text',
       table: {
-        defaultValue: { summary: 'Pages in this guide' },
-      },
+        defaultValue: { summary: 'Pages in this guide' }
+      }
     },
     'visuallyHiddenText': {
       control: 'text',
       table: {
-        defaultValue: { summary: 'Contents' },
-      },
-    },
+        defaultValue: { summary: 'Contents' }
+      }
+    }
   },
   render: (args) => (
     <ContentsList {...args}>
@@ -54,5 +54,5 @@ export const Default: Story = {
         Living with AMD
       </ContentsList.Item>
     </ContentsList>
-  ),
-};
+  )
+}

@@ -1,11 +1,11 @@
-import { render } from '@testing-library/react';
+import { render } from '@testing-library/react'
 
-import { Row } from '..';
+import { Row } from '..'
 
 describe('Row', () => {
   it('matches snapshot', () => {
-    const { container } = render(<Row />);
+    const { container } = render(<Row />)
 
-    expect(container).toMatchSnapshot('Row');
-  });
-});
+    expect(container).toMatchSnapshot('Row')
+  })
+})

@@ -1,24 +1,24 @@
-import classNames from 'classnames';
-import { forwardRef } from 'react';
+import classNames from 'classnames'
+import { forwardRef } from 'react'
 
-import { ArrowLeftIcon, ArrowRightIcon } from '#components/content-presentation/index.js';
+import { ArrowLeftIcon, ArrowRightIcon } from '#components/content-presentation/index.js'
 
-import { PaginationLink, type PaginationLinkProps } from './PaginationLink.js';
-import { PaginationLinkText } from './PaginationLinkText.js';
+import { PaginationLink, type PaginationLinkProps } from './PaginationLink.js'
+import { PaginationLinkText } from './PaginationLinkText.js'
 
 export type PaginationItemProps = PaginationLinkProps & {
-  ellipsis?: boolean;
-};
+  ellipsis?: boolean
+}
 
 export const PaginationItem = forwardRef<HTMLAnchorElement, PaginationItemProps>(
   ({ children, ...rest }, forwardedRef) => {
-    const isPrevious = !!rest.previous && !rest.next;
-    const isNext = !!rest.next && !rest.previous;
+    const isPrevious = !!rest.previous && !rest.next
+    const isNext = !!rest.next && !rest.previous
 
     const className =
       isPrevious || isNext
         ? 'nhsuk-pagination-item' // Legacy pagination class
-        : 'nhsuk-pagination__item'; // Numbered pagination class
+        : 'nhsuk-pagination__item' // Numbered pagination class
 
     return (
       <li
@@ -28,7 +28,7 @@ export const PaginationItem = forwardRef<HTMLAnchorElement, PaginationItemProps>
           { [`${className}--current`]: rest.current },
           { [`${className}--ellipsis`]: rest.ellipsis },
           { [`${className}--previous`]: !!rest.previous && !rest.next },
-          { [`${className}--next`]: !!rest.next && !rest.previous },
+          { [`${className}--next`]: !!rest.next && !rest.previous }
         )}
       >
         {rest.ellipsis ? (
@@ -38,7 +38,7 @@ export const PaginationItem = forwardRef<HTMLAnchorElement, PaginationItemProps>
             className={classNames(
               'nhsuk-pagination__link',
               { 'nhsuk-pagination__link--prev': isPrevious },
-              { 'nhsuk-pagination__link--next': isNext },
+              { 'nhsuk-pagination__link--next': isNext }
             )}
             ref={forwardedRef}
             {...rest}
@@ -49,8 +49,8 @@ export const PaginationItem = forwardRef<HTMLAnchorElement, PaginationItemProps>
           </PaginationLink>
         )}
       </li>
-    );
-  },
-);
+    )
+  }
+)
 
-PaginationItem.displayName = 'Pagination.Item';
+PaginationItem.displayName = 'Pagination.Item'

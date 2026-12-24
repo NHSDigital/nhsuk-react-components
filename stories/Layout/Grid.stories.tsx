@@ -1,17 +1,17 @@
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { Col, Container, Row } from '#components/layout/index.js';
-import { Card } from '#components/navigation/card/index.js';
+import { Col, Container, Row } from '#components/layout/index.js'
+import { Card } from '#components/navigation/card/index.js'
 
 const meta: Meta = {
   title: 'Layout/Grid',
   parameters: {
     layout: 'fullscreen',
-    width: false,
-  },
-};
+    width: false
+  }
+}
 
-export default meta;
+export default meta
 
 export const Grid: StoryObj = {
   render: (args) => (
@@ -57,5 +57,5 @@ export const Grid: StoryObj = {
         </Row>
       </main>
     </Container>
-  ),
-};
+  )
+}

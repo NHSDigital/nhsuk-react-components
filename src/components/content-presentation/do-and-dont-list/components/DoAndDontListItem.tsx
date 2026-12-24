@@ -1,13 +1,13 @@
-'use client';
+'use client'
 
-import { type ComponentPropsWithoutRef, type FC, type ReactNode, useContext } from 'react';
+import { type ComponentPropsWithoutRef, type FC, type ReactNode, useContext } from 'react'
 
-import { CrossIcon, TickIcon } from '../../icons/index.js';
-import { DoAndDontListContext, type DoAndDontListType } from '../DoAndDontListContext.js';
+import { CrossIcon, TickIcon } from '../../icons/index.js'
+import { DoAndDontListContext, type DoAndDontListType } from '../DoAndDontListContext.js'
 
 export interface DoAndDontListItemProps extends ComponentPropsWithoutRef<'li'> {
-  listItemType?: DoAndDontListType;
-  prefixText?: ReactNode;
+  listItemType?: DoAndDontListType
+  prefixText?: ReactNode
 }
 
 export const DoAndDontListItem: FC<DoAndDontListItemProps> = ({
@@ -16,9 +16,9 @@ export const DoAndDontListItem: FC<DoAndDontListItemProps> = ({
   children,
   ...rest
 }) => {
-  const listItem = useContext(DoAndDontListContext);
-  const defaultPrefix = (listItemType || listItem) === 'do' ? null : 'do not ';
-  const actualPrefix = prefixText === undefined ? defaultPrefix : prefixText;
+  const listItem = useContext(DoAndDontListContext)
+  const defaultPrefix = (listItemType || listItem) === 'do' ? null : 'do not '
+  const actualPrefix = prefixText === undefined ? defaultPrefix : prefixText
   return (
     <li {...rest}>
       {(listItemType || listItem) === 'do' ? (
@@ -34,7 +34,7 @@ export const DoAndDontListItem: FC<DoAndDontListItemProps> = ({
       )}
       {children}
     </li>
-  );
-};
+  )
+}
 
-DoAndDontListItem.displayName = 'DoAndDontList.Item';
+DoAndDontListItem.displayName = 'DoAndDontList.Item'

@@ -1,20 +1,20 @@
-import { render } from '@testing-library/react';
-import { type ComponentPropsWithoutRef } from 'react';
+import { render } from '@testing-library/react'
+import { type ComponentPropsWithoutRef } from 'react'
 
-import { Tag } from '..';
+import { Tag } from '..'
 
 describe('Tag', () => {
   it('matches snapshot', () => {
-    const { container } = render(<Tag>Active</Tag>);
+    const { container } = render(<Tag>Active</Tag>)
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('renders a nhsuk-tag class', () => {
-    const { container } = render(<Tag>Active</Tag>);
+    const { container } = render(<Tag>Active</Tag>)
 
-    expect(container.querySelector('strong.nhsuk-tag')).toBeTruthy();
-  });
+    expect(container.querySelector('strong.nhsuk-tag')).toBeTruthy()
+  })
 
   it.each<ComponentPropsWithoutRef<typeof Tag>['modifier']>([
     'white',
@@ -26,10 +26,10 @@ describe('Tag', () => {
     'pink',
     'red',
     'orange',
-    'yellow',
+    'yellow'
   ])('adds colour class %s ', (colour) => {
-    const { container } = render(<Tag modifier={colour} />);
+    const { container } = render(<Tag modifier={colour} />)
 
-    expect(container.querySelector(`strong.nhsuk-tag.nhsuk-tag--${colour}`)).toBeTruthy();
-  });
-});
+    expect(container.querySelector(`strong.nhsuk-tag.nhsuk-tag--${colour}`)).toBeTruthy()
+  })
+})

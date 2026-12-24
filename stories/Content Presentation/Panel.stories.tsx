@@ -1,8 +1,8 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { Panel } from '#components/content-presentation/panel/index.js';
-import { Button } from '#components/form-elements/button/index.js';
+import { Panel } from '#components/content-presentation/panel/index.js'
+import { Button } from '#components/form-elements/button/index.js'
 
 const meta: Meta<typeof Panel> = {
   title: 'Content Presentation/Panel',
@@ -16,13 +16,13 @@ const meta: Meta<typeof Panel> = {
           manual](https://service-manual.nhs.uk/design-system/components/panel) for guidance,
           examples and options.
         </Markdown>
-      ),
-    },
-  },
-};
+      )
+    }
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof Panel>;
+export default meta
+type Story = StoryObj<typeof Panel>
 
 export const Default: Story = {
   name: 'Panel default',
@@ -31,13 +31,13 @@ export const Default: Story = {
       <Panel.Title>Booking complete</Panel.Title>
       We have sent you a confirmation email
     </Panel>
-  ),
-};
+  )
+}
 
 export const InterruptionPanel: Story = {
   name: 'Interruption panel',
   args: {
-    interruption: true,
+    interruption: true
   },
   render: (args) => (
     <Panel {...args}>
@@ -53,13 +53,13 @@ export const InterruptionPanel: Story = {
         <a href="#/cancel">Cancel</a>
       </div>
     </Panel>
-  ),
-};
+  )
+}
 
 export const InterruptionPanelCancel: Story = {
   name: 'Interruption panel for confirmation to cancel',
   args: {
-    interruption: true,
+    interruption: true
   },
   render: (args) => (
     <Panel {...args}>
@@ -76,13 +76,13 @@ export const InterruptionPanelCancel: Story = {
         <a href="#/change">Change my weight</a>
       </div>
     </Panel>
-  ),
-};
+  )
+}
 
 export const InterruptionPanelContinue: Story = {
   name: 'Interruption panel for confirmation to continue',
   args: {
-    interruption: true,
+    interruption: true
   },
   render: (args) => (
     <Panel {...args}>
@@ -97,5 +97,5 @@ export const InterruptionPanelContinue: Story = {
         <a href="#/change">Change my weight</a>
       </div>
     </Panel>
-  ),
-};
+  )
+}

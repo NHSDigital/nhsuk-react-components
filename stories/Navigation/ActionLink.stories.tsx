@@ -1,7 +1,7 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { ActionLink } from '#components/navigation/action-link/index.js';
+import { ActionLink } from '#components/navigation/action-link/index.js'
 
 const meta: Meta<typeof ActionLink> = {
   title: 'Navigation/Action link',
@@ -15,29 +15,29 @@ const meta: Meta<typeof ActionLink> = {
           manual](https://service-manual.nhs.uk/design-system/components/action-link) for guidance,
           examples and options.
         </Markdown>
-      ),
-    },
+      )
+    }
   },
-  render: (args) => <ActionLink {...args}>Find your nearest A&E</ActionLink>,
-};
+  render: (args) => <ActionLink {...args}>Find your nearest A&E</ActionLink>
+}
 
-export default meta;
-type Story = StoryObj<typeof ActionLink>;
+export default meta
+type Story = StoryObj<typeof ActionLink>
 
 export const Default: Story = {
   name: 'Action link default',
   args: {
-    href: '#',
-  },
-};
+    href: '#'
+  }
+}
 
 export const Reverse: Story = {
   name: 'Action link reverse',
   args: {
     href: '#',
-    reverse: true,
+    reverse: true
   },
   globals: {
-    backgrounds: { value: 'dark' },
-  },
-};
+    backgrounds: { value: 'dark' }
+  }
+}

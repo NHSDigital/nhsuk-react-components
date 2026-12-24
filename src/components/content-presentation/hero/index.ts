@@ -1,1 +1,1 @@
-export * from './Hero.js';
+export * from './Hero.js'

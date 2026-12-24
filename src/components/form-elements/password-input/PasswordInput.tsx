@@ -1,10 +1,10 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
+import classNames from 'classnames'
 import {
   type PasswordInput as PasswordInputModule,
-  type PasswordInputTranslations,
-} from 'nhsuk-frontend';
+  type PasswordInputTranslations
+} from 'nhsuk-frontend'
 import {
   type ComponentPropsWithRef,
   type ComponentPropsWithoutRef,
@@ -13,24 +13,24 @@ import {
   useEffect,
   useImperativeHandle,
   useRef,
-  useState,
-} from 'react';
+  useState
+} from 'react'
 
-import { Button } from '#components/form-elements/button/index.js';
-import { FormGroup } from '#components/utils/index.js';
-import { type FormElementProps } from '#util/types/FormTypes.js';
-import { type InputWidth } from '#util/types/NHSUKTypes.js';
+import { Button } from '#components/form-elements/button/index.js'
+import { FormGroup } from '#components/utils/index.js'
+import { type FormElementProps } from '#util/types/FormTypes.js'
+import { type InputWidth } from '#util/types/NHSUKTypes.js'
 
 export interface PasswordInputElementProps extends ComponentPropsWithoutRef<'input'> {
-  width?: InputWidth;
-  showPasswordText?: string;
-  showPasswordAriaLabelText?: string;
-  buttonProps?: ComponentPropsWithRef<'button'>;
-  i18n?: PasswordInputTranslations;
+  width?: InputWidth
+  showPasswordText?: string
+  showPasswordAriaLabelText?: string
+  buttonProps?: ComponentPropsWithRef<'button'>
+  i18n?: PasswordInputTranslations
 }
 
 export type PasswordInputProps = PasswordInputElementProps &
-  Omit<FormElementProps, 'fieldsetProps' | 'legend' | 'legendProps'>;
+  Omit<FormElementProps, 'fieldsetProps' | 'legend' | 'legendProps'>
 
 const PasswordInputButton: FC<ComponentPropsWithRef<'button'>> = ({
   children,
@@ -47,31 +47,31 @@ const PasswordInputButton: FC<ComponentPropsWithRef<'button'>> = ({
   >
     {children}
   </Button>
-);
+)
 
 export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
   ({ buttonProps, formGroupProps, i18n = {}, ...props }, forwardedRef) => {
-    const { showPasswordText, showPasswordAriaLabelText, ...rest } = props;
+    const { showPasswordText, showPasswordAriaLabelText, ...rest } = props
 
-    const moduleRef = useRef<HTMLDivElement>(null);
-    const importRef = useRef<Promise<PasswordInputModule | void>>(null);
-    const [instanceError, setInstanceError] = useState<Error>();
-    const [instance, setInstance] = useState<PasswordInputModule>();
+    const moduleRef = useRef<HTMLDivElement>(null)
+    const importRef = useRef<Promise<PasswordInputModule | void>>(null)
+    const [instanceError, setInstanceError] = useState<Error>()
+    const [instance, setInstance] = useState<PasswordInputModule>()
 
-    useImperativeHandle(formGroupProps?.ref, () => moduleRef.current!, [moduleRef]);
+    useImperativeHandle(formGroupProps?.ref, () => moduleRef.current!, [moduleRef])
 
     useEffect(() => {
       if (!moduleRef.current || importRef.current || instance) {
-        return;
+        return
       }
 
       importRef.current = import('nhsuk-frontend')
         .then(({ PasswordInput }) => setInstance(new PasswordInput(moduleRef.current, { i18n })))
-        .catch(setInstanceError);
-    }, [moduleRef, importRef, instance, i18n]);
+        .catch(setInstanceError)
+    }, [moduleRef, importRef, instance, i18n])
 
     if (instanceError) {
-      throw instanceError;
+      throw instanceError
     }
 
     return (
@@ -81,7 +81,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
           ...formGroupProps,
           'className': classNames('nhsuk-password-input', formGroupProps?.className),
           'data-module': 'nhsuk-password-input',
-          'ref': moduleRef,
+          'ref': moduleRef
         }}
       >
         {({ width, className, error, autoComplete, ...restRenderProps }) => (
@@ -91,7 +91,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
               { [`nhsuk-input--width-${width}`]: width },
               { 'nhsuk-input--error': error },
               'nhsuk-password-input__input nhsuk-js-password-input-input',
-              className,
+              className
             )}
             ref={forwardedRef}
             type="password"
@@ -111,8 +111,8 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
           </PasswordInputButton>
         )}
       </FormGroup>
-    );
-  },
-);
+    )
+  }
+)
 
-PasswordInput.displayName = 'PasswordInput';
+PasswordInput.displayName = 'PasswordInput'

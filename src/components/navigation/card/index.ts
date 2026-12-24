@@ -1,2 +1,2 @@
-export * from './components/index.js';
-export * from './Card.js';
+export * from './components/index.js'
+export * from './Card.js'

@@ -1,14 +1,14 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
-import { type ChangeEvent, Fragment, useState } from 'react';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
+import { type ChangeEvent, Fragment, useState } from 'react'
 
-import { SummaryList } from '#components/content-presentation/summary-list/index.js';
-import { Checkboxes } from '#components/form-elements/checkboxes/index.js';
-import { Fieldset } from '#components/form-elements/fieldset/Fieldset.js';
-import { BodyText } from '#components/typography/BodyText.js';
-import { Heading } from '#components/typography/Heading.js';
+import { SummaryList } from '#components/content-presentation/summary-list/index.js'
+import { Checkboxes } from '#components/form-elements/checkboxes/index.js'
+import { Fieldset } from '#components/form-elements/fieldset/Fieldset.js'
+import { BodyText } from '#components/typography/BodyText.js'
+import { Heading } from '#components/typography/Heading.js'
 
-import { ExampleEmail, ExampleMobilePhoneNumber, ExamplePhoneNumber } from './TextInput.stories.js';
+import { ExampleEmail, ExampleMobilePhoneNumber, ExamplePhoneNumber } from './TextInput.stories.js'
 
 const meta: Meta<typeof Checkboxes> = {
   title: 'Form Elements/Checkboxes',
@@ -22,24 +22,24 @@ const meta: Meta<typeof Checkboxes> = {
           manual](https://service-manual.nhs.uk/design-system/components/checkboxes) for guidance,
           examples and options.
         </Markdown>
-      ),
-    },
+      )
+    }
   },
   args: {
     legend: 'How do you want to be contacted about this?',
     legendProps: { isPageHeading: true, size: 'l' },
-    name: 'example',
-  },
-};
+    name: 'example'
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof Checkboxes>;
+export default meta
+type Story = StoryObj<typeof Checkboxes>
 
 export const Default: Story = {
   name: 'Checkboxes default',
   args: {
     hint: 'Select all options that are relevant to you',
-    name: 'default',
+    name: 'default'
   },
   render: (args) => (
     <Checkboxes {...args}>
@@ -47,8 +47,8 @@ export const Default: Story = {
       <Checkboxes.Item value="phone">Phone</Checkboxes.Item>
       <Checkboxes.Item value="text">Text message</Checkboxes.Item>
     </Checkboxes>
-  ),
-};
+  )
+}
 
 export const Small: Story = {
   name: 'Checkboxes small',
@@ -56,10 +56,10 @@ export const Small: Story = {
     ...Default.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small',
-    small: true,
+    small: true
   },
-  render: Default.render,
-};
+  render: Default.render
+}
 
 export const WithCaption: Story = {
   name: 'Checkboxes with caption',
@@ -70,10 +70,10 @@ export const WithCaption: Story = {
         How do you want to be contacted about this?
       </>
     ),
-    name: 'with-caption',
+    name: 'with-caption'
   },
-  render: Default.render,
-};
+  render: Default.render
+}
 
 export const SmallWithCaption: Story = {
   name: 'Checkboxes with caption, small',
@@ -87,17 +87,17 @@ export const SmallWithCaption: Story = {
     ),
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-caption',
-    small: true,
+    small: true
   },
-  render: WithCaption.render,
-};
+  render: WithCaption.render
+}
 
 export const WithHint: Story = {
   name: 'Checkboxes with hint',
   args: {
     legend: 'What is your nationality?',
     hint: 'If you have dual nationality, select all options that are relevant to you',
-    name: 'with-hint',
+    name: 'with-hint'
   },
   render: (args) => (
     <Checkboxes {...args}>
@@ -105,8 +105,8 @@ export const WithHint: Story = {
       <Checkboxes.Item value="irish">Irish</Checkboxes.Item>
       <Checkboxes.Item value="other">Citizen of another country</Checkboxes.Item>
     </Checkboxes>
-  ),
-};
+  )
+}
 
 export const SmallWithHint: Story = {
   name: 'Checkboxes with hint, small',
@@ -114,17 +114,17 @@ export const SmallWithHint: Story = {
     ...WithHint.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-hint',
-    small: true,
+    small: true
   },
-  render: WithHint.render,
-};
+  render: WithHint.render
+}
 
 export const WithHintOnItems: Story = {
   name: 'Checkboxes with hints on items',
   args: {
     legend: 'What is your nationality?',
     hint: 'If you have dual nationality, select all options that are relevant to you',
-    name: 'with-hint-on-items',
+    name: 'with-hint-on-items'
   },
   render: (args) => (
     <Checkboxes {...args}>
@@ -134,8 +134,8 @@ export const WithHintOnItems: Story = {
       <Checkboxes.Item value="irish">Irish</Checkboxes.Item>
       <Checkboxes.Item value="other">Citizen of another country</Checkboxes.Item>
     </Checkboxes>
-  ),
-};
+  )
+}
 
 export const SmallWithHintOnItems: Story = {
   name: 'Checkboxes with hints on items, small',
@@ -143,19 +143,19 @@ export const SmallWithHintOnItems: Story = {
     ...WithHintOnItems.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-hint-on-items',
-    small: true,
+    small: true
   },
-  render: WithHintOnItems.render,
-};
+  render: WithHintOnItems.render
+}
 
 export const WithError: Story = {
   name: 'Checkboxes with error message',
   args: {
     error: 'Select how you want to be contacted',
-    name: 'with-error',
+    name: 'with-error'
   },
-  render: Default.render,
-};
+  render: Default.render
+}
 
 export const SmallWithError: Story = {
   name: 'Checkboxes with error message, small',
@@ -163,20 +163,20 @@ export const SmallWithError: Story = {
     ...WithError.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-error',
-    small: true,
+    small: true
   },
-  render: WithError.render,
-};
+  render: WithError.render
+}
 
 export const WithHintAndError: Story = {
   name: 'Checkboxes with error message and hint',
   args: {
     hint: 'Select all options that are relevant to you',
     error: 'Select how you want to be contacted',
-    name: 'with-hint-and-error',
+    name: 'with-hint-and-error'
   },
-  render: Default.render,
-};
+  render: Default.render
+}
 
 export const SmallWithHintAndError: Story = {
   name: 'Checkboxes with error message and hint, small',
@@ -184,15 +184,15 @@ export const SmallWithHintAndError: Story = {
     ...WithHintAndError.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-hint-and-error',
-    small: true,
+    small: true
   },
-  render: WithHintAndError.render,
-};
+  render: WithHintAndError.render
+}
 
 export const WithDisabledItem: Story = {
   name: 'Checkboxes with disabled item',
   args: {
-    name: 'with-disabled-item',
+    name: 'with-disabled-item'
   },
   render: (args) => (
     <Checkboxes {...args}>
@@ -202,8 +202,8 @@ export const WithDisabledItem: Story = {
         Blue
       </Checkboxes.Item>
     </Checkboxes>
-  ),
-};
+  )
+}
 
 export const SmallWithDisabledItem: Story = {
   name: 'Checkboxes with disabled item, small',
@@ -211,15 +211,15 @@ export const SmallWithDisabledItem: Story = {
     ...WithDisabledItem.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-disabled-item',
-    small: true,
+    small: true
   },
-  render: WithDisabledItem.render,
-};
+  render: WithDisabledItem.render
+}
 
 export const WithValues: Story = {
   name: 'Checkboxes with pre-checked values',
   args: {
-    name: 'with-values',
+    name: 'with-values'
   },
   render: (args) => (
     <Checkboxes {...args}>
@@ -231,30 +231,30 @@ export const WithValues: Story = {
         Text message
       </Checkboxes.Item>
     </Checkboxes>
-  ),
-};
+  )
+}
 
 export const WithValueStateControlled: Story = {
   name: 'Checkboxes with pre-checked values state, controlled',
   parameters: {
     chromatic: {
-      disableSnapshot: true,
-    },
+      disableSnapshot: true
+    }
   },
   render: function WithValueStateControlledRender(args) {
-    const [values, setValues] = useState<Set<string>>(new Set(['email', 'text']));
+    const [values, setValues] = useState<Set<string>>(() => new Set(['email', 'text']))
 
     const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
-      const updated = new Set(values);
+      const updated = new Set(values)
 
       if (target.checked) {
-        updated.add(target.value);
+        updated.add(target.value)
       } else {
-        updated.delete(target.value);
+        updated.delete(target.value)
       }
 
-      setValues(updated);
-    };
+      setValues(updated)
+    }
 
     return (
       <>
@@ -279,15 +279,15 @@ export const WithValueStateControlled: Story = {
           </SummaryList.Row>
         </SummaryList>
       </>
-    );
-  },
-};
+    )
+  }
+}
 
 export const WithConditionalContent: Story = {
   name: 'Checkboxes with conditional content',
   args: {
     hint: 'Select all options that are relevant to you',
-    name: 'with-conditional-content',
+    name: 'with-conditional-content'
   },
   render: (args) => (
     <Checkboxes {...args}>
@@ -301,13 +301,13 @@ export const WithConditionalContent: Story = {
         Text message
       </Checkboxes.Item>
     </Checkboxes>
-  ),
-};
+  )
+}
 
 export const WithConditionalContentValues: Story = {
   name: 'Checkboxes with conditional content and pre-checked values',
   args: {
-    name: 'with-conditional-content-values',
+    name: 'with-conditional-content-values'
   },
   render: (args) => (
     <Checkboxes {...args}>
@@ -329,46 +329,46 @@ export const WithConditionalContentValues: Story = {
         Text message
       </Checkboxes.Item>
     </Checkboxes>
-  ),
-};
+  )
+}
 
 export const WithConditionalContentValuesStateControlled: Story = {
   name: 'Checkboxes with conditional content and pre-checked values state, controlled',
   args: {
-    name: 'with-conditional-content-values-state-controlled',
+    name: 'with-conditional-content-values-state-controlled'
   },
   parameters: {
     chromatic: {
-      disableSnapshot: true,
-    },
+      disableSnapshot: true
+    }
   },
   render: function WithConditionalContentValuesStateControlledRender(args) {
-    const [values, setValues] = useState<Set<string>>(new Set(['email', 'text']));
-    const [inputs, setInputs] = useState<Map<string, string>>(
-      new Map([
+    const [values, setValues] = useState<Set<string>>(() => new Set(['email', 'text']))
+    const [inputs, setInputs] = useState<Map<string, string>>(() => {
+      return new Map([
         ['contact-by-email', 'karen.francis@example.com'],
-        ['contact-by-text', '07700 900362'],
-      ]),
-    );
+        ['contact-by-text', '07700 900362']
+      ])
+    })
 
     const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
-      const updated = new Set(values);
+      const updated = new Set(values)
 
       if (target.checked) {
-        updated.add(target.value);
+        updated.add(target.value)
       } else {
-        updated.delete(target.value);
+        updated.delete(target.value)
       }
 
-      setValues(updated);
-    };
+      setValues(updated)
+    }
 
     const handleInput = ({ target }: ChangeEvent<HTMLInputElement>) => {
-      const updated = new Map(inputs);
+      const updated = new Map(inputs)
 
-      updated.set(target.name, target.value);
-      setInputs(updated);
-    };
+      updated.set(target.name, target.value)
+      setInputs(updated)
+    }
 
     return (
       <>
@@ -432,25 +432,25 @@ export const WithConditionalContentValuesStateControlled: Story = {
           </SummaryList.Row>
         </SummaryList>
       </>
-    );
-  },
-};
+    )
+  }
+}
 
 export const WithConditionalContentError: Story = {
   name: 'Checkboxes with conditional content, error message',
   args: {
     hint: 'Select all options that are relevant to you',
     error: 'Select how you like to be contacted',
-    name: 'with-conditional-content-error',
+    name: 'with-conditional-content-error'
   },
-  render: WithConditionalContent.render,
-};
+  render: WithConditionalContent.render
+}
 
 export const WithConditionalContentErrorNested: Story = {
   name: 'Checkboxes with conditional content, error message (nested)',
   args: {
     hint: 'Select all options that are relevant to you',
-    name: 'with-conditional-content-error-nested',
+    name: 'with-conditional-content-error-nested'
   },
   render: (args) => (
     <Checkboxes {...args}>
@@ -468,15 +468,15 @@ export const WithConditionalContentErrorNested: Story = {
         Text message
       </Checkboxes.Item>
     </Checkboxes>
-  ),
-};
+  )
+}
 
 export const WithExclusiveNoneOption: Story = {
   name: 'Checkboxes with "none of the above" option',
   args: {
     legend: 'How do you want to be contacted about this?',
     hint: 'Select all options that are relevant to you',
-    name: 'with-exclusive-none-option',
+    name: 'with-exclusive-none-option'
   },
   render: (args) => (
     <Checkboxes {...args}>
@@ -488,15 +488,15 @@ export const WithExclusiveNoneOption: Story = {
         None of the above
       </Checkboxes.Item>
     </Checkboxes>
-  ),
-};
+  )
+}
 
 export const WithExclusiveNoneOptionConditional: Story = {
   name: 'Checkboxes with "none of the above" option, conditional content',
   args: {
     legend: 'How do you want to be contacted about this?',
     hint: 'Select all options that are relevant to you',
-    name: 'with-exclusive-none-option-conditional',
+    name: 'with-exclusive-none-option-conditional'
   },
   render: (args) => (
     <Checkboxes {...args}>
@@ -514,13 +514,13 @@ export const WithExclusiveNoneOptionConditional: Story = {
         None of the above
       </Checkboxes.Item>
     </Checkboxes>
-  ),
-};
+  )
+}
 
 export const WithExclusiveNoneOptionNamed: Story = {
   name: 'Checkboxes with "none of the above" option (named groups)',
   args: {
-    name: 'with-exclusive-none-option-named',
+    name: 'with-exclusive-none-option-named'
   },
   render: (args) => (
     <Fieldset>
@@ -590,20 +590,20 @@ export const WithExclusiveNoneOptionNamed: Story = {
         </Checkboxes.Item>
       </Checkboxes>
     </Fieldset>
-  ),
-};
+  )
+}
 
 export const NoIDSupplied: Story = {
   name: 'Checkboxes with no ID supplied',
   parameters: {
     chromatic: {
-      disableSnapshot: true,
-    },
+      disableSnapshot: true
+    }
   },
   render: function NoIDSuppliedRender() {
-    const [checkbox1, setCheckbox1] = useState<HTMLInputElement | null>(null);
-    const [checkbox2, setCheckbox2] = useState<HTMLInputElement | null>(null);
-    const [checkbox3, setCheckbox3] = useState<HTMLInputElement | null>(null);
+    const [checkbox1, setCheckbox1] = useState<HTMLInputElement | null>(null)
+    const [checkbox2, setCheckbox2] = useState<HTMLInputElement | null>(null)
+    const [checkbox3, setCheckbox3] = useState<HTMLInputElement | null>(null)
 
     return (
       <>
@@ -623,7 +623,7 @@ export const NoIDSupplied: Story = {
         {[
           { name: 'Box 1', el: checkbox1 },
           { name: 'Box 2', el: checkbox2 },
-          { name: 'Box 3', el: checkbox3 },
+          { name: 'Box 3', el: checkbox3 }
         ].map(({ name, el }) => (
           <SummaryList key={name}>
             <SummaryList.Row>
@@ -647,21 +647,21 @@ export const NoIDSupplied: Story = {
           </SummaryList>
         ))}
       </>
-    );
-  },
-};
+    )
+  }
+}
 
 export const NameSupplied: Story = {
   name: 'Checkboxes with name supplied',
   parameters: {
     chromatic: {
-      disableSnapshot: true,
-    },
+      disableSnapshot: true
+    }
   },
   render: function NameSuppliedRender() {
-    const [checkbox1, setCheckbox1] = useState<HTMLInputElement | null>(null);
-    const [checkbox2, setCheckbox2] = useState<HTMLInputElement | null>(null);
-    const [checkbox3, setCheckbox3] = useState<HTMLInputElement | null>(null);
+    const [checkbox1, setCheckbox1] = useState<HTMLInputElement | null>(null)
+    const [checkbox2, setCheckbox2] = useState<HTMLInputElement | null>(null)
+    const [checkbox3, setCheckbox3] = useState<HTMLInputElement | null>(null)
 
     return (
       <>
@@ -681,7 +681,7 @@ export const NameSupplied: Story = {
         {[
           { name: 'Box 1', el: checkbox1 },
           { name: 'Box 2', el: checkbox2 },
-          { name: 'Box 3', el: checkbox3 },
+          { name: 'Box 3', el: checkbox3 }
         ].map(({ name, el }) => (
           <SummaryList key={name}>
             <SummaryList.Row>
@@ -705,21 +705,21 @@ export const NameSupplied: Story = {
           </SummaryList>
         ))}
       </>
-    );
-  },
-};
+    )
+  }
+}
 
 export const IDPrefixSupplied: Story = {
   name: 'Checkboxes with ID prefix supplied',
   parameters: {
     chromatic: {
-      disableSnapshot: true,
-    },
+      disableSnapshot: true
+    }
   },
   render: function IDPrefixSuppliedRender() {
-    const [checkbox1, setCheckbox1] = useState<HTMLInputElement | null>(null);
-    const [checkbox2, setCheckbox2] = useState<HTMLInputElement | null>(null);
-    const [checkbox3, setCheckbox3] = useState<HTMLInputElement | null>(null);
+    const [checkbox1, setCheckbox1] = useState<HTMLInputElement | null>(null)
+    const [checkbox2, setCheckbox2] = useState<HTMLInputElement | null>(null)
+    const [checkbox3, setCheckbox3] = useState<HTMLInputElement | null>(null)
 
     return (
       <>
@@ -740,7 +740,7 @@ export const IDPrefixSupplied: Story = {
         {[
           { name: 'Box 1', el: checkbox1 },
           { name: 'Box 2', el: checkbox2 },
-          { name: 'Box 3', el: checkbox3 },
+          { name: 'Box 3', el: checkbox3 }
         ].map(({ name, el }) => (
           <SummaryList key={name}>
             <SummaryList.Row>
@@ -764,21 +764,21 @@ export const IDPrefixSupplied: Story = {
           </SummaryList>
         ))}
       </>
-    );
-  },
-};
+    )
+  }
+}
 
 export const IDPrefixAndNameSupplied: Story = {
   name: 'Checkboxes with ID prefix and name supplied',
   parameters: {
     chromatic: {
-      disableSnapshot: true,
-    },
+      disableSnapshot: true
+    }
   },
   render: function IDPrefixAndNameSuppliedRender() {
-    const [checkbox1, setCheckbox1] = useState<HTMLInputElement | null>(null);
-    const [checkbox2, setCheckbox2] = useState<HTMLInputElement | null>(null);
-    const [checkbox3, setCheckbox3] = useState<HTMLInputElement | null>(null);
+    const [checkbox1, setCheckbox1] = useState<HTMLInputElement | null>(null)
+    const [checkbox2, setCheckbox2] = useState<HTMLInputElement | null>(null)
+    const [checkbox3, setCheckbox3] = useState<HTMLInputElement | null>(null)
 
     return (
       <>
@@ -799,7 +799,7 @@ export const IDPrefixAndNameSupplied: Story = {
         {[
           { name: 'Box 1', el: checkbox1 },
           { name: 'Box 2', el: checkbox2 },
-          { name: 'Box 3', el: checkbox3 },
+          { name: 'Box 3', el: checkbox3 }
         ].map(({ name, el }) => (
           <SummaryList key={name}>
             <SummaryList.Row>
@@ -823,34 +823,34 @@ export const IDPrefixAndNameSupplied: Story = {
           </SummaryList>
         ))}
       </>
-    );
-  },
-};
+    )
+  }
+}
 
 export const OnChangeHandler: Story = {
   name: 'Checkboxes change handler',
   args: {
-    name: 'change-handler',
+    name: 'change-handler'
   },
   parameters: {
     chromatic: {
-      disableSnapshot: true,
-    },
+      disableSnapshot: true
+    }
   },
   render: function OnChangeHandlerRender(args) {
-    const [values, setValues] = useState<Set<string>>(new Set());
+    const [values, setValues] = useState<Set<string>>(() => new Set())
 
     const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
-      const updated = new Set(values);
+      const updated = new Set(values)
 
       if (target.checked) {
-        updated.add(target.value);
+        updated.add(target.value)
       } else {
-        updated.delete(target.value);
+        updated.delete(target.value)
       }
 
-      setValues(updated);
-    };
+      setValues(updated)
+    }
 
     return (
       <>
@@ -869,6 +869,6 @@ export const OnChangeHandler: Story = {
           </SummaryList.Row>
         </SummaryList>
       </>
-    );
-  },
-};
+    )
+  }
+}

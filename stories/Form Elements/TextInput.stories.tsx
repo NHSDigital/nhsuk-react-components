@@ -1,8 +1,8 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { Button } from '#components/form-elements/button/Button.js';
-import { TextInput, type TextInputProps } from '#components/form-elements/text-input/index.js';
+import { Button } from '#components/form-elements/button/Button.js'
+import { TextInput, type TextInputProps } from '#components/form-elements/text-input/index.js'
 
 const meta: Meta<typeof TextInput> = {
   title: 'Form Elements/Text input',
@@ -17,26 +17,26 @@ const meta: Meta<typeof TextInput> = {
           manual](https://service-manual.nhs.uk/design-system/components/text-input) for guidance,
           examples and options.
         </Markdown>
-      ),
-    },
+      )
+    }
   },
   args: {
     id: 'input-example',
     name: 'example',
     label: 'What is your full name?',
-    labelProps: { isPageHeading: true, size: 'l' },
+    labelProps: { isPageHeading: true, size: 'l' }
   },
   argTypes: {
-    ref: { table: { disable: true } },
-  },
-};
+    ref: { table: { disable: true } }
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof TextInput>;
+export default meta
+type Story = StoryObj<typeof TextInput>
 
 export const Default: Story = {
-  name: 'Text input default',
-};
+  name: 'Text input default'
+}
 
 export const WithHint: Story = {
   name: 'Text input with hint',
@@ -50,9 +50,9 @@ export const WithHint: Story = {
         This is a 10 digit number (like <span className="nhsuk-u-nowrap">999 123 4567</span>) that
         you can find on an NHS letter, prescription or in the NHS App
       </>
-    ),
-  },
-};
+    )
+  }
+}
 
 export const WithError: Story = {
   name: 'Text input with error message',
@@ -61,9 +61,9 @@ export const WithError: Story = {
     error: 'Enter NHS number',
     code: true,
     inputMode: 'numeric',
-    spellCheck: false,
-  },
-};
+    spellCheck: false
+  }
+}
 
 export const WithErrorAndHint: Story = {
   name: 'Text input with error message and hint',
@@ -78,9 +78,9 @@ export const WithErrorAndHint: Story = {
         This is a 10 digit number (like <span className="nhsuk-u-nowrap">999 123 4567</span>) that
         you can find on an NHS letter, prescription or in the NHS App
       </>
-    ),
-  },
-};
+    )
+  }
+}
 
 export const WithWidthModifier: Story = {
   name: 'Text input with width modifier',
@@ -95,27 +95,27 @@ export const WithWidthModifier: Story = {
         This is a 10 digit number (like <span className="nhsuk-u-nowrap">999 123 4567</span>) that
         you can find on an NHS letter, prescription or in the NHS App
       </>
-    ),
-  },
-};
+    )
+  }
+}
 
 export const WithPrefix: Story = {
   name: 'Text input with prefix',
   args: {
     label: 'Cost in pounds',
     prefix: '£',
-    width: 5,
-  },
-};
+    width: 5
+  }
+}
 
 export const WithSuffix: Story = {
   name: 'Text input with suffix',
   args: {
     label: 'Weight in kilograms',
     suffix: 'kg',
-    width: 5,
-  },
-};
+    width: 5
+  }
+}
 
 export const WithPrefixAndSuffix: Story = {
   name: 'Text input with prefix and suffix',
@@ -123,9 +123,9 @@ export const WithPrefixAndSuffix: Story = {
     label: 'Cost per item, in pounds',
     prefix: '£',
     suffix: 'per item',
-    width: 5,
-  },
-};
+    width: 5
+  }
+}
 
 export const WithPrefixAndSuffixAndError: Story = {
   name: 'Text input with prefix and suffix and error message',
@@ -134,9 +134,9 @@ export const WithPrefixAndSuffixAndError: Story = {
     error: 'Enter a cost per item, in pounds',
     prefix: '£',
     suffix: 'per item',
-    width: 5,
-  },
-};
+    width: 5
+  }
+}
 
 export const WithButton: Story = {
   name: 'Text input with button',
@@ -151,10 +151,10 @@ export const WithButton: Story = {
         <Button secondary small>
           Search
         </Button>
-      ),
-    },
-  },
-};
+      )
+    }
+  }
+}
 
 export const WithButtonAndError: Story = {
   name: 'Text input with button and error message',
@@ -170,10 +170,10 @@ export const WithButtonAndError: Story = {
         <Button secondary small>
           Search
         </Button>
-      ),
-    },
-  },
-};
+      )
+    }
+  }
+}
 
 export const ExampleEmail = (args: TextInputProps) => (
   <TextInput
@@ -183,7 +183,7 @@ export const ExampleEmail = (args: TextInputProps) => (
     spellCheck="false"
     {...args}
   />
-);
+)
 
 export const ExamplePhoneNumber = (args: TextInputProps) => (
   <TextInput
@@ -193,7 +193,7 @@ export const ExamplePhoneNumber = (args: TextInputProps) => (
     className="nhsuk-u-width-two-thirds"
     {...args}
   />
-);
+)
 
 export const ExampleMobilePhoneNumber = (args: TextInputProps) => (
   <TextInput
@@ -203,4 +203,4 @@ export const ExampleMobilePhoneNumber = (args: TextInputProps) => (
     className="nhsuk-u-width-two-thirds"
     {...args}
   />
-);
+)

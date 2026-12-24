@@ -1,7 +1,7 @@
-import { addons } from 'storybook/manager-api';
+import { addons } from 'storybook/manager-api'
 
-import nhsTheme from './theme.js';
+import nhsTheme from './theme.js'
 
 addons.setConfig({
-  theme: nhsTheme,
-});
+  theme: nhsTheme
+})

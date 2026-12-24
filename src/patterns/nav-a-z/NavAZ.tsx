@@ -1,47 +1,47 @@
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, type FC, type ReactNode, forwardRef } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type FC, type ReactNode, forwardRef } from 'react'
 
-import { type AsElementLink } from '#util/types/LinkTypes.js';
+import { type AsElementLink } from '#util/types/LinkTypes.js'
 
-const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 const processLetters = (
   children: ReactNode,
   fullAlphabet: boolean | undefined,
   removedLetters: string[] | undefined,
   disabledLetters: string[] | undefined,
-  letters: string[] | undefined,
+  letters: string[] | undefined
 ) => {
   const letterMap = (letter: string) => {
     if (removedLetters && removedLetters.includes(letter)) {
-      return null;
+      return null
     }
     if (disabledLetters && disabledLetters.includes(letter)) {
-      return <NavAZDisabledItem key={letter}>{letter}</NavAZDisabledItem>;
+      return <NavAZDisabledItem key={letter}>{letter}</NavAZDisabledItem>
     }
     return (
       <NavAZLinkItem key={letter} href={`#${letter}`}>
         {letter}
       </NavAZLinkItem>
-    );
-  };
+    )
+  }
   if (children) {
-    return children;
+    return children
   }
   if (fullAlphabet) {
-    return alphabet.split('').map(letterMap);
+    return alphabet.split('').map(letterMap)
   }
   if (letters) {
-    return letters.map(letterMap);
+    return letters.map(letterMap)
   }
-  return null;
-};
+  return null
+}
 
 export interface NavAZProps extends ComponentPropsWithoutRef<'div'> {
-  fullAlphabet?: boolean;
-  removedLetters?: string[];
-  disabledLetters?: string[];
-  letters?: string[];
+  fullAlphabet?: boolean
+  removedLetters?: string[]
+  disabledLetters?: string[]
+  letters?: string[]
 }
 
 const NavAZComponent = forwardRef<HTMLElement, NavAZProps>((props, forwardedRef) => {
@@ -54,7 +54,7 @@ const NavAZComponent = forwardRef<HTMLElement, NavAZProps>((props, forwardedRef)
     letters,
     'aria-label': ariaLabel = 'A to Z Navigation',
     ...rest
-  } = props;
+  } = props
 
   return (
     <nav
@@ -68,8 +68,8 @@ const NavAZComponent = forwardRef<HTMLElement, NavAZProps>((props, forwardedRef)
         {processLetters(children, fullAlphabet, removedLetters, disabledLetters, letters)}
       </ol>
     </nav>
-  );
-});
+  )
+})
 
 export const NavAZLinkItem: FC<AsElementLink<HTMLAnchorElement>> = ({
   className,
@@ -82,12 +82,12 @@ export const NavAZLinkItem: FC<AsElementLink<HTMLAnchorElement>> = ({
         'nhsuk-u-font-size-22',
         'nhsuk-u-padding-2',
         'nhsuk-u-display-block',
-        className,
+        className
       )}
       {...rest}
     />
   </li>
-);
+)
 
 export const NavAZDisabledItem: FC<ComponentPropsWithoutRef<'span'>> = ({ className, ...rest }) => (
   <li className="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1">
@@ -97,18 +97,18 @@ export const NavAZDisabledItem: FC<ComponentPropsWithoutRef<'span'>> = ({ classN
         'nhsuk-u-padding-2',
         'nhsuk-u-display-block',
         'nhsuk-u-secondary-text-colour',
-        className,
+        className
       )}
       {...rest}
     />
   </li>
-);
+)
 
-NavAZComponent.displayName = 'NavAZ';
-NavAZLinkItem.displayName = 'NavAZ.LinkItem';
-NavAZDisabledItem.displayName = 'NavAZ.DisabledItem';
+NavAZComponent.displayName = 'NavAZ'
+NavAZLinkItem.displayName = 'NavAZ.LinkItem'
+NavAZDisabledItem.displayName = 'NavAZ.DisabledItem'
 
 export const NavAZ = Object.assign(NavAZComponent, {
   LinkItem: NavAZLinkItem,
-  DisabledItem: NavAZDisabledItem,
-});
+  DisabledItem: NavAZDisabledItem
+})

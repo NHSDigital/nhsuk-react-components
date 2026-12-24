@@ -1,7 +1,7 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { HintText } from '#components/form-elements/hint-text/index.js';
+import { HintText } from '#components/form-elements/hint-text/index.js'
 
 const meta: Meta<typeof HintText> = {
   title: 'Form Elements/Hint text',
@@ -15,17 +15,17 @@ const meta: Meta<typeof HintText> = {
           manual](https://service-manual.nhs.uk/design-system/components/hint-text) for guidance,
           examples and options.
         </Markdown>
-      ),
-    },
-  },
-};
+      )
+    }
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof HintText>;
+export default meta
+type Story = StoryObj<typeof HintText>
 
 export const Default: Story = {
   args: {
-    children: 'Do not include personal information like your name, date of birth or NHS number',
+    children: 'Do not include personal information like your name, date of birth or NHS number'
   },
-  render: (args) => <HintText {...args} />,
-};
+  render: (args) => <HintText {...args} />
+}

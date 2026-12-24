@@ -1,22 +1,22 @@
-import { createRef } from 'react';
+import { createRef } from 'react'
 
-import { renderClient, renderServer } from '#util/components';
+import { renderClient, renderServer } from '#util/components'
 
-import { FileUpload } from '..';
+import { FileUpload } from '..'
 
 describe('FileUpload', () => {
   afterEach(() => {
-    jest.restoreAllMocks();
-  });
+    jest.restoreAllMocks()
+  })
 
   it('matches snapshot', async () => {
     const { container } = await renderClient(
       <FileUpload label="Upload a file" labelProps={{ size: 'l' }} id="file-upload" />,
-      { moduleName: 'nhsuk-file-upload' },
-    );
+      { moduleName: 'nhsuk-file-upload' }
+    )
 
-    expect(container).toMatchSnapshot('FileUpload');
-  });
+    expect(container).toMatchSnapshot('FileUpload')
+  })
 
   it('matches snapshot with HTML in props', async () => {
     const { container } = await renderClient(
@@ -28,7 +28,7 @@ describe('FileUpload', () => {
         }
         labelProps={{
           isPageHeading: true,
-          size: 'l',
+          size: 'l'
         }}
         hint={
           <>
@@ -42,32 +42,32 @@ describe('FileUpload', () => {
         }
         id="file-upload"
       />,
-      { moduleName: 'nhsuk-file-upload' },
-    );
+      { moduleName: 'nhsuk-file-upload' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot (via server)', async () => {
     const { container, element } = await renderServer(
       <FileUpload label="Upload a file 1" labelProps={{ size: 'l' }} id="file-upload" />,
-      { moduleName: 'nhsuk-file-upload' },
-    );
+      { moduleName: 'nhsuk-file-upload' }
+    )
 
-    expect(container).toMatchSnapshot('server');
+    expect(container).toMatchSnapshot('server')
 
     await renderClient(element, {
       moduleName: 'nhsuk-file-upload',
       hydrate: true,
-      container,
-    });
+      container
+    })
 
-    expect(container).toMatchSnapshot('client');
-  });
+    expect(container).toMatchSnapshot('client')
+  })
 
   it('forwards refs', async () => {
-    const groupRef = createRef<HTMLDivElement>();
-    const fieldRef = createRef<HTMLInputElement>();
+    const groupRef = createRef<HTMLDivElement>()
+    const fieldRef = createRef<HTMLInputElement>()
 
     const { container } = await renderClient(
       <FileUpload
@@ -77,27 +77,27 @@ describe('FileUpload', () => {
         id="file-upload"
         ref={fieldRef}
       />,
-      { moduleName: 'nhsuk-file-upload' },
-    );
+      { moduleName: 'nhsuk-file-upload' }
+    )
 
-    const groupEl = container.querySelector('div');
-    const inputEl = container.querySelector('input');
+    const groupEl = container.querySelector('div')
+    const inputEl = container.querySelector('input')
 
-    expect(groupRef.current).toBe(groupEl);
-    expect(groupRef.current).toHaveClass('nhsuk-form-group');
+    expect(groupRef.current).toBe(groupEl)
+    expect(groupRef.current).toHaveClass('nhsuk-form-group')
 
-    expect(fieldRef.current).toBe(inputEl);
-    expect(fieldRef.current).toHaveClass('nhsuk-file-upload__input');
-  });
+    expect(fieldRef.current).toBe(inputEl)
+    expect(fieldRef.current).toHaveClass('nhsuk-file-upload__input')
+  })
 
   it('should handle DOM events where ref exists', async () => {
-    const ref = createRef<HTMLInputElement>();
-    const mock = jest.fn();
+    const ref = createRef<HTMLInputElement>()
+    const mock = jest.fn()
 
     const handleClick = () => {
-      if (!ref.current) return;
-      mock();
-    };
+      if (!ref.current) return
+      mock()
+    }
 
     const { modules } = await renderClient(
       <FileUpload
@@ -107,14 +107,14 @@ describe('FileUpload', () => {
         onClick={handleClick}
         ref={ref}
       />,
-      { className: 'nhsuk-file-upload__input' },
-    );
+      { className: 'nhsuk-file-upload__input' }
+    )
 
-    const [inputEl] = modules;
-    inputEl.click();
+    const [inputEl] = modules
+    inputEl.click()
 
-    expect(mock).toHaveBeenCalledTimes(1);
-  });
+    expect(mock).toHaveBeenCalledTimes(1)
+  })
 
   it('Sets the error class when error message is provided', async () => {
     const { modules } = await renderClient(
@@ -132,12 +132,12 @@ describe('FileUpload', () => {
           error="The selected file must be a JPG, BMP or TIF"
         />
       </>,
-      { moduleName: 'nhsuk-file-upload' },
-    );
+      { moduleName: 'nhsuk-file-upload' }
+    )
 
-    const [inputEl1, inputEl2] = modules;
+    const [inputEl1, inputEl2] = modules
 
-    expect(inputEl1).not.toHaveClass('nhsuk-form-group--error');
-    expect(inputEl2).toHaveClass('nhsuk-form-group--error');
-  });
-});
+    expect(inputEl1).not.toHaveClass('nhsuk-form-group--error')
+    expect(inputEl2).toHaveClass('nhsuk-form-group--error')
+  })
+})
