@@ -2,12 +2,25 @@
  * @type {Config}
  */
 export default {
-  printWidth: 100,
   quoteProps: 'consistent',
-  semi: true,
+  semi: false,
   singleQuote: true,
-  tabWidth: 2,
-  trailingComma: 'all',
+  trailingComma: 'none',
+  overrides: [
+    {
+      files: '*.md',
+      options: {
+        embeddedLanguageFormatting: 'off',
+        singleQuote: false,
+      },
+    },
+    {
+      files: '*.tsx',
+      options: {
+        printWidth: 100,
+      },
+    },
+  ],
 };
 
 /**
