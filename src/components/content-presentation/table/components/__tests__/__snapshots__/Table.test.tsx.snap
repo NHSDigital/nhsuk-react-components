@@ -278,7 +278,6 @@ exports[`Table matches snapshot when first cell is header 1`] = `
       >
         <th
           class="nhsuk-table__header"
-          role="rowheader"
           scope="row"
         >
           Blisters on lips or around the mouth
@@ -294,7 +293,6 @@ exports[`Table matches snapshot when first cell is header 1`] = `
       >
         <th
           class="nhsuk-table__header"
-          role="rowheader"
           scope="row"
         >
           Itchy, dry, cracked, sore
@@ -310,7 +308,6 @@ exports[`Table matches snapshot when first cell is header 1`] = `
       >
         <th
           class="nhsuk-table__header"
-          role="rowheader"
           scope="row"
         >
           Itchy blisters
@@ -1203,7 +1200,6 @@ exports[`Table matches snapshot with custom HTML when first cell is header 1`] =
       >
         <th
           class="nhsuk-table__header"
-          role="rowheader"
           scope="row"
         >
           id
@@ -1224,7 +1220,6 @@ exports[`Table matches snapshot with custom HTML when first cell is header 1`] =
       >
         <th
           class="nhsuk-table__header"
-          role="rowheader"
           scope="row"
         >
           rows
@@ -1255,7 +1250,6 @@ exports[`Table matches snapshot with custom HTML when first cell is header 1`] =
       >
         <th
           class="nhsuk-table__header"
-          role="rowheader"
           scope="row"
         >
           head
@@ -1289,7 +1283,6 @@ exports[`Table matches snapshot with custom HTML when first cell is header 1`] =
       >
         <th
           class="nhsuk-table__header"
-          role="rowheader"
           scope="row"
         >
           caption
@@ -1310,7 +1303,6 @@ exports[`Table matches snapshot with custom HTML when first cell is header 1`] =
       >
         <th
           class="nhsuk-table__header"
-          role="rowheader"
           scope="row"
         >
           captionClasses
@@ -1331,7 +1323,6 @@ exports[`Table matches snapshot with custom HTML when first cell is header 1`] =
       >
         <th
           class="nhsuk-table__header"
-          role="rowheader"
           scope="row"
         >
           firstCellIsHeader
@@ -1364,7 +1355,6 @@ exports[`Table matches snapshot with custom HTML when first cell is header 1`] =
       >
         <th
           class="nhsuk-table__header"
-          role="rowheader"
           scope="row"
         >
           classes
@@ -1385,7 +1375,6 @@ exports[`Table matches snapshot with custom HTML when first cell is header 1`] =
       >
         <th
           class="nhsuk-table__header"
-          role="rowheader"
           scope="row"
         >
           attributes
