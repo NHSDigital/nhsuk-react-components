@@ -9,7 +9,7 @@
     "rootDir": "./src",
     "sourceMap": true,
     "target": "ES2015",
-    "types": ["node"]
+    "types": ["node", "typed-query-selector"]
   },
   "include": ["./src/**/*.ts", "./src/**/*.tsx"],
   "exclude": ["**/*.test.ts", "**/*.test.tsx", "./src/setupTests.ts"]

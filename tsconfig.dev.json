@@ -2,7 +2,12 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "jsx": "react-jsxdev",
-    "types": ["jest", "node"]
+    "types": [
+      "@testing-library/jest-dom",
+      "jest",
+      "node",
+      "typed-query-selector"
+    ]
   },
   "include": [
     "./src/**/*.test.ts",

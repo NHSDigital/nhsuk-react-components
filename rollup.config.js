@@ -62,6 +62,7 @@ export default defineConfig(
           tsconfig: 'tsconfig.build.json',
           compilerOptions: {
             emitDeclarationOnly: true,
+            incremental: false,
             outDir: join(outDir, options.format),
           },
         }),
