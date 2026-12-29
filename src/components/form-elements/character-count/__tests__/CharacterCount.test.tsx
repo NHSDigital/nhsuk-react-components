@@ -23,7 +23,7 @@ describe('Character Count', () => {
   })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <CharacterCount
         label="Can you provide more detail?"
         labelProps={{ isPageHeading: true, size: 'l' }}

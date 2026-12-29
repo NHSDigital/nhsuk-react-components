@@ -47,10 +47,9 @@ describe('Button', () => {
   })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(
-      <Button type="submit">Save and continue</Button>,
-      { moduleName: 'nhsuk-button' }
-    )
+    const { container, element } = renderServer(<Button type="submit">Save and continue</Button>, {
+      moduleName: 'nhsuk-button'
+    })
 
     expect(container).toMatchSnapshot('server')
 

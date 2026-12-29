@@ -23,7 +23,7 @@ describe('Details', () => {
   })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(<Details />, {
+    const { container, element } = renderServer(<Details />, {
       className: 'nhsuk-details'
     })
 

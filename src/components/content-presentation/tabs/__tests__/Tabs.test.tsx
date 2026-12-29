@@ -35,7 +35,7 @@ describe('Tabs', () => {
   })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <Tabs>
         <Tabs.Title>Contents</Tabs.Title>
         <Tabs.List>

@@ -51,7 +51,7 @@ describe('TextInput', () => {
   })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <TextInput label="What is your NHS number?" labelProps={{ size: 'l' }} id="nhs-number" />,
       { className: 'nhsuk-input' }
     )

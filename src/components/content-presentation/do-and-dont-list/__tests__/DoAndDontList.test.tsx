@@ -16,7 +16,7 @@ describe('DoAndDontList', () => {
     })
 
     it('matches snapshot (via server)', async () => {
-      const { container, element } = await renderServer(<DoAndDontList listType="do" />, {
+      const { container, element } = renderServer(<DoAndDontList listType="do" />, {
         className: 'nhsuk-do-dont-list'
       })
 
@@ -81,7 +81,7 @@ describe('DoAndDontList', () => {
     })
 
     it('matches snapshot (via server)', async () => {
-      const { container, element } = await renderServer(<DoAndDontList listType="dont" />, {
+      const { container, element } = renderServer(<DoAndDontList listType="dont" />, {
         className: 'nhsuk-do-dont-list'
       })
 

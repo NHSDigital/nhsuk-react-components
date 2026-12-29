@@ -22,7 +22,7 @@ describe('Select', () => {
   })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <Select id="test-select">
         <Select.Option value="1">Option 1</Select.Option>
         <Select.Option value="2">Option 2</Select.Option>

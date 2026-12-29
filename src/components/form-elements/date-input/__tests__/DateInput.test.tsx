@@ -103,7 +103,7 @@ describe('DateInput', () => {
   })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <DateInput
         legend="What is your date of birth?"
         legendProps={{ size: 'l' }}

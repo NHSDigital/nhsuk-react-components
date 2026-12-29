@@ -37,7 +37,7 @@ describe('FormGroup', () => {
   })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <FormGroup<TextInputProps, 'input'> id="testId">{(props) => <input {...props} />}</FormGroup>,
       { className: 'nhsuk-form-group' }
     )
@@ -54,7 +54,7 @@ describe('FormGroup', () => {
   })
 
   it('matches snapshot with multiple children (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <FormGroup<TextInputProps, 'input'> id="testId">
         {(props) => <input {...props} />}
         {(props) => <button aria-controls={props.id} />}

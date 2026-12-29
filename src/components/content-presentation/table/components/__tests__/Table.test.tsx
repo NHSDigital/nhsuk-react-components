@@ -124,7 +124,7 @@ describe('Table', () => {
   })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(<Example />, {
+    const { container, element } = renderServer(<Example />, {
       className: 'nhsuk-table'
     })
 
@@ -164,7 +164,7 @@ describe('Table', () => {
   })
 
   it('matches snapshot with custom HTML (via server)', async () => {
-    const { container, element } = await renderServer(<ExampleWithHtml />, {
+    const { container, element } = renderServer(<ExampleWithHtml />, {
       className: 'nhsuk-table'
     })
 

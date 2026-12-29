@@ -49,7 +49,7 @@ describe('FileUpload', () => {
   })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <FileUpload label="Upload a file 1" labelProps={{ size: 'l' }} id="file-upload" />,
       { moduleName: 'nhsuk-file-upload' }
     )

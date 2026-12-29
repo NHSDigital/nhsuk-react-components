@@ -142,7 +142,7 @@ describe('Checkboxes', () => {
   })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <Checkboxes
         legend="How do you want to be contacted about this?"
         legendProps={{ size: 'l' }}

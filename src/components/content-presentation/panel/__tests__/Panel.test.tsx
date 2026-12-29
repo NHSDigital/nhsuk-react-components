@@ -32,7 +32,7 @@ describe('Panel', () => {
   })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(<Example />, {
+    const { container, element } = renderServer(<Example />, {
       className: 'nhsuk-panel'
     })
 
@@ -56,7 +56,7 @@ describe('Panel', () => {
   })
 
   it('matches snapshot as interruption panel (via server)', async () => {
-    const { container, element } = await renderServer(<ExampleInterruption />, {
+    const { container, element } = renderServer(<ExampleInterruption />, {
       className: 'nhsuk-panel'
     })
 

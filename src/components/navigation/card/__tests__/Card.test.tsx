@@ -35,7 +35,7 @@ describe('Card', () => {
   })
 
   it('matches snapshot with multiple actions (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <Card>
         <Card.Heading>Regional Manager</Card.Heading>
         <Card.Action href="#/delete">Delete</Card.Action>

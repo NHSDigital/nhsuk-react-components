@@ -15,7 +15,7 @@ describe('ErrorSummary', () => {
   })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(<ErrorSummary />, {
+    const { container, element } = renderServer(<ErrorSummary />, {
       moduleName: 'nhsuk-error-summary'
     })
 

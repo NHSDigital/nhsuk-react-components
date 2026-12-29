@@ -27,7 +27,7 @@ describe('Header', () => {
   })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <Header logo={{ href: '/' }}>
         <Header.Search />
         <Header.Navigation>

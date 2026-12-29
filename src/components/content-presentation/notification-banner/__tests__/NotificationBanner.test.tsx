@@ -169,8 +169,8 @@ describe('NotificationBanner', () => {
     expect(container).toMatchSnapshot()
   })
 
-  it('matches snapshot (via server)', async () => {
-    const { container } = await renderServer(
+  it('matches snapshot (via server)', () => {
+    const { container } = renderServer(
       <NotificationBanner>
         <NotificationBanner.Heading>
           The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
@@ -182,8 +182,8 @@ describe('NotificationBanner', () => {
     expect(container).toMatchSnapshot()
   })
 
-  it('matches snapshot success (via server)', async () => {
-    const { container } = await renderServer(
+  it('matches snapshot success (via server)', () => {
+    const { container } = renderServer(
       <NotificationBanner success>
         <NotificationBanner.Heading>Patient record updated</NotificationBanner.Heading>
       </NotificationBanner>,
@@ -193,8 +193,8 @@ describe('NotificationBanner', () => {
     expect(container).toMatchSnapshot()
   })
 
-  it('matches snapshot custom title (via server)', async () => {
-    const { container } = await renderServer(
+  it('matches snapshot custom title (via server)', () => {
+    const { container } = renderServer(
       <NotificationBanner title="Upcoming maintenance">
         <NotificationBanner.Heading>
           The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
@@ -206,8 +206,8 @@ describe('NotificationBanner', () => {
     expect(container).toMatchSnapshot()
   })
 
-  it('matches snapshot custom title html (via server)', async () => {
-    const { container } = await renderServer(
+  it('matches snapshot custom title html (via server)', () => {
+    const { container } = renderServer(
       <NotificationBanner>
         <NotificationBanner.Title id="custom-title">
           <strong>Very</strong> important information
@@ -222,8 +222,8 @@ describe('NotificationBanner', () => {
     expect(container).toMatchSnapshot()
   })
 
-  it('matches snapshot with link in heading (via server)', async () => {
-    const { container } = await renderServer(
+  it('matches snapshot with link in heading (via server)', () => {
+    const { container } = renderServer(
       <NotificationBanner>
         <NotificationBanner.Heading>
           You have 7 days left to send your application.{' '}
@@ -236,8 +236,8 @@ describe('NotificationBanner', () => {
     expect(container).toMatchSnapshot()
   })
 
-  it('matches snapshot with link in body (via server)', async () => {
-    const { container } = await renderServer(
+  it('matches snapshot with link in body (via server)', () => {
+    const { container } = renderServer(
       <NotificationBanner>
         <NotificationBanner.Heading>Patient record updated</NotificationBanner.Heading>
         <p>
@@ -252,8 +252,8 @@ describe('NotificationBanner', () => {
     expect(container).toMatchSnapshot()
   })
 
-  it('matches snapshot with no sub elements (via server)', async () => {
-    const { container } = await renderServer(
+  it('matches snapshot with no sub elements (via server)', () => {
+    const { container } = renderServer(
       <NotificationBanner>
         The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.
       </NotificationBanner>,
@@ -263,8 +263,8 @@ describe('NotificationBanner', () => {
     expect(container).toMatchSnapshot()
   })
 
-  it('matches snapshot with list (via server)', async () => {
-    const { container } = await renderServer(
+  it('matches snapshot with list (via server)', () => {
+    const { container } = renderServer(
       <NotificationBanner>
         <NotificationBanner.Heading>4 files uploaded</NotificationBanner.Heading>
         <ul>
@@ -288,8 +288,8 @@ describe('NotificationBanner', () => {
     expect(container).toMatchSnapshot()
   })
 
-  it('matches snapshot with long heading (via server)', async () => {
-    const { container } = await renderServer(
+  it('matches snapshot with long heading (via server)', () => {
+    const { container } = renderServer(
       <NotificationBanner>
         <NotificationBanner.Heading>
           The patient record was withdrawn on 7 March 2014, before being sent in, sent back,
@@ -303,8 +303,8 @@ describe('NotificationBanner', () => {
     expect(container).toMatchSnapshot()
   })
 
-  it('matches snapshot with lots of content (via server)', async () => {
-    const { container } = await renderServer(
+  it('matches snapshot with lots of content (via server)', () => {
+    const { container } = renderServer(
       <NotificationBanner>
         <NotificationBanner.Heading>
           Check if you need to apply the reverse charge to this application

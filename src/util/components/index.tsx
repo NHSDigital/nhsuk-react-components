@@ -8,7 +8,7 @@ type RenderOptions =
 /**
  * Render using server-side rendering
  */
-export async function renderServer(element: JSX.Element, options: RenderOptions & ServerOptions) {
+export function renderServer(element: JSX.Element, options: RenderOptions & ServerOptions) {
   const { moduleName, className, ...serverOptions } = options
   const selector = moduleName ? `[data-module="${moduleName}"]` : `.${className}`
 

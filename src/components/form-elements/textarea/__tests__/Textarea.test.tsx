@@ -20,7 +20,7 @@ describe('Textarea', () => {
   })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <Textarea
         label="Can you provide more detail?"
         labelProps={{ size: 'l' }}
