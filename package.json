@@ -56,11 +56,11 @@
     "test:watch": "yarn test --watch",
     "lint": "yarn lint:types && yarn lint:js && yarn lint:prettier",
     "lint:fix": "yarn lint:js:fix && yarn lint:prettier:fix",
-    "lint:prettier": "prettier --check .",
+    "lint:prettier": "prettier --cache --cache-location .cache/prettier --cache-strategy content --check .",
     "lint:prettier:fix": "prettier --write .",
-    "lint:js": "eslint . --color --max-warnings 0",
+    "lint:js": "eslint --cache --cache-location .cache/eslint --cache-strategy content --color --max-warnings 0 .",
     "lint:js:fix": "yarn lint:js --fix",
-    "lint:types": "tsc --build tsconfig.json --pretty",
+    "lint:types": "tsc --build tsconfig.json --pretty --force",
     "prepublishOnly": "yarn storybook --smoke-test"
   },
   "devDependencies": {

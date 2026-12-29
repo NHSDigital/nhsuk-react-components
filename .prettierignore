@@ -1,3 +1,6 @@
+# Temporary only
+.cache/
+
 # Node.js modules
 node_modules/
 
