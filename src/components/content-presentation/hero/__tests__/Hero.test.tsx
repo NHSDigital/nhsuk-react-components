@@ -31,7 +31,7 @@ describe('Hero', () => {
   })
 
   it('adds correct attributes when imageSrc is provided', async () => {
-    const { container, modules } = await renderClient(<Hero imageSrc="image.png" />, {
+    const { modules } = await renderClient(<Hero imageSrc="image.png" />, {
       className: 'nhsuk-hero'
     })
 
@@ -39,12 +39,11 @@ describe('Hero', () => {
 
     expect(heroEl).toHaveClass('nhsuk-hero--image')
     expect(heroEl).toHaveStyle('background-image: url(image.png);')
-
-    expect(container.querySelector('.nhsuk-hero__overlay')).toBeTruthy()
+    expect(heroEl.querySelector('.nhsuk-hero__overlay')).toBeInTheDocument()
   })
 
   it('adds correct attributes when imageSrc and children are provided', async () => {
-    const { container, modules } = await renderClient(<Hero imageSrc="image.png">Children</Hero>, {
+    const { modules } = await renderClient(<Hero imageSrc="image.png">Children</Hero>, {
       className: 'nhsuk-hero'
     })
 
@@ -52,36 +51,49 @@ describe('Hero', () => {
 
     expect(heroEl).toHaveClass('nhsuk-hero--image', 'nhsuk-hero--image-description')
     expect(heroEl).toHaveStyle('background-image: url(image.png);')
-
-    expect(container.querySelector('.nhsuk-hero__overlay')).toBeTruthy()
+    expect(heroEl.querySelector('.nhsuk-hero__overlay')).toBeInTheDocument()
   })
 
-  it('renders HeroContent when there are children', () => {
-    const { container } = render(<Hero>Children</Hero>)
+  it('renders HeroContent when there are children', async () => {
+    const { modules } = await renderClient(<Hero>Children</Hero>, {
+      className: 'nhsuk-hero'
+    })
 
-    expect(container.querySelector('.nhsuk-width-container')).toBeTruthy()
-    expect(container.querySelector('.nhsuk-width-container.nhsuk-hero--border')).toBeFalsy()
-    expect(container.querySelector('.nhsuk-hero__arrow')).toBeFalsy()
+    const [heroEl] = modules
+    const containerEl = heroEl.querySelector('.nhsuk-width-container')
+
+    expect(containerEl).toBeInTheDocument()
+    expect(containerEl).not.toHaveClass('nhsuk-hero--border')
+    expect(heroEl.querySelector('.nhsuk-hero__arrow')).not.toBeInTheDocument()
 
     expect(screen.getByText('Children')).toHaveClass('nhsuk-hero__wrapper')
     expect(screen.getByText('Children')).not.toHaveClass('nhsuk-hero-content')
   })
 
-  it('renders HeroContent when there are children and imageSrc', () => {
-    const { container } = render(<Hero imageSrc="image.png">Children</Hero>)
+  it('renders HeroContent when there are children and imageSrc', async () => {
+    const { modules } = await renderClient(<Hero imageSrc="image.png">Children</Hero>, {
+      className: 'nhsuk-hero'
+    })
 
-    expect(container.querySelector('.nhsuk-width-container')).toBeTruthy()
-    expect(container.querySelector('.nhsuk-width-container.nhsuk-hero--border')).toBeTruthy()
-    expect(container.querySelector('.nhsuk-hero__arrow')).toBeTruthy()
+    const [heroEl] = modules
+    const containerEl = heroEl.querySelector('.nhsuk-width-container')
+
+    expect(containerEl).toBeInTheDocument()
+    expect(containerEl).toHaveClass('nhsuk-hero--border')
+    expect(heroEl.querySelector('.nhsuk-hero__arrow')).toBeInTheDocument()
 
     expect(screen.getByText('Children')).not.toHaveClass('nhsuk-hero__wrapper')
     expect(screen.getByText('Children')).toHaveClass('nhsuk-hero-content')
   })
 
-  it('renders null HeroContent with no children', () => {
-    const { container } = render(<Hero />)
+  it('renders null HeroContent with no children', async () => {
+    const { modules } = await renderClient(<Hero />, {
+      className: 'nhsuk-hero'
+    })
 
-    expect(container.querySelector('.nhsuk-width-container')).toBeFalsy()
+    const [heroEl] = modules
+
+    expect(heroEl.querySelector('.nhsuk-width-container')).not.toBeInTheDocument()
   })
 
   describe('Hero.Text', () => {

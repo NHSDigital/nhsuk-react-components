@@ -1,3 +1,4 @@
+import { screen } from '@testing-library/react'
 import { createRef } from 'react'
 
 import { renderClient, renderServer } from '#util/components'
@@ -45,13 +46,12 @@ describe('Textarea', () => {
     const groupRef = createRef<HTMLDivElement>()
     const fieldRef = createRef<HTMLTextAreaElement>()
 
-    const { container } = await renderClient(
-      <Textarea formGroupProps={{ ref: groupRef }} ref={fieldRef} />,
-      { className: 'nhsuk-textarea' }
-    )
+    await renderClient(<Textarea formGroupProps={{ ref: groupRef }} ref={fieldRef} />, {
+      className: 'nhsuk-textarea'
+    })
 
-    const groupEl = container.querySelector('div')
-    const textareaEl = container.querySelector('textarea')
+    const textareaEl = screen.getByRole('textbox')
+    const groupEl = textareaEl.closest('.nhsuk-form-group')
 
     expect(groupRef.current).toBe(groupEl)
     expect(groupRef.current).toHaveClass('nhsuk-form-group')

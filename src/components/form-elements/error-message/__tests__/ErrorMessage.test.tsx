@@ -37,7 +37,7 @@ describe('ErrorMessage', () => {
   })
 
   it('has custom visually hidden HTML', async () => {
-    const { container, modules } = await renderClient(
+    const { modules } = await renderClient(
       <ErrorMessage
         visuallyHiddenText={
           <>
@@ -51,8 +51,7 @@ describe('ErrorMessage', () => {
     )
 
     const [errorMessageEl] = modules
-
-    const visuallyHiddenEl = container.querySelector('.nhsuk-u-visually-hidden')
+    const visuallyHiddenEl = errorMessageEl.querySelector('.nhsuk-u-visually-hidden')
 
     expect(errorMessageEl).toHaveTextContent('Custom with HTML: Enter NHS number')
     expect(visuallyHiddenEl).toHaveTextContent('Custom with HTML:')
@@ -60,14 +59,13 @@ describe('ErrorMessage', () => {
   })
 
   it('has empty visually hidden text', async () => {
-    const { container, modules } = await renderClient(
+    const { modules } = await renderClient(
       <ErrorMessage visuallyHiddenText="">Enter NHS number</ErrorMessage>,
       { className: 'nhsuk-error-message' }
     )
 
     const [errorMessageEl] = modules
-
-    const visuallyHiddenEl = container.querySelector('.nhsuk-u-visually-hidden')
+    const visuallyHiddenEl = errorMessageEl.querySelector('.nhsuk-u-visually-hidden')
 
     expect(errorMessageEl).toHaveTextContent('Enter NHS number')
     expect(visuallyHiddenEl).not.toBeInTheDocument()

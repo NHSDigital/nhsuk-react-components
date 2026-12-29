@@ -69,7 +69,7 @@ describe('FileUpload', () => {
     const groupRef = createRef<HTMLDivElement>()
     const fieldRef = createRef<HTMLInputElement>()
 
-    const { container } = await renderClient(
+    const { modules } = await renderClient(
       <FileUpload
         label="Upload a file 1"
         labelProps={{ size: 'l' }}
@@ -80,8 +80,8 @@ describe('FileUpload', () => {
       { moduleName: 'nhsuk-file-upload' }
     )
 
-    const groupEl = container.querySelector('div')
-    const inputEl = container.querySelector('input')
+    const [groupEl] = modules
+    const inputEl = groupEl.querySelector('input')
 
     expect(groupRef.current).toBe(groupEl)
     expect(groupRef.current).toHaveClass('nhsuk-form-group')

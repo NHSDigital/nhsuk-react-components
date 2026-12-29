@@ -1,3 +1,4 @@
+import { screen } from '@testing-library/react'
 import { createRef } from 'react'
 
 import { renderClient, renderServer } from '#util/components'
@@ -45,13 +46,12 @@ describe('Select', () => {
     const groupRef = createRef<HTMLDivElement>()
     const fieldRef = createRef<HTMLSelectElement>()
 
-    const { container } = await renderClient(
-      <Select formGroupProps={{ ref: groupRef }} ref={fieldRef} />,
-      { className: 'nhsuk-select' }
-    )
+    await renderClient(<Select formGroupProps={{ ref: groupRef }} ref={fieldRef} />, {
+      className: 'nhsuk-select'
+    })
 
-    const groupEl = container.querySelector('div')
-    const selectEl = container.querySelector('select')
+    const selectEl = screen.getByRole('combobox')
+    const groupEl = selectEl.closest('.nhsuk-form-group')
 
     expect(groupRef.current).toBe(groupEl)
     expect(groupRef.current).toHaveClass('nhsuk-form-group')

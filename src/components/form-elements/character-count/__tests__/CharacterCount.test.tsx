@@ -1,3 +1,4 @@
+import { screen } from '@testing-library/react'
 import { createRef } from 'react'
 
 import { renderClient, renderServer } from '#util/components'
@@ -51,13 +52,13 @@ describe('Character Count', () => {
     const groupRef = createRef<HTMLDivElement>()
     const fieldRef = createRef<HTMLTextAreaElement>()
 
-    const { container } = await renderClient(
+    const { modules } = await renderClient(
       <CharacterCount formGroupProps={{ ref: groupRef }} ref={fieldRef} maxLength={200} />,
       { moduleName: 'nhsuk-character-count' }
     )
 
-    const groupEl = container.querySelector('div')
-    const textareaEl = container.querySelector('textarea')
+    const [groupEl] = modules
+    const textareaEl = screen.getByRole('textbox')
 
     expect(groupRef.current).toBe(groupEl)
     expect(groupRef.current).toHaveClass('nhsuk-form-group', 'nhsuk-character-count')
@@ -131,7 +132,7 @@ describe('Character Count', () => {
   })
 
   it('sets textarea aria-describedby attribute without hint text', async () => {
-    const { container } = await renderClient(
+    await renderClient(
       <CharacterCount
         label="Can you provide more detail?"
         labelProps={{ isPageHeading: true, size: 'l' }}
@@ -143,13 +144,13 @@ describe('Character Count', () => {
       { moduleName: 'nhsuk-character-count' }
     )
 
-    const textareaEl = container.querySelector('textarea')
+    const textareaEl = screen.getByRole('textbox')
 
     expect(textareaEl).toHaveAttribute('aria-describedby', 'more-detail-info')
   })
 
   it('sets textarea aria-describedby attribute with hint text', async () => {
-    const { container } = await renderClient(
+    await renderClient(
       <CharacterCount
         label="Can you provide more detail?"
         labelProps={{ isPageHeading: true, size: 'l' }}
@@ -162,7 +163,7 @@ describe('Character Count', () => {
       { moduleName: 'nhsuk-character-count' }
     )
 
-    const textareaEl = container.querySelector('textarea')
+    const textareaEl = screen.getByRole('textbox')
 
     expect(textareaEl).toHaveAttribute('aria-describedby', 'more-detail-info more-detail--hint')
   })

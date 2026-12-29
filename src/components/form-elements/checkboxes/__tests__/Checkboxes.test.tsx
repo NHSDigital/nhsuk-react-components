@@ -1,3 +1,4 @@
+import { screen } from '@testing-library/react'
 import { createRef } from 'react'
 
 import { renderClient, renderServer } from '#util/components'
@@ -173,16 +174,16 @@ describe('Checkboxes', () => {
     const moduleRef = createRef<HTMLDivElement>()
     const fieldRef = createRef<HTMLInputElement>()
 
-    const { container } = await renderClient(
+    const { modules } = await renderClient(
       <Checkboxes formGroupProps={{ ref: groupRef }} ref={moduleRef}>
         <Checkboxes.Item ref={fieldRef}>Yes</Checkboxes.Item>
       </Checkboxes>,
       { moduleName: 'nhsuk-checkboxes' }
     )
 
-    const groupEl = container.querySelectorAll('div')[0]
-    const moduleEl = container.querySelectorAll('div')[1]
-    const inputEl = container.querySelector('input')
+    const [moduleEl] = modules
+    const groupEl = moduleEl.closest('.nhsuk-form-group')
+    const inputEl = screen.getByRole('checkbox')
 
     expect(groupRef.current).toBe(groupEl)
     expect(groupRef.current).toHaveClass('nhsuk-form-group')
@@ -195,7 +196,7 @@ describe('Checkboxes', () => {
   })
 
   it('does not render the conditional content if not checked', async () => {
-    const { container } = await renderClient(
+    await renderClient(
       <Checkboxes id="example" name="example">
         <Checkboxes.Item value="email" conditional={<p className="conditional-test">Test</p>}>
           Email
@@ -206,12 +207,12 @@ describe('Checkboxes', () => {
       { moduleName: 'nhsuk-checkboxes' }
     )
 
-    const conditionalElement = container.querySelector('.conditional-test')
-    expect(conditionalElement?.parentElement).toHaveClass('nhsuk-checkboxes__conditional--hidden')
+    const conditionalElement = screen.getByText('Test')
+    expect(conditionalElement.parentElement).toHaveClass('nhsuk-checkboxes__conditional--hidden')
   })
 
   it('renders the conditional content if checked', async () => {
-    const { container } = await renderClient(
+    await renderClient(
       <Checkboxes id="example" name="example">
         <Checkboxes.Item
           value="email"
@@ -226,12 +227,12 @@ describe('Checkboxes', () => {
       { moduleName: 'nhsuk-checkboxes' }
     )
 
-    const conditionalElement = container.querySelector('.conditional-test')
-    expect(conditionalElement).toHaveTextContent('Test')
+    const conditionalElement = screen.getByText('Test')
+    expect(conditionalElement).toHaveClass('conditional-test')
   })
 
   it('sets attribute `data-checkbox-exclusive` when items are exclusive', async () => {
-    const { container } = await renderClient(
+    await renderClient(
       <Checkboxes id="example" name="example">
         <Checkboxes.Item value="text">Text message</Checkboxes.Item>
         <Checkboxes.Divider />
@@ -242,15 +243,15 @@ describe('Checkboxes', () => {
       { moduleName: 'nhsuk-checkboxes' }
     )
 
-    const inputEl1 = container.querySelector<HTMLInputElement>('#example-1')
-    const inputEl2 = container.querySelector<HTMLInputElement>('#example-2')
+    const inputEl1 = screen.getByRole<HTMLInputElement>('checkbox', { name: 'Text message' })
+    const inputEl2 = screen.getByRole<HTMLInputElement>('checkbox', { name: 'None of the above' })
 
-    expect(inputEl1?.dataset).not.toHaveProperty('checkboxExclusive')
-    expect(inputEl2?.dataset).toHaveProperty('checkboxExclusive', 'true')
+    expect(inputEl1.dataset).not.toHaveProperty('checkboxExclusive')
+    expect(inputEl2.dataset).toHaveProperty('checkboxExclusive', 'true')
   })
 
   it('sets attribute `data-checkbox-exclusive-group` when items have exclusive groups', async () => {
-    const { container } = await renderClient(
+    await renderClient(
       <Checkboxes id="example" name="example">
         <Checkboxes.Item value="text" exclusiveGroup="communication-preferences">
           Text message
@@ -263,12 +264,12 @@ describe('Checkboxes', () => {
       { moduleName: 'nhsuk-checkboxes' }
     )
 
-    const inputEl1 = container.querySelector<HTMLInputElement>('#example-1')
-    const inputEl2 = container.querySelector<HTMLInputElement>('#example-2')
+    const inputEl1 = screen.getByRole<HTMLInputElement>('checkbox', { name: 'Text message' })
+    const inputEl2 = screen.getByRole<HTMLInputElement>('checkbox', { name: 'None of the above' })
 
-    expect(inputEl1?.dataset).not.toHaveProperty('checkboxExclusive')
-    expect(inputEl1?.dataset).toHaveProperty('checkboxExclusiveGroup', 'communication-preferences')
-    expect(inputEl2?.dataset).toHaveProperty('checkboxExclusive', 'true')
-    expect(inputEl2?.dataset).toHaveProperty('checkboxExclusiveGroup', 'communication-preferences')
+    expect(inputEl1.dataset).not.toHaveProperty('checkboxExclusive')
+    expect(inputEl1.dataset).toHaveProperty('checkboxExclusiveGroup', 'communication-preferences')
+    expect(inputEl2.dataset).toHaveProperty('checkboxExclusive', 'true')
+    expect(inputEl2.dataset).toHaveProperty('checkboxExclusiveGroup', 'communication-preferences')
   })
 })

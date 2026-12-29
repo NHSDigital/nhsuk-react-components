@@ -29,7 +29,8 @@ describe('Table.Row', () => {
       setHeadings: jest.fn(),
       responsive: true
     }
-    const { container } = render(
+
+    render(
       <table>
         <TableContext.Provider value={contextValue}>
           <TableSectionContext.Provider value={TableSection.BODY}>
@@ -45,6 +46,7 @@ describe('Table.Row', () => {
       </table>
     )
 
+    const tableEl = screen.getByRole('table')
     const cellEls = screen.getAllByRole('cell')
 
     expect(cellEls).toHaveLength(3)
@@ -52,7 +54,7 @@ describe('Table.Row', () => {
     expect(cellEls[1]).toHaveTextContent('B 2')
     expect(cellEls[2]).toHaveTextContent('C description 3')
 
-    expect(container.querySelectorAll('.nhsuk-table-responsive__heading')).toHaveLength(3)
+    expect(tableEl.querySelectorAll('.nhsuk-table-responsive__heading')).toHaveLength(3)
   })
 
   it('renders row contents without headers in responsive mode if they are not cells', () => {
@@ -62,7 +64,8 @@ describe('Table.Row', () => {
       setHeadings: jest.fn(),
       responsive: true
     }
-    const { container } = render(
+
+    render(
       <table>
         <TableContext.Provider value={contextValue}>
           <TableSectionContext.Provider value={TableSection.BODY}>
@@ -78,6 +81,7 @@ describe('Table.Row', () => {
       </table>
     )
 
+    const tableEl = screen.getByRole('table')
     const cellEls = screen.getAllByRole('cell')
 
     expect(cellEls).toHaveLength(3)
@@ -85,7 +89,7 @@ describe('Table.Row', () => {
     expect(cellEls[1]).toHaveTextContent('2')
     expect(cellEls[2]).toHaveTextContent('3')
 
-    expect(container.querySelectorAll('.nhsuk-table-responsive__heading')).toHaveLength(0)
+    expect(tableEl.querySelectorAll('.nhsuk-table-responsive__heading')).toHaveLength(0)
   })
 
   it('renders row contents as headers in head section in responsive mode', () => {
@@ -96,6 +100,7 @@ describe('Table.Row', () => {
       setHeadings,
       responsive: true
     }
+
     render(
       <table>
         <TableContext.Provider value={contextValue}>
@@ -123,6 +128,7 @@ describe('Table.Row', () => {
       setHeadings,
       responsive: true
     }
+
     render(
       <table>
         <TableContext.Provider value={contextValue}>
@@ -149,7 +155,8 @@ describe('Table.Row', () => {
       setHeadings: jest.fn(),
       responsive: false
     }
-    const { container } = render(
+
+    render(
       <table>
         <TableContext.Provider value={contextValue}>
           <TableSectionContext.Provider value={TableSection.HEAD}>
@@ -165,6 +172,7 @@ describe('Table.Row', () => {
       </table>
     )
 
+    const tableEl = screen.getByRole('table')
     const cellEls = screen.getAllByRole('columnheader')
 
     expect(cellEls).toHaveLength(3)
@@ -172,6 +180,6 @@ describe('Table.Row', () => {
     expect(cellEls[1]).toHaveTextContent('2')
     expect(cellEls[2]).toHaveTextContent('3')
 
-    expect(container.querySelectorAll('.nhsuk-table-responsive__heading')).toHaveLength(0)
+    expect(tableEl.querySelectorAll('.nhsuk-table-responsive__heading')).toHaveLength(0)
   })
 })

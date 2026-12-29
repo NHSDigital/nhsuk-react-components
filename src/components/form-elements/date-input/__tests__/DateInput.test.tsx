@@ -133,7 +133,7 @@ describe('DateInput', () => {
       createRef<HTMLInputElement>()
     ]
 
-    const { container, modules } = await renderClient(
+    const { modules } = await renderClient(
       <DateInput
         legend="What is your date of birth?"
         legendProps={{ size: 'l' }}
@@ -150,7 +150,7 @@ describe('DateInput', () => {
 
     const [moduleEl] = modules
 
-    const groupEl = container.querySelectorAll('div')[0]
+    const groupEl = moduleEl.closest('.nhsuk-form-group')
     const inputEls = screen.getAllByRole('textbox')
 
     expect(groupRef.current).toBe(groupEl)

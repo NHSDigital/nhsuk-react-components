@@ -1,3 +1,4 @@
+import { screen } from '@testing-library/react'
 import { type ComponentProps, createRef } from 'react'
 
 import { renderClient, renderServer } from '#util/components'
@@ -88,7 +89,7 @@ describe('Header', () => {
   })
 
   it('sets white navigation className', async () => {
-    const { container } = await renderClient(
+    const { modules } = await renderClient(
       <Header>
         <Header.Navigation white>
           <Header.NavigationItem href="/">Home</Header.NavigationItem>
@@ -97,30 +98,33 @@ describe('Header', () => {
       { moduleName: 'nhsuk-header' }
     )
 
-    const headerNavigationEl = container.querySelector('.nhsuk-header__navigation')
+    const [headerEl] = modules
+    const headerNavigationEl = headerEl.querySelector('.nhsuk-header__navigation')
     expect(headerNavigationEl).toHaveClass('nhsuk-header__navigation--white')
   })
 
   describe('Header.Logo', () => {
     it('renders logo only', async () => {
-      const { container } = await renderClient(<Header />, {
+      const { modules } = await renderClient(<Header />, {
         moduleName: 'nhsuk-header'
       })
 
-      const linkEl = container.querySelector('.nhsuk-header__service a')
-      const logoEl = container.querySelector('.nhsuk-header__logo')
+      const [headerEl] = modules
+      const linkEl = headerEl.querySelector('.nhsuk-header__service a')
+      const logoEl = headerEl.querySelector('.nhsuk-header__logo')
 
       expect(linkEl).not.toBeInTheDocument()
       expect(logoEl).toHaveAccessibleName('NHS')
     })
 
     it('renders logo only (with link)', async () => {
-      const { container } = await renderClient(<Header logo={{ href: '/' }} />, {
+      const { modules } = await renderClient(<Header logo={{ href: '/' }} />, {
         moduleName: 'nhsuk-header'
       })
 
-      const linkEl = container.querySelector('.nhsuk-header__service a')
-      const logoEl = container.querySelector('.nhsuk-header__logo')
+      const [headerEl] = modules
+      const linkEl = headerEl.querySelector('.nhsuk-header__service a')
+      const logoEl = headerEl.querySelector('.nhsuk-header__logo')
 
       expect(linkEl).toHaveAttribute('href', '/')
       expect(linkEl).toHaveAccessibleName('NHS homepage')
@@ -128,15 +132,16 @@ describe('Header', () => {
     })
 
     it('renders logo and organisation name', async () => {
-      const { container } = await renderClient(
+      const { modules } = await renderClient(
         <Header organisation={{ name: 'Test organisation' }} />,
         { moduleName: 'nhsuk-header' }
       )
 
-      const linkEl = container.querySelector('.nhsuk-header__service a')
-      const logoEl = container.querySelector('.nhsuk-header__logo')
-      const organisationLogoEl = container.querySelector('.nhsuk-header__organisation-logo')
-      const organisationNameEl = container.querySelector('.nhsuk-header__organisation-name')
+      const [headerEl] = modules
+      const linkEl = headerEl.querySelector('.nhsuk-header__service a')
+      const logoEl = headerEl.querySelector('.nhsuk-header__logo')
+      const organisationLogoEl = headerEl.querySelector('.nhsuk-header__organisation-logo')
+      const organisationNameEl = headerEl.querySelector('.nhsuk-header__organisation-name')
 
       expect(linkEl).not.toBeInTheDocument()
       expect(logoEl).toHaveAccessibleName('NHS')
@@ -145,15 +150,16 @@ describe('Header', () => {
     })
 
     it('renders logo (with link) and organisation name', async () => {
-      const { container } = await renderClient(
+      const { modules } = await renderClient(
         <Header logo={{ href: '/' }} organisation={{ name: 'Test organisation' }} />,
         { moduleName: 'nhsuk-header' }
       )
 
-      const linkEl = container.querySelector('.nhsuk-header__service a')
-      const logoEl = container.querySelector('.nhsuk-header__logo')
-      const organisationLogoEl = container.querySelector('.nhsuk-header__organisation-logo')
-      const organisationNameEl = container.querySelector('.nhsuk-header__organisation-name')
+      const [headerEl] = modules
+      const linkEl = headerEl.querySelector('.nhsuk-header__service a')
+      const logoEl = headerEl.querySelector('.nhsuk-header__logo')
+      const organisationLogoEl = headerEl.querySelector('.nhsuk-header__organisation-logo')
+      const organisationNameEl = headerEl.querySelector('.nhsuk-header__organisation-name')
 
       expect(linkEl).toHaveAttribute('href', '/')
       expect(linkEl).toHaveAccessibleName('NHS Test organisation homepage')
@@ -163,15 +169,16 @@ describe('Header', () => {
     })
 
     it('renders logo (custom src) and organisation name', async () => {
-      const { container } = await renderClient(
+      const { modules } = await renderClient(
         <Header logo={{ src: 'custom.svg' }} organisation={{ name: 'Test organisation' }} />,
         { moduleName: 'nhsuk-header' }
       )
 
-      const linkEl = container.querySelector('.nhsuk-header__service a')
-      const logoEl = container.querySelector('.nhsuk-header__logo')
-      const organisationLogoEl = container.querySelector('.nhsuk-header__organisation-logo')
-      const organisationNameEl = container.querySelector('.nhsuk-header__organisation-name')
+      const [headerEl] = modules
+      const linkEl = headerEl.querySelector('.nhsuk-header__service a')
+      const logoEl = headerEl.querySelector('.nhsuk-header__logo')
+      const organisationLogoEl = headerEl.querySelector('.nhsuk-header__organisation-logo')
+      const organisationNameEl = headerEl.querySelector('.nhsuk-header__organisation-name')
 
       expect(linkEl).not.toBeInTheDocument()
       expect(logoEl).not.toBeInTheDocument()
@@ -180,7 +187,7 @@ describe('Header', () => {
     })
 
     it('renders logo (with link, custom src) and organisation name', async () => {
-      const { container } = await renderClient(
+      const { modules } = await renderClient(
         <Header
           logo={{ href: '/', src: 'custom.svg' }}
           organisation={{ name: 'Test organisation' }}
@@ -188,10 +195,11 @@ describe('Header', () => {
         { moduleName: 'nhsuk-header' }
       )
 
-      const linkEl = container.querySelector('.nhsuk-header__service a')
-      const logoEl = container.querySelector('.nhsuk-header__logo')
-      const organisationLogoEl = container.querySelector('.nhsuk-header__organisation-logo')
-      const organisationNameEl = container.querySelector('.nhsuk-header__organisation-name')
+      const [headerEl] = modules
+      const linkEl = headerEl.querySelector('.nhsuk-header__service a')
+      const logoEl = headerEl.querySelector('.nhsuk-header__logo')
+      const organisationLogoEl = headerEl.querySelector('.nhsuk-header__organisation-logo')
+      const organisationNameEl = headerEl.querySelector('.nhsuk-header__organisation-name')
 
       expect(linkEl).toHaveAttribute('href', '/')
       expect(linkEl).toHaveAccessibleName('NHS Test organisation homepage')
@@ -201,7 +209,7 @@ describe('Header', () => {
     })
 
     it('renders logo (with link) and organisation name (split, with descriptor)', async () => {
-      const { container } = await renderClient(
+      const { modules } = await renderClient(
         <Header
           logo={{ href: '/' }}
           organisation={{
@@ -213,10 +221,11 @@ describe('Header', () => {
         { moduleName: 'nhsuk-header' }
       )
 
-      const linkEl = container.querySelector('.nhsuk-header__service a')
-      const logoEl = container.querySelector('.nhsuk-header__logo')
-      const organisationLogoEl = container.querySelector('.nhsuk-header__organisation-logo')
-      const organisationNameEl = container.querySelector('.nhsuk-header__organisation-name')
+      const [headerEl] = modules
+      const linkEl = headerEl.querySelector('.nhsuk-header__service a')
+      const logoEl = headerEl.querySelector('.nhsuk-header__logo')
+      const organisationLogoEl = headerEl.querySelector('.nhsuk-header__organisation-logo')
+      const organisationNameEl = headerEl.querySelector('.nhsuk-header__organisation-name')
 
       expect(linkEl).toHaveAttribute('href', '/')
       expect(linkEl).toHaveAccessibleName('NHS Anytown Anyplace Anywhere homepage')
@@ -249,7 +258,7 @@ describe('Header', () => {
       const ref1 = createRef<HTMLButtonElement>()
       const ref2 = createRef<HTMLAnchorElement>()
 
-      const { container } = await renderClient(
+      await renderClient(
         <Header>
           <Header.Account>
             <Header.AccountItem href="#" icon={true} ref={ref1}>
@@ -263,8 +272,8 @@ describe('Header', () => {
         { moduleName: 'nhsuk-header' }
       )
 
-      const accountItemEl1 = container.querySelector('a')
-      const accountItemEl2 = container.querySelector('button')
+      const accountItemEl1 = screen.getByRole('link', { name: /florence.nightingale@nhs.net/ })
+      const accountItemEl2 = screen.getByRole('button', { name: 'Log out' })
 
       expect(ref1.current).toBe(accountItemEl1)
       expect(ref1.current).toHaveClass('nhsuk-header__account-link')
@@ -286,7 +295,7 @@ describe('Header', () => {
         return <button {...props} data-custom-button="true" />
       }
 
-      const { container } = await renderClient(
+      await renderClient(
         <Header>
           <Header.Account>
             <Header.AccountItem asElement={CustomLink} href="#" icon={true}>
@@ -303,14 +312,14 @@ describe('Header', () => {
         { moduleName: 'nhsuk-header' }
       )
 
-      const accountItemEl1 = container.querySelector('a')
-      const accountItemEl2 = container.querySelector('button')
+      const accountItemEl1 = screen.getByRole('link', { name: /florence.nightingale@nhs.net/ })
+      const accountItemEl2 = screen.getByRole('button', { name: 'Log out' })
 
       expect(accountItemEl1).toHaveTextContent('florence.nightingale@nhs.net')
-      expect(accountItemEl1?.dataset).toHaveProperty('customLink', 'true')
+      expect(accountItemEl1.dataset).toHaveProperty('customLink', 'true')
 
       expect(accountItemEl2).toHaveTextContent('Log out')
-      expect(accountItemEl2?.dataset).toHaveProperty('customButton', 'true')
+      expect(accountItemEl2.dataset).toHaveProperty('customButton', 'true')
     })
   })
 })

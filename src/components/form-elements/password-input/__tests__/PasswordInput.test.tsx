@@ -1,3 +1,4 @@
+import { screen } from '@testing-library/react'
 import { createRef } from 'react'
 
 import { renderClient, renderServer } from '#util/components'
@@ -41,18 +42,18 @@ describe('PasswordInput', () => {
     const fieldRef = createRef<HTMLInputElement>()
     const buttonRef = createRef<HTMLButtonElement>()
 
-    const { container } = await renderClient(
+    const { modules } = await renderClient(
       <PasswordInput
         formGroupProps={{ ref: groupRef }}
         buttonProps={{ ref: buttonRef }}
         ref={fieldRef}
       />,
-      { className: 'nhsuk-password-input' }
+      { moduleName: 'nhsuk-password-input' }
     )
 
-    const groupEl = container.querySelector('div')
-    const inputEl = container.querySelector('input')
-    const buttonEl = container.querySelector('button')
+    const [groupEl] = modules
+    const inputEl = groupEl.querySelector('input')
+    const buttonEl = screen.getByRole('button')
 
     expect(groupRef.current).toBe(groupEl)
     expect(groupRef.current).toHaveClass('nhsuk-form-group')

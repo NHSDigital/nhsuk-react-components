@@ -1,3 +1,4 @@
+import { screen } from '@testing-library/react'
 import { createRef } from 'react'
 
 import { renderClient, renderServer } from '#util/components'
@@ -182,11 +183,11 @@ describe('Table', () => {
   it('forwards refs', async () => {
     const ref = createRef<HTMLTableElement>()
 
-    const { container } = await renderClient(<Table ref={ref} />, {
+    await renderClient(<Table ref={ref} />, {
       className: 'nhsuk-table'
     })
 
-    const tableEl = container.querySelector('table')
+    const tableEl = screen.getByRole('table')
 
     expect(ref.current).toBe(tableEl)
     expect(ref.current).toHaveClass('nhsuk-table')

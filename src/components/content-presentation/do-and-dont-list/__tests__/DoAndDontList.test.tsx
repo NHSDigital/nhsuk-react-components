@@ -128,15 +128,18 @@ describe('DoAndDontList', () => {
     })
 
     describe('list type "do"', () => {
-      it('inherits type from context', () => {
-        const { container } = render(
+      it('inherits type from context', async () => {
+        const { modules } = await renderClient(
           <DoAndDontList listType="do">
             <DoAndDontList.Item>Do</DoAndDontList.Item>
-          </DoAndDontList>
+          </DoAndDontList>,
+          { className: 'nhsuk-do-dont-list' }
         )
 
-        expect(container.querySelector('.nhsuk-icon--tick')).toBeTruthy()
-        expect(container.querySelector('.nhsuk-icon--cross')).toBeFalsy()
+        const [listEl] = modules
+
+        expect(listEl.querySelector('.nhsuk-icon--tick')).toBeInTheDocument()
+        expect(listEl.querySelector('.nhsuk-icon--cross')).not.toBeInTheDocument()
       })
 
       it('items render custom prefix text', () => {
@@ -166,15 +169,18 @@ describe('DoAndDontList', () => {
     })
 
     describe('list type "dont"', () => {
-      it('inherits type from context', () => {
-        const { container } = render(
+      it('inherits type from context', async () => {
+        const { modules } = await renderClient(
           <DoAndDontList listType="dont">
             <DoAndDontList.Item>Don&apos;t</DoAndDontList.Item>
-          </DoAndDontList>
+          </DoAndDontList>,
+          { className: 'nhsuk-do-dont-list' }
         )
 
-        expect(container.querySelector('.nhsuk-icon--tick')).toBeFalsy()
-        expect(container.querySelector('.nhsuk-icon--cross')).toBeTruthy()
+        const [listEl] = modules
+
+        expect(listEl.querySelector('.nhsuk-icon--tick')).not.toBeInTheDocument()
+        expect(listEl.querySelector('.nhsuk-icon--cross')).toBeInTheDocument()
       })
 
       it("item includes 'do not' by default", () => {

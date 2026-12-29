@@ -204,12 +204,15 @@ describe('TextInput', () => {
       prefix: undefined,
       suffix: undefined
     }
-  ])('renders no prefix when provided $prefix and $suffix', ({ prefix, suffix }) => {
-    const { container } = render(<TextInput prefix={prefix} suffix={suffix} />)
+  ])('renders no prefix when provided $prefix and $suffix', async ({ prefix, suffix }) => {
+    const { modules } = await renderClient(<TextInput prefix={prefix} suffix={suffix} />, {
+      className: 'nhsuk-form-group'
+    })
 
-    const prefixEl = container.querySelector('.nhsuk-input-wrapper__prefix')
+    const [groupEl] = modules
+    const prefixEl = groupEl.querySelector('.nhsuk-input-wrapper__prefix')
 
-    expect(prefixEl).toBeNull()
+    expect(prefixEl).not.toBeInTheDocument()
   })
 
   it.each<{ prefix?: string; suffix?: string }>([
@@ -221,23 +224,29 @@ describe('TextInput', () => {
       prefix: undefined,
       suffix: undefined
     }
-  ])('renders no suffix when provided $prefix and $suffix', ({ prefix, suffix }) => {
-    const { container } = render(<TextInput prefix={prefix} suffix={suffix} />)
+  ])('renders no suffix when provided $prefix and $suffix', async ({ prefix, suffix }) => {
+    const { modules } = await renderClient(<TextInput prefix={prefix} suffix={suffix} />, {
+      className: 'nhsuk-form-group'
+    })
 
-    const suffixEl = container.querySelector('.nhsuk-input-wrapper__suffix')
+    const [groupEl] = modules
+    const suffixEl = groupEl.querySelector('.nhsuk-input-wrapper__suffix')
 
-    expect(suffixEl).toBeNull()
+    expect(suffixEl).not.toBeInTheDocument()
   })
 
-  it('renders no wrapper when prefix and suffix are not provided', () => {
-    const { container } = render(<TextInput />)
+  it('renders no wrapper when prefix and suffix are not provided', async () => {
+    const { modules } = await renderClient(<TextInput />, {
+      className: 'nhsuk-form-group'
+    })
 
-    const wrapperEl = container.querySelector('.nhsuk-input-wrapper')
-    const prefixEl = container.querySelector('.nhsuk-input-wrapper__prefix')
-    const suffixEl = container.querySelector('.nhsuk-input-wrapper__suffix')
+    const [groupEl] = modules
+    const wrapperEl = groupEl.querySelector('.nhsuk-input-wrapper')
+    const prefixEl = groupEl.querySelector('.nhsuk-input-wrapper__prefix')
+    const suffixEl = groupEl.querySelector('.nhsuk-input-wrapper__suffix')
 
-    expect(wrapperEl).toBeNull()
-    expect(prefixEl).toBeNull()
-    expect(suffixEl).toBeNull()
+    expect(wrapperEl).not.toBeInTheDocument()
+    expect(prefixEl).not.toBeInTheDocument()
+    expect(suffixEl).not.toBeInTheDocument()
   })
 })

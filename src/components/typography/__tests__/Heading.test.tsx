@@ -41,7 +41,7 @@ describe('Heading', () => {
   })
 
   it('renders with visually hidden HTML', () => {
-    const { container } = render(
+    render(
       <Heading
         visuallyHiddenText={
           <>
@@ -51,7 +51,7 @@ describe('Heading', () => {
       />
     )
 
-    const visuallyHiddenEl = container.querySelector('.nhsuk-u-visually-hidden')
+    const visuallyHiddenEl = screen.getByRole('heading').querySelector('.nhsuk-u-visually-hidden')
 
     expect(visuallyHiddenEl).toHaveTextContent('Custom with HTML:')
     expect(visuallyHiddenEl).toContainHTML('Custom <em>with HTML</em>:')
