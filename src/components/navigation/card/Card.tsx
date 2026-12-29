@@ -1,5 +1,5 @@
 import classNames from 'classnames'
-import { Children, type ComponentPropsWithoutRef, forwardRef } from 'react'
+import { Children, type ComponentPropsWithoutRef, type ReactNode, forwardRef } from 'react'
 
 import { ChevronRightCircleIcon } from '#components/content-presentation/icons/individual/index.js'
 import { type CareCardType, childIsOfComponentType } from '#util/types/index.js'
@@ -54,7 +54,7 @@ const CardComponent = forwardRef<HTMLDivElement, CardProps>((props, forwardedRef
     (child) =>
       child !== imageItem &&
       child !== headingItem &&
-      !actionItems.some((action) => action === child)
+      !(actionItems as readonly ReactNode[]).includes(child)
   )
 
   // Determine actions item

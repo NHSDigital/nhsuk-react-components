@@ -1,4 +1,4 @@
-import { Children, type FC, type ReactElement } from 'react'
+import { Children, type FC, type ReactElement, type ReactNode } from 'react'
 
 import { childIsOfComponentType } from '#util/types/index.js'
 
@@ -26,7 +26,7 @@ export const FooterMeta: FC<FooterMetaProps> = ({
 
   // Only meta content items remain
   const metaContentItems = items.filter(
-    (child) => child !== metaCopyright && !metaListItems.some((listItem) => listItem === child)
+    (child) => child !== metaCopyright && !(metaListItems as readonly ReactNode[]).includes(child)
   )
 
   return (

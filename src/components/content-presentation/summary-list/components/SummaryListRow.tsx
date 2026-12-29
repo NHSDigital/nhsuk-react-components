@@ -1,5 +1,5 @@
 import classNames from 'classnames'
-import { Children, type ComponentPropsWithoutRef, type FC } from 'react'
+import { Children, type ComponentPropsWithoutRef, type FC, type ReactNode } from 'react'
 
 import { childIsOfComponentType } from '#util/types/index.js'
 
@@ -21,7 +21,9 @@ export const SummaryListRow: FC<SummaryListRowProps> = ({
   const actionItems = items.filter((child) => childIsOfComponentType(child, SummaryListAction))
 
   // Only row content items remain
-  const contentItems = items.filter((child) => !childIsOfComponentType(child, SummaryListAction))
+  const contentItems = items.filter(
+    (child) => !(actionItems as readonly ReactNode[]).includes(child)
+  )
 
   // Determine actions item
   const actionsItem = (
