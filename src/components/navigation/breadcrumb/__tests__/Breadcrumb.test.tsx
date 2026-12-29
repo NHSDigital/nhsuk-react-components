@@ -67,7 +67,7 @@ describe('Breadcrumb', () => {
   })
 
   it.each<string | undefined>([undefined, 'Test label'])(
-    'Renders as expected when aria label is specified as %s',
+    'renders as expected when aria label is specified as %s',
     (ariaLabel) => {
       const { container } = render(<Breadcrumb aria-label={ariaLabel}></Breadcrumb>)
 

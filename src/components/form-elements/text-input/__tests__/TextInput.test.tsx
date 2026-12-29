@@ -103,7 +103,7 @@ describe('TextInput', () => {
   })
 
   it.each<InputWidth | undefined>([undefined, '5', '10'])(
-    'Sets the provided input width if specified with %s',
+    'sets the provided input width if specified with %s',
     (width) => {
       const { container } = render(<TextInput width={width} />)
 
@@ -117,7 +117,7 @@ describe('TextInput', () => {
     }
   )
 
-  it('Sets the error class when error message is provided', async () => {
+  it('sets the error class when error message is provided', async () => {
     const { modules } = await renderClient(
       <>
         <TextInput error={undefined} />
@@ -132,7 +132,7 @@ describe('TextInput', () => {
     expect(inputEl2).toHaveClass('nhsuk-input--error')
   })
 
-  it('Sets the provided input width if specified', () => {
+  it('sets the provided input width if specified', () => {
     const { container } = render(<TextInput width="5" />)
 
     expect(container.querySelector('.nhsuk-input')).toHaveClass('nhsuk-input--width-5')

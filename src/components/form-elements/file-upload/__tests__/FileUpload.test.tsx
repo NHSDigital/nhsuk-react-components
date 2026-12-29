@@ -116,7 +116,7 @@ describe('FileUpload', () => {
     expect(mock).toHaveBeenCalledTimes(1)
   })
 
-  it('Sets the error class when error message is provided', async () => {
+  it('sets the error class when error message is provided', async () => {
     const { modules } = await renderClient(
       <>
         <FileUpload

@@ -63,7 +63,7 @@ describe('Hero', () => {
     expect(container.querySelector('.nhsuk-hero__wrapper')).toBeFalsy()
   })
 
-  it('HeroContent renders null with no children', () => {
+  it('renders null HeroContent with no children', () => {
     const { container } = render(<Hero />)
 
     expect(container.querySelector('.nhsuk-width-container')).toBeFalsy()
