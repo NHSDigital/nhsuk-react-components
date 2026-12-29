@@ -1,9 +1,9 @@
-import { create } from 'storybook/theming/create';
+import { create } from 'storybook/theming/create'
 
-import packageJson from '../package.json' with { type: 'json' };
+import packageJson from '../package.json' with { type: 'json' }
 
 export default create({
   base: 'light',
   brandTitle: `NHS.UK React components (v${packageJson.version})`,
-  brandUrl: 'https://github.com/NHSDigital/nhsuk-react-components',
-});
+  brandUrl: 'https://github.com/NHSDigital/nhsuk-react-components'
+})

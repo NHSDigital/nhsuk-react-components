@@ -1,29 +1,29 @@
-import { render } from '@testing-library/react';
-import { type ComponentProps, createRef } from 'react';
+import { render, screen } from '@testing-library/react'
+import { type ComponentProps, createRef } from 'react'
 
-import { ActionLink } from '..';
+import { ActionLink } from '..'
 
 describe('ActionLink', () => {
   it('matches snapshot', () => {
-    const { container } = render(<ActionLink href="/test">Test</ActionLink>);
+    const { container } = render(<ActionLink href="/test">Test</ActionLink>)
 
-    expect(container).toMatchSnapshot('ActionLink');
-  });
+    expect(container).toMatchSnapshot('ActionLink')
+  })
 
   it('forwards refs', () => {
-    const ref = createRef<HTMLAnchorElement>();
+    const ref = createRef<HTMLAnchorElement>()
 
-    const { container } = render(
+    render(
       <ActionLink href="/test" ref={ref}>
         Test
-      </ActionLink>,
-    );
+      </ActionLink>
+    )
 
-    const actionLinkEl = container.querySelector('a');
+    const actionLinkEl = screen.getByRole('link', { name: 'Test' })
 
-    expect(ref.current).toBe(actionLinkEl);
-    expect(ref.current).toHaveClass('nhsuk-action-link');
-  });
+    expect(ref.current).toBe(actionLinkEl)
+    expect(ref.current).toHaveClass('nhsuk-action-link')
+  })
 
   it('renders as custom element', () => {
     function CustomLink({ children, href, ...rest }: ComponentProps<'a'>) {
@@ -31,17 +31,17 @@ describe('ActionLink', () => {
         <a href={href} {...rest} data-custom-link="true">
           {children}
         </a>
-      );
+      )
     }
 
-    const { container } = render(
+    render(
       <ActionLink href="/test" asElement={CustomLink}>
         Test
-      </ActionLink>,
-    );
+      </ActionLink>
+    )
 
-    const actionLinkEl = container.querySelector('a');
+    const actionLinkEl = screen.getByRole('link', { name: 'Test' })
 
-    expect(actionLinkEl?.dataset).toHaveProperty('customLink', 'true');
-  });
-});
+    expect(actionLinkEl).toHaveAttribute('data-custom-link', 'true')
+  })
+})

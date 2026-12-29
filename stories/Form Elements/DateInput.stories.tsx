@@ -1,8 +1,8 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
 
-import { DateInput, type DateInputValue } from '#components/form-elements/date-input/index.js';
+import { DateInput, type DateInputValue } from '#components/form-elements/date-input/index.js'
 
 const meta: Meta<typeof DateInput> = {
   title: 'Form Elements/Date input',
@@ -16,38 +16,38 @@ const meta: Meta<typeof DateInput> = {
           manual](https://service-manual.nhs.uk/design-system/components/date-input) for guidance,
           examples and options.
         </Markdown>
-      ),
-    },
+      )
+    }
   },
   args: {
     legend: 'What is your date of birth?',
-    legendProps: { isPageHeading: true, size: 'l' },
-  },
-};
+    legendProps: { isPageHeading: true, size: 'l' }
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof DateInput>;
+export default meta
+type Story = StoryObj<typeof DateInput>
 
 export const Default: Story = {
   name: 'Date input default',
   args: {
-    hint: 'For example, 15 3 1984',
+    hint: 'For example, 15 3 1984'
   },
-  render: (args) => <DateInput {...args} />,
-};
+  render: (args) => <DateInput {...args} />
+}
 
 export const WithError: Story = {
   name: 'Date input with error message only',
   args: {
-    error: 'Enter your date of birth',
+    error: 'Enter your date of birth'
   },
-  render: (args) => <DateInput {...args} />,
-};
+  render: (args) => <DateInput {...args} />
+}
 
 export const WithErrorDay: Story = {
   name: 'Date input with error on day input',
   args: {
-    error: 'Date of birth must include a day',
+    error: 'Date of birth must include a day'
   },
   render: (args) => (
     <DateInput {...args}>
@@ -55,13 +55,13 @@ export const WithErrorDay: Story = {
       <DateInput.Month defaultValue="3" error={false} />
       <DateInput.Year defaultValue="1984" error={false} />
     </DateInput>
-  ),
-};
+  )
+}
 
 export const WithErrorMonth: Story = {
   name: 'Date input with error on month input',
   args: {
-    error: 'Date of birth must include a month',
+    error: 'Date of birth must include a month'
   },
   render: (args) => (
     <DateInput {...args}>
@@ -69,13 +69,13 @@ export const WithErrorMonth: Story = {
       <DateInput.Month />
       <DateInput.Year defaultValue="1984" error={false} />
     </DateInput>
-  ),
-};
+  )
+}
 
 export const WithErrorYear: Story = {
   name: 'Date input with error on year input',
   args: {
-    error: 'Date of birth must include a year',
+    error: 'Date of birth must include a year'
   },
   render: (args) => (
     <DateInput {...args}>
@@ -83,17 +83,17 @@ export const WithErrorYear: Story = {
       <DateInput.Month defaultValue="3" error={false} />
       <DateInput.Year />
     </DateInput>
-  ),
-};
+  )
+}
 
 export const WithErrorAndHint: Story = {
   name: 'Date input with error message and hint',
   args: {
     hint: 'For example, 15 3 1984',
-    error: 'Enter your date of birth',
+    error: 'Enter your date of birth'
   },
-  render: (args) => <DateInput {...args} />,
-};
+  render: (args) => <DateInput {...args} />
+}
 
 export const WithValue: Story = {
   name: 'Date input with value',
@@ -101,10 +101,10 @@ export const WithValue: Story = {
     defaultValue: {
       day: '20',
       month: '09',
-      year: '1996',
-    },
-  },
-};
+      year: '1996'
+    }
+  }
+}
 
 export const WithValues: Story = {
   name: 'Date input with values',
@@ -112,8 +112,8 @@ export const WithValues: Story = {
     defaultValue: {
       day: '20',
       month: '09',
-      year: '1996',
-    },
+      year: '1996'
+    }
   },
   render: ({ defaultValue, ...args }) => (
     <DateInput {...args}>
@@ -121,38 +121,38 @@ export const WithValues: Story = {
       <DateInput.Month defaultValue={defaultValue?.month} />
       <DateInput.Year defaultValue={defaultValue?.year} />
     </DateInput>
-  ),
-};
+  )
+}
 
 export const WithValueControlled: Story = {
   name: 'Date input with value, controlled',
   parameters: {
     chromatic: {
-      disableSnapshot: true,
-    },
+      disableSnapshot: true
+    }
   },
   args: {
     value: {
       day: '20',
       month: '09',
-      year: '1996',
-    },
-  },
-};
+      year: '1996'
+    }
+  }
+}
 
 export const WithValuesControlled: Story = {
   name: 'Date input with values, controlled',
   parameters: {
     chromatic: {
-      disableSnapshot: true,
-    },
+      disableSnapshot: true
+    }
   },
   args: {
     value: {
       day: '20',
       month: '09',
-      year: '1996',
-    },
+      year: '1996'
+    }
   },
   render: ({ value, ...args }) => {
     return (
@@ -161,34 +161,34 @@ export const WithValuesControlled: Story = {
         <DateInput.Month value={value?.month} />
         <DateInput.Year value={value?.year} />
       </DateInput>
-    );
-  },
-};
+    )
+  }
+}
 
 export const WithValueStateControlled: Story = {
   name: 'Date input with value state, controlled',
   parameters: {
     chromatic: {
-      disableSnapshot: true,
-    },
+      disableSnapshot: true
+    }
   },
   render: function WithValueStateControlledRender(args) {
     const [value, setValue] = useState<Partial<DateInputValue> | undefined>({
       day: '20',
       month: '09',
-      year: '1996',
-    });
+      year: '1996'
+    })
 
-    return <DateInput value={value} onChange={(e) => setValue(e.currentTarget.value)} {...args} />;
-  },
-};
+    return <DateInput value={value} onChange={(e) => setValue(e.currentTarget.value)} {...args} />
+  }
+}
 
 export const OnChangeHandler: Story = {
   name: 'Date input change handler',
   parameters: {
     chromatic: {
-      disableSnapshot: true,
-    },
+      disableSnapshot: true
+    }
   },
   render: (args) => (
     <>
@@ -201,5 +201,5 @@ export const OnChangeHandler: Story = {
 
       <DateInput onChange={(e) => console.log(e.target.value)} {...args} />
     </>
-  ),
-};
+  )
+}

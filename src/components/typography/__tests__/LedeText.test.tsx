@@ -1,18 +1,20 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react'
 
-import { LedeText } from '..';
+import { LedeText } from '..'
 
 describe('LedeText', () => {
   it('matches snapshot', () => {
-    const { container } = render(<LedeText>Text</LedeText>);
+    const { container } = render(<LedeText>Text</LedeText>)
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('renders children', () => {
-    const { container } = render(<LedeText>Text</LedeText>);
+    const { container } = render(<LedeText>Text</LedeText>)
 
-    expect(container.textContent).toBe('Text');
-    expect(container.querySelector('.nhsuk-lede-text')).toBeTruthy();
-  });
-});
+    const ledeTextEl = screen.getByText('Text')
+
+    expect(container).toHaveTextContent(/^Text$/)
+    expect(ledeTextEl).toHaveClass('nhsuk-lede-text')
+  })
+})

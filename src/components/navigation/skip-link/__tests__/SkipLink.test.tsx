@@ -1,10 +1,10 @@
-import { waitFor } from '@testing-library/react';
-import { createRef } from 'react';
+import { screen, waitFor } from '@testing-library/react'
+import { createRef } from 'react'
 
-import { Container } from '#components/layout';
-import { renderClient, renderServer } from '#util/components';
+import { Container } from '#components/layout'
+import { renderClient, renderServer } from '#util/components'
 
-import { SkipLink } from '..';
+import { SkipLink } from '..'
 
 describe('SkipLink', () => {
   it('matches snapshot', async () => {
@@ -15,36 +15,36 @@ describe('SkipLink', () => {
           <main className="nhsuk-main-wrapper" id="maincontent" />
         </Container>
       </>,
-      { moduleName: 'nhsuk-skip-link' },
-    );
+      { moduleName: 'nhsuk-skip-link' }
+    )
 
-    expect(container).toMatchSnapshot('SkipLink');
-  });
+    expect(container).toMatchSnapshot('SkipLink')
+  })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <>
         <SkipLink />
         <Container>
           <main className="nhsuk-main-wrapper" id="maincontent" />
         </Container>
       </>,
-      { moduleName: 'nhsuk-skip-link' },
-    );
+      { moduleName: 'nhsuk-skip-link' }
+    )
 
-    expect(container).toMatchSnapshot('server');
+    expect(container).toMatchSnapshot('server')
 
     await renderClient(element, {
       moduleName: 'nhsuk-skip-link',
       hydrate: true,
-      container,
-    });
+      container
+    })
 
-    expect(container).toMatchSnapshot('client');
-  });
+    expect(container).toMatchSnapshot('client')
+  })
 
   it('forwards refs', async () => {
-    const ref = createRef<HTMLAnchorElement>();
+    const ref = createRef<HTMLAnchorElement>()
 
     const { modules } = await renderClient(
       <>
@@ -53,14 +53,14 @@ describe('SkipLink', () => {
           <main className="nhsuk-main-wrapper" id="maincontent" />
         </Container>
       </>,
-      { moduleName: 'nhsuk-skip-link' },
-    );
+      { moduleName: 'nhsuk-skip-link' }
+    )
 
-    const [skipLinkEl] = modules;
+    const [skipLinkEl] = modules
 
-    expect(ref.current).toBe(skipLinkEl);
-    expect(ref.current).toHaveClass('nhsuk-skip-link');
-  });
+    expect(ref.current).toBe(skipLinkEl)
+    expect(ref.current).toHaveClass('nhsuk-skip-link')
+  })
 
   it('sets the href to #maincontent by default', async () => {
     const { modules } = await renderClient(
@@ -70,31 +70,31 @@ describe('SkipLink', () => {
           <main className="nhsuk-main-wrapper" id="maincontent" />
         </Container>
       </>,
-      { moduleName: 'nhsuk-skip-link' },
-    );
+      { moduleName: 'nhsuk-skip-link' }
+    )
 
-    const [skipLinkEl] = modules;
+    const [skipLinkEl] = modules
 
-    expect(skipLinkEl).toHaveAttribute('href', '#maincontent');
-    expect(skipLinkEl).toHaveClass('nhsuk-skip-link');
-  });
+    expect(skipLinkEl).toHaveAttribute('href', '#maincontent')
+    expect(skipLinkEl).toHaveClass('nhsuk-skip-link')
+  })
 
   it('focuses the main content when clicked', async () => {
-    const { container, modules } = await renderClient(
+    const { modules } = await renderClient(
       <>
         <SkipLink />
         <Container>
           <main className="nhsuk-main-wrapper" id="maincontent" />
         </Container>
       </>,
-      { moduleName: 'nhsuk-skip-link' },
-    );
+      { moduleName: 'nhsuk-skip-link' }
+    )
 
-    const [skipLinkEl] = modules;
+    const [skipLinkEl] = modules
 
-    skipLinkEl.click();
+    skipLinkEl.click()
 
-    const mainEl = container.querySelector('main');
-    await waitFor(() => expect(document.activeElement).toBe(mainEl));
-  });
-});
+    const mainEl = screen.getByRole('main')
+    await waitFor(() => expect(mainEl).toHaveFocus())
+  })
+})

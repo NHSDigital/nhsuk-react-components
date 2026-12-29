@@ -1,1 +1,1 @@
-export * from './CharacterCount.js';
+export * from './CharacterCount.js'

@@ -1,1 +1,1 @@
-export * from './Details.js';
+export * from './Details.js'

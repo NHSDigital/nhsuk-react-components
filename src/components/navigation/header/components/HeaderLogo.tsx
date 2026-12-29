@@ -1,21 +1,21 @@
-import { type FC } from 'react';
+import { type FC } from 'react'
 
 export interface HeaderLogoProps {
   logo?: {
-    'href'?: string;
-    'src'?: string;
-    'alt'?: string;
-    'aria-label'?: string;
-  };
+    'href'?: string
+    'src'?: string
+    'alt'?: string
+    'aria-label'?: string
+  }
   organisation?: {
-    name?: string;
-    split?: string;
-    descriptor?: string;
-  };
+    name?: string
+    split?: string
+    descriptor?: string
+  }
 }
 
 export const HeaderLogo: FC<HeaderLogoProps> = ({ logo = {}, organisation }) => {
-  const { alt = 'NHS' } = logo;
+  const { alt = 'NHS' } = logo
 
   return (
     <>
@@ -55,7 +55,7 @@ export const HeaderLogo: FC<HeaderLogoProps> = ({ logo = {}, organisation }) => 
         </>
       ) : null}
     </>
-  );
-};
+  )
+}
 
-HeaderLogo.displayName = 'Header.Logo';
+HeaderLogo.displayName = 'Header.Logo'

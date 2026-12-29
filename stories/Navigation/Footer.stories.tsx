@@ -1,8 +1,8 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { Footer } from '#components/navigation/footer/index.js';
-import { BodyText } from '#components/typography/BodyText.js';
+import { Footer } from '#components/navigation/footer/index.js'
+import { BodyText } from '#components/typography/BodyText.js'
 
 const meta: Meta<typeof Footer> = {
   title: 'Navigation/Footer',
@@ -16,15 +16,15 @@ const meta: Meta<typeof Footer> = {
           manual](https://service-manual.nhs.uk/design-system/components/footer) for guidance,
           examples and options.
         </Markdown>
-      ),
+      )
     },
     layout: 'fullscreen',
-    width: false,
-  },
-};
+    width: false
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof Footer>;
+export default meta
+type Story = StoryObj<typeof Footer>
 
 export const Default: Story = {
   name: 'Footer default',
@@ -38,13 +38,13 @@ export const Default: Story = {
         <Footer.ListItem href="#">Terms and conditions</Footer.ListItem>
       </Footer.Meta>
     </Footer>
-  ),
-};
+  )
+}
 
 export const WithCopyrightTextOnly: Story = {
   name: 'Footer with copyright text only',
-  render: (args) => <Footer {...args}></Footer>,
-};
+  render: (args) => <Footer {...args}></Footer>
+}
 
 export const WithCopyrightTextCustom: Story = {
   name: 'Footer with custom copyright text',
@@ -54,8 +54,8 @@ export const WithCopyrightTextCustom: Story = {
         <Footer.Copyright>© East London NHS Foundation Trust</Footer.Copyright>
       </Footer.Meta>
     </Footer>
-  ),
-};
+  )
+}
 
 export const WithMetaAndNavigation: Story = {
   name: 'Footer with meta and navigation',
@@ -104,13 +104,13 @@ export const WithMetaAndNavigation: Story = {
         <Footer.Copyright>© Crown copyright</Footer.Copyright>
       </Footer.Meta>
     </Footer>
-  ),
-};
+  )
+}
 
 export const WithMetaLinksOnly: Story = {
   name: 'Footer with meta (links only)',
-  render: Default.render,
-};
+  render: Default.render
+}
 
 export const WithMetaLinksAndHTML: Story = {
   name: 'Footer with meta (links and custom HTML)',
@@ -129,8 +129,8 @@ export const WithMetaLinksAndHTML: Story = {
         <Footer.Copyright>© Custom copyright</Footer.Copyright>
       </Footer.Meta>
     </Footer>
-  ),
-};
+  )
+}
 
 export const WithMultipleNavigationGroups: Story = {
   name: 'Footer with multiple navigation groups',
@@ -169,8 +169,8 @@ export const WithMultipleNavigationGroups: Story = {
         <Footer.ListItem href="#">Cookies</Footer.ListItem>
       </Footer.List>
     </Footer>
-  ),
-};
+  )
+}
 
 export const WithMultipleNavigationGroupsCustomHTML: Story = {
   name: 'Footer with multiple navigation groups and custom HTML',
@@ -208,8 +208,8 @@ export const WithMultipleNavigationGroupsCustomHTML: Story = {
         <Footer.Copyright>© 2025 – Manchester University NHS Foundation Trust</Footer.Copyright>
       </Footer.Meta>
     </Footer>
-  ),
-};
+  )
+}
 
 export const WithMultipleTitledNavigationGroups: Story = {
   name: 'Footer with multiple titled navigation groups',
@@ -237,8 +237,8 @@ export const WithMultipleTitledNavigationGroups: Story = {
         <Footer.ListItem href="#">YouTube</Footer.ListItem>
       </Footer.List>
     </Footer>
-  ),
-};
+  )
+}
 
 export const WithSingleNavigationGroup: Story = {
   name: 'Footer with single navigation group',
@@ -252,5 +252,5 @@ export const WithSingleNavigationGroup: Story = {
         <Footer.ListItem href="#">Terms and conditions</Footer.ListItem>
       </Footer.List>
     </Footer>
-  ),
-};
+  )
+}

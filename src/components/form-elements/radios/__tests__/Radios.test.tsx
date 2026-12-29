@@ -1,8 +1,9 @@
-import { createRef } from 'react';
+import { screen } from '@testing-library/react'
+import { createRef } from 'react'
 
-import { renderClient, renderServer } from '#util/components';
+import { renderClient, renderServer } from '#util/components'
 
-import { Radios } from '..';
+import { Radios } from '..'
 
 describe('Radios', () => {
   it('matches snapshot', async () => {
@@ -21,11 +22,11 @@ describe('Radios', () => {
           No
         </Radios.Item>
       </Radios>,
-      { moduleName: 'nhsuk-radios' },
-    );
+      { moduleName: 'nhsuk-radios' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with HTML in props', async () => {
     const { container } = await renderClient(
@@ -37,7 +38,7 @@ describe('Radios', () => {
         }
         legendProps={{
           isPageHeading: true,
-          size: 'l',
+          size: 'l'
         }}
         hint={
           <>
@@ -59,14 +60,14 @@ describe('Radios', () => {
           No
         </Radios.Item>
       </Radios>,
-      { moduleName: 'nhsuk-radios' },
-    );
+      { moduleName: 'nhsuk-radios' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <Radios
         legend="Have you changed your name?"
         legendProps={{ size: 'l' }}
@@ -81,73 +82,73 @@ describe('Radios', () => {
           No
         </Radios.Item>
       </Radios>,
-      { moduleName: 'nhsuk-radios' },
-    );
+      { moduleName: 'nhsuk-radios' }
+    )
 
-    expect(container).toMatchSnapshot('server');
+    expect(container).toMatchSnapshot('server')
 
     await renderClient(element, {
       moduleName: 'nhsuk-radios',
       hydrate: true,
-      container,
-    });
+      container
+    })
 
-    expect(container).toMatchSnapshot('client');
-  });
+    expect(container).toMatchSnapshot('client')
+  })
 
   it('forwards refs', async () => {
-    const groupRef = createRef<HTMLDivElement>();
-    const moduleRef = createRef<HTMLDivElement>();
-    const fieldRef = createRef<HTMLInputElement>();
+    const groupRef = createRef<HTMLDivElement>()
+    const moduleRef = createRef<HTMLDivElement>()
+    const fieldRef = createRef<HTMLInputElement>()
 
-    const { container } = await renderClient(
+    const { modules } = await renderClient(
       <Radios formGroupProps={{ ref: groupRef }} ref={moduleRef}>
         <Radios.Item ref={fieldRef}>Yes</Radios.Item>
       </Radios>,
-      { moduleName: 'nhsuk-radios' },
-    );
+      { moduleName: 'nhsuk-radios' }
+    )
 
-    const groupEl = container.querySelectorAll('div')[0];
-    const moduleEl = container.querySelectorAll('div')[1];
-    const inputEl = container.querySelector('input');
+    const [moduleEl] = modules
+    const groupEl = moduleEl.closest('.nhsuk-form-group')
+    const inputEl = screen.getByRole('radio')
 
-    expect(groupRef.current).toBe(groupEl);
-    expect(groupRef.current).toHaveClass('nhsuk-form-group');
+    expect(groupRef.current).toBe(groupEl)
+    expect(groupRef.current).toHaveClass('nhsuk-form-group')
 
-    expect(moduleRef.current).toBe(moduleEl);
-    expect(moduleRef.current).toHaveClass('nhsuk-radios');
+    expect(moduleRef.current).toBe(moduleEl)
+    expect(moduleRef.current).toHaveClass('nhsuk-radios')
 
-    expect(fieldRef.current).toBe(inputEl);
-    expect(fieldRef.current).toHaveClass('nhsuk-radios__input');
-  });
+    expect(fieldRef.current).toBe(inputEl)
+    expect(fieldRef.current).toHaveClass('nhsuk-radios__input')
+  })
 
   it('does not render the conditional content if not checked', async () => {
-    const { container } = await renderClient(
+    await renderClient(
       <Radios id="example" name="example">
         <Radios.Item value="yes" conditional={<p className="conditional-test">Test</p>}>
           Yes
         </Radios.Item>
         <Radios.Item value="no">No</Radios.Item>
       </Radios>,
-      { moduleName: 'nhsuk-radios' },
-    );
+      { moduleName: 'nhsuk-radios' }
+    )
 
-    const conditionalElement = container.querySelector('.conditional-test');
-    expect(conditionalElement?.parentElement).toHaveClass('nhsuk-radios__conditional--hidden');
-  });
+    const conditionalElement = screen.getByText('Test')
+    expect(conditionalElement.parentElement).toHaveClass('nhsuk-radios__conditional--hidden')
+  })
 
   it('renders the conditional content if checked', async () => {
-    const { container } = await renderClient(
+    await renderClient(
       <Radios id="example" name="example">
         <Radios.Item value="yes" conditional={<p className="conditional-test">Test</p>} checked>
           Yes
         </Radios.Item>
         <Radios.Item value="no">No</Radios.Item>
       </Radios>,
-      { moduleName: 'nhsuk-radios' },
-    );
+      { moduleName: 'nhsuk-radios' }
+    )
 
-    const conditionalElement = container.querySelector('.conditional-test');
-    expect(conditionalElement).toHaveTextContent('Test');
-  });
-});
+    const conditionalElement = screen.getByText('Test')
+    expect(conditionalElement).toHaveClass('conditional-test')
+  })
+})

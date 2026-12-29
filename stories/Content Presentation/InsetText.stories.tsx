@@ -1,7 +1,7 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { InsetText } from '#components/content-presentation/inset-text/index.js';
+import { InsetText } from '#components/content-presentation/inset-text/index.js'
 
 const meta: Meta<typeof InsetText> = {
   title: 'Content Presentation/Inset text',
@@ -15,8 +15,8 @@ const meta: Meta<typeof InsetText> = {
           manual](https://service-manual.nhs.uk/design-system/components/inset-text) for guidance,
           examples and options.
         </Markdown>
-      ),
-    },
+      )
+    }
   },
   render: (args) => (
     <InsetText {...args}>
@@ -28,10 +28,10 @@ const meta: Meta<typeof InsetText> = {
         .
       </p>
     </InsetText>
-  ),
-};
+  )
+}
 
-export default meta;
-type Story = StoryObj<typeof InsetText>;
+export default meta
+type Story = StoryObj<typeof InsetText>
 
-export const Default: Story = {};
+export const Default: Story = {}

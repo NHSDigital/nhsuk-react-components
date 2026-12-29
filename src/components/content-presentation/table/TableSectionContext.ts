@@ -1,11 +1,13 @@
-'use client';
+'use client'
 
-import { createContext } from 'react';
+import { createContext } from 'react'
 
 export enum TableSection {
   NONE,
   HEAD,
-  BODY,
+  BODY
 }
 
-export const TableSectionContext = createContext<TableSection>(TableSection.NONE);
+export const TableSectionContext = createContext<TableSection>(
+  TableSection.NONE
+)

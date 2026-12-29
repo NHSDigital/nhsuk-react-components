@@ -1,9 +1,9 @@
-import classNames from 'classnames';
-import { forwardRef } from 'react';
+import classNames from 'classnames'
+import { forwardRef } from 'react'
 
-import { type AsElementLink } from '#util/types/index.js';
+import { type AsElementLink } from '#util/types/index.js'
 
-export type BreadcrumbItemProps = AsElementLink<HTMLAnchorElement>;
+export type BreadcrumbItemProps = AsElementLink<HTMLAnchorElement>
 
 export const BreadcrumbItem = forwardRef<HTMLAnchorElement, BreadcrumbItemProps>(
   ({ className, asElement: Element = 'a', ...rest }, forwardedRef) => (
@@ -14,7 +14,7 @@ export const BreadcrumbItem = forwardRef<HTMLAnchorElement, BreadcrumbItemProps>
         {...rest}
       />
     </li>
-  ),
-);
+  )
+)
 
-BreadcrumbItem.displayName = 'Breadcrumb.Item';
+BreadcrumbItem.displayName = 'Breadcrumb.Item'

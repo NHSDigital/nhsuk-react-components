@@ -1,6 +1,6 @@
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { NavAZ } from '#patterns/nav-a-z/index.js';
+import { NavAZ } from '#patterns/nav-a-z/index.js'
 
 const meta: Meta<typeof NavAZ> = {
   title: 'Patterns/A to Z navigation',
@@ -9,12 +9,12 @@ const meta: Meta<typeof NavAZ> = {
     fullAlphabet: false,
     removedLetters: [],
     disabledLetters: [],
-    letters: [],
-  },
-};
+    letters: []
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof NavAZ>;
+export default meta
+type Story = StoryObj<typeof NavAZ>
 
 export const Default: Story = {
   name: 'A to Z navigation default',
@@ -47,44 +47,44 @@ export const Default: Story = {
       <NavAZ.LinkItem href="#Y">Y</NavAZ.LinkItem>
       <NavAZ.LinkItem href="#Z">Z</NavAZ.LinkItem>
     </NavAZ>
-  ),
-};
+  )
+}
 
 export const UsingFullAlphabetProp: Story = {
   name: 'A to Z navigation using full alphabet',
   args: {
-    fullAlphabet: true,
-  },
-};
+    fullAlphabet: true
+  }
+}
 
 export const UsingFullAlphabetPropWithDisabledLetters: Story = {
   name: 'A to Z navigation using full alphabet with disabled letters',
   args: {
     disabledLetters: ['A', 'B', 'C'],
-    fullAlphabet: true,
-  },
-};
+    fullAlphabet: true
+  }
+}
 
 export const UsingFullAlphabetPropWithRemovedLetters: Story = {
   name: 'A to Z navigation using full alphabet with removed letters',
   args: {
     removedLetters: ['A', 'B', 'C'],
-    fullAlphabet: true,
-  },
-};
+    fullAlphabet: true
+  }
+}
 
 export const UsingIndividualLetters: Story = {
   name: 'A to Z navigation using individual letters',
   args: {
-    letters: ['A', 'B', 'C'],
-  },
-};
+    letters: ['A', 'B', 'C']
+  }
+}
 
 export const UsingACombinationOfProps: Story = {
   name: 'A to Z navigation (complex)',
   args: {
     letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),
     disabledLetters: 'QWERTY'.split(''),
-    removedLetters: 'UIOP'.split(''),
-  },
-};
+    removedLetters: 'UIOP'.split('')
+  }
+}

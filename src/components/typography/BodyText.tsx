@@ -1,11 +1,11 @@
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, type FC } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type FC } from 'react'
 
-import { type NHSUKSize } from '#util/types/NHSUKTypes.js';
+import { type NHSUKSize } from '#util/types/NHSUKTypes.js'
 
 export interface BodyTextProps extends ComponentPropsWithoutRef<'p'> {
-  sizePrefix?: string;
-  size?: Extract<NHSUKSize, 's' | 'm'>;
+  sizePrefix?: string
+  size?: Extract<NHSUKSize, 's' | 'm'>
 }
 
 export const BodyText: FC<BodyTextProps> = ({ className, size, ...rest }) => (
@@ -15,8 +15,8 @@ export const BodyText: FC<BodyTextProps> = ({ className, size, ...rest }) => (
       { 'nhsuk-body': !size },
       // Or switch to size specific class
       { [`nhsuk-body-${size}`]: size },
-      className,
+      className
     )}
     {...rest}
   />
-);
+)

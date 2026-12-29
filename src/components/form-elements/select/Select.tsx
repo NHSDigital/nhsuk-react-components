@@ -1,15 +1,15 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, type FC, forwardRef } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type FC, forwardRef } from 'react'
 
-import { FormGroup } from '#components/utils/index.js';
-import { type FormElementProps } from '#util/types/FormTypes.js';
+import { FormGroup } from '#components/utils/index.js'
+import { type FormElementProps } from '#util/types/FormTypes.js'
 
-export type SelectElementProps = ComponentPropsWithoutRef<'select'>;
+export type SelectElementProps = ComponentPropsWithoutRef<'select'>
 
 export type SelectProps = SelectElementProps &
-  Omit<FormElementProps, 'fieldsetProps' | 'legend' | 'legendProps'>;
+  Omit<FormElementProps, 'fieldsetProps' | 'legend' | 'legendProps'>
 
 const SelectComponent = forwardRef<HTMLSelectElement, SelectProps>(
   ({ children, ...rest }, forwardedRef) => (
@@ -24,20 +24,20 @@ const SelectComponent = forwardRef<HTMLSelectElement, SelectProps>(
         </select>
       )}
     </FormGroup>
-  ),
-);
+  )
+)
 
-export const SelectDivider: FC = () => <hr />;
+export const SelectDivider: FC = () => <hr />
 
 export const SelectOption = forwardRef<HTMLOptionElement, ComponentPropsWithoutRef<'option'>>(
-  (props, forwardedRef) => <option ref={forwardedRef} {...props} />,
-);
+  (props, forwardedRef) => <option ref={forwardedRef} {...props} />
+)
 
-SelectComponent.displayName = 'Select';
-SelectDivider.displayName = 'Select.Divider';
-SelectOption.displayName = 'Select.Option';
+SelectComponent.displayName = 'Select'
+SelectDivider.displayName = 'Select.Divider'
+SelectOption.displayName = 'Select.Option'
 
 export const Select = Object.assign(SelectComponent, {
   Divider: SelectDivider,
-  Option: SelectOption,
-});
+  Option: SelectOption
+})

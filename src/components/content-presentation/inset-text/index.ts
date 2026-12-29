@@ -1,1 +1,1 @@
-export * from './InsetText.js';
+export * from './InsetText.js'

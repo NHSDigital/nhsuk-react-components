@@ -1,1 +1,1 @@
-export * from './Legend.js';
+export * from './Legend.js'

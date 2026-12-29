@@ -1,6 +1,6 @@
-import { type ComponentPropsWithoutRef, type FC } from 'react';
+import { type ComponentPropsWithoutRef, type FC } from 'react'
 
-export type HeaderMenuToggleProps = ComponentPropsWithoutRef<'button'>;
+export type HeaderMenuToggleProps = ComponentPropsWithoutRef<'button'>
 
 export const HeaderMenuToggle: FC<HeaderMenuToggleProps> = (props) => (
   <li className="nhsuk-header__menu" hidden>
@@ -13,4 +13,4 @@ export const HeaderMenuToggle: FC<HeaderMenuToggleProps> = (props) => (
       <span className="nhsuk-u-visually-hidden">Browse </span>More
     </button>
   </li>
-);
+)

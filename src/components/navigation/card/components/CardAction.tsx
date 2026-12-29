@@ -1,10 +1,10 @@
-import { type ReactElement, forwardRef } from 'react';
+import { type ReactElement, forwardRef } from 'react'
 
-import { type AsElementLink } from '#util/types/LinkTypes.js';
+import { type AsElementLink } from '#util/types/LinkTypes.js'
 
 export interface CardActionProps extends AsElementLink<HTMLAnchorElement> {
-  heading?: string | ReactElement;
-  visuallyHiddenText?: string | ReactElement;
+  heading?: string | ReactElement
+  visuallyHiddenText?: string | ReactElement
 }
 
 export const CardAction = forwardRef<HTMLAnchorElement, CardActionProps>((props, forwardedRef) => {
@@ -15,7 +15,7 @@ export const CardAction = forwardRef<HTMLAnchorElement, CardActionProps>((props,
     visuallyHiddenText,
     asElement: Element = 'a',
     ...rest
-  } = props;
+  } = props
 
   return (
     <Element ref={forwardedRef} {...rest}>
@@ -27,7 +27,7 @@ export const CardAction = forwardRef<HTMLAnchorElement, CardActionProps>((props,
         </span>
       ) : null}
     </Element>
-  );
-});
+  )
+})
 
-CardAction.displayName = 'Card.Action';
+CardAction.displayName = 'Card.Action'

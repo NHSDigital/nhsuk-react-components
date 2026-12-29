@@ -1,7 +1,7 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { DoAndDontList } from '#components/content-presentation/do-and-dont-list/index.js';
+import { DoAndDontList } from '#components/content-presentation/do-and-dont-list/index.js'
 
 const meta: Meta<typeof DoAndDontList> = {
   title: "Content Presentation/Do and Don't list",
@@ -15,18 +15,18 @@ const meta: Meta<typeof DoAndDontList> = {
           manual](https://service-manual.nhs.uk/design-system/components/do-and-dont-lists) for
           guidance, examples and options.
         </Markdown>
-      ),
-    },
-  },
-};
+      )
+    }
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof DoAndDontList>;
+export default meta
+type Story = StoryObj<typeof DoAndDontList>
 
 export const Do: Story = {
   name: "Do and Don't list (do)",
   args: {
-    listType: 'do',
+    listType: 'do'
   },
   render: (args) => (
     <DoAndDontList {...args}>
@@ -38,13 +38,13 @@ export const Do: Story = {
         allow the fluid in a burst blister to drain before covering it with a plaster or dressing
       </DoAndDontList.Item>
     </DoAndDontList>
-  ),
-};
+  )
+}
 
 export const Dont: Story = {
   name: "Do and Don't list (don't)",
   args: {
-    listType: 'dont',
+    listType: 'dont'
   },
   render: (args) => (
     <DoAndDontList {...args}>
@@ -55,13 +55,13 @@ export const Dont: Story = {
         wear the shoes or use the equipment that caused your blister until it heals
       </DoAndDontList.Item>
     </DoAndDontList>
-  ),
-};
+  )
+}
 
 export const CustomPrefixText: Story = {
   name: "Do and Don't list with custom prefix",
   args: {
-    listType: 'dont',
+    listType: 'dont'
   },
   render: (args) => (
     <DoAndDontList {...args}>
@@ -79,5 +79,5 @@ export const CustomPrefixText: Story = {
         wear the shoes or use the equipment that caused your blister until it heals
       </DoAndDontList.Item>
     </DoAndDontList>
-  ),
-};
+  )
+}

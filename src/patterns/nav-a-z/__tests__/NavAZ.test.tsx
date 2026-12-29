@@ -1,64 +1,63 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react'
 
-import { NavAZ } from '..';
+import { NavAZ } from '..'
 
-const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 describe('NavAZ', () => {
   it('matches snapshot', () => {
-    const { container } = render(<NavAZ />);
+    const { container } = render(<NavAZ />)
 
-    expect(container).toMatchSnapshot('NavAZ');
-  });
+    expect(container).toMatchSnapshot('NavAZ')
+  })
 
   it('renders fullAlphabet', () => {
-    render(<NavAZ fullAlphabet />);
-    const alphabetAsArr = alphabet.split('');
+    render(<NavAZ fullAlphabet />)
+    const alphabetAsArr = alphabet.split('')
 
     alphabetAsArr.forEach((letter) => {
-      expect(screen.getByRole('link', { name: letter })).toBeTruthy();
-    });
-  });
+      const linkEl = screen.getByRole('link', { name: letter })
+
+      expect(linkEl).toBeInTheDocument()
+    })
+  })
 
   it('renders fullAlphabet with letters removed', () => {
-    render(<NavAZ fullAlphabet removedLetters={['A', 'B']} />);
+    render(<NavAZ fullAlphabet removedLetters={['A', 'B']} />)
 
-    expect(screen.queryByText('A')).toBeNull();
-    expect(screen.queryByText('B')).toBeNull();
-    expect(screen.queryByText('C')).toBeTruthy();
-  });
+    expect(screen.queryByText('A')).not.toBeInTheDocument()
+    expect(screen.queryByText('B')).not.toBeInTheDocument()
+    expect(screen.getByText('C')).toBeInTheDocument()
+  })
 
   it('renders fullAlphabet with letters disabled', () => {
-    render(<NavAZ fullAlphabet disabledLetters={['A', 'B']} />);
+    render(<NavAZ fullAlphabet disabledLetters={['A', 'B']} />)
 
-    expect(
-      screen.queryByText('A')?.classList.contains('nhsuk-u-secondary-text-colour'),
-    ).toBeTruthy();
-    expect(
-      screen.queryByText('B')?.classList.contains('nhsuk-u-secondary-text-colour'),
-    ).toBeTruthy();
-    expect(
-      screen.queryByText('C')?.classList.contains('nhsuk-u-secondary-text-colour'),
-    ).toBeFalsy();
-  });
+    expect(screen.getByText('A')).toHaveClass('nhsuk-u-secondary-text-colour')
+    expect(screen.getByText('B')).toHaveClass('nhsuk-u-secondary-text-colour')
+    expect(screen.getByText('C')).not.toHaveClass('nhsuk-u-secondary-text-colour')
+  })
 
   it('passes through children', () => {
-    const { container } = render(
+    render(
       <NavAZ>
         <p id="child">Child</p>
-      </NavAZ>,
-    );
+      </NavAZ>
+    )
 
-    expect(container.querySelector('#child')).toBeTruthy();
-  });
+    expect(screen.getByText('Child')).toHaveAttribute('id', 'child')
+  })
 
   it('renders individual letters', () => {
-    const { container } = render(<NavAZ letters={['A', 'B']} />);
+    render(<NavAZ letters={['A', 'B']} />)
 
-    const navAzElements = container.querySelector('ol.nhsuk-list');
+    const listEl = screen.getByRole('list')
+    const listItemEls = within(listEl).getAllByRole('listitem')
 
-    expect(navAzElements?.childNodes.length).toBe(2);
-    expect(navAzElements?.childNodes[0].textContent).toBe('A');
-    expect(navAzElements?.childNodes[1].textContent).toBe('B');
-  });
-});
+    expect(listEl).toHaveProperty('tagName', 'OL')
+    expect(listEl).toHaveClass('nhsuk-list')
+    expect(listItemEls).toHaveLength(2)
+    expect(listItemEls[0]).toHaveTextContent(/^A$/)
+    expect(listItemEls[1]).toHaveTextContent(/^B$/)
+  })
+})

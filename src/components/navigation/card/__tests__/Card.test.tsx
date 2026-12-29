@@ -1,10 +1,10 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react'
 
-import { type HeadingProps } from '#components/typography/Heading.js';
-import { renderClient, renderServer } from '#util/components';
-import { type CareCardType } from '#util/types';
+import { type HeadingProps } from '#components/typography/Heading.js'
+import { renderClient, renderServer } from '#util/components'
+import { type CareCardType } from '#util/types'
 
-import { Card, type CardProps } from '..';
+import { Card, type CardProps } from '..'
 
 describe('Card', () => {
   it('matches snapshot with single action', async () => {
@@ -14,11 +14,11 @@ describe('Card', () => {
         <Card.Action href="#/delete">Delete</Card.Action>
         <Card.Description>Karen Francis</Card.Description>
       </Card>,
-      { className: 'nhsuk-card' },
-    );
+      { className: 'nhsuk-card' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with multiple actions', async () => {
     const { container } = await renderClient(
@@ -28,50 +28,53 @@ describe('Card', () => {
         <Card.Action href="#/withdraw">Withdraw</Card.Action>
         <Card.Description>Karen Francis</Card.Description>
       </Card>,
-      { className: 'nhsuk-card' },
-    );
+      { className: 'nhsuk-card' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with multiple actions (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <Card>
         <Card.Heading>Regional Manager</Card.Heading>
         <Card.Action href="#/delete">Delete</Card.Action>
         <Card.Action href="#/withdraw">Withdraw</Card.Action>
         <Card.Description>Karen Francis</Card.Description>
       </Card>,
-      { className: 'nhsuk-card' },
-    );
+      { className: 'nhsuk-card' }
+    )
 
-    expect(container).toMatchSnapshot('server');
+    expect(container).toMatchSnapshot('server')
 
     await renderClient(element, {
       className: 'nhsuk-card',
       hydrate: true,
-      container,
-    });
+      container
+    })
 
-    expect(container).toMatchSnapshot('client');
-  });
+    expect(container).toMatchSnapshot('client')
+  })
 
   it('can render Card.Link as different elements', () => {
-    const { container } = render(
+    render(
       <Card clickable>
         <Card.Heading>
           <Card.Link asElement="button" type="button">
             Click me!
           </Card.Link>
         </Card.Heading>
-      </Card>,
-    );
+      </Card>
+    )
 
-    expect(container.querySelector('button.nhsuk-card__link')?.textContent).toBe('Click me!');
-  });
+    const linkEl = screen.getByRole('button', { name: 'Click me!' })
 
-  it('adds clickable modifier', () => {
-    const { container } = render(
+    expect(linkEl).toHaveClass('nhsuk-card__link')
+    expect(linkEl).toHaveTextContent(/^Click me!$/)
+  })
+
+  it('adds clickable modifier', async () => {
+    const { modules } = await renderClient(
       <Card clickable>
         <Card.Heading size="m">
           <Card.Link href="#">Introduction to care and support</Card.Link>
@@ -80,124 +83,127 @@ describe('Card', () => {
           A quick guide for people who have care and support needs and their carers
         </Card.Description>
       </Card>,
-    );
+      { className: 'nhsuk-card' }
+    )
 
-    const cardEl = container.querySelector('.nhsuk-card');
+    const [cardEl] = modules
 
-    expect(cardEl).toHaveClass('nhsuk-card--clickable');
-  });
+    expect(cardEl).toHaveClass('nhsuk-card--clickable')
+  })
 
   it.each<{ modifier: keyof CardProps }>([
     { modifier: 'clickable' },
     { modifier: 'feature' },
     { modifier: 'primary' },
     { modifier: 'secondary' },
-    { modifier: 'warning' },
-  ])('adds $modifier card type modifier', ({ modifier }) => {
-    const { container } = render(
+    { modifier: 'warning' }
+  ])('adds $modifier card type modifier', async ({ modifier }) => {
+    const { modules } = await renderClient(
       <Card {...{ [modifier]: true }}>
         <Card.Heading>Example card heading</Card.Heading>
         <Card.Description>Example card description</Card.Description>
       </Card>,
-    );
+      { className: 'nhsuk-card' }
+    )
 
-    const cardEl = container.querySelector('.nhsuk-card');
-    const cardHeadingEl = cardEl?.querySelector('.nhsuk-card__heading');
+    const [cardEl] = modules
+    const cardHeadingEl = screen.getByRole('heading', { name: 'Example card heading' })
 
-    expect(cardEl).toHaveClass(`nhsuk-card--${modifier}`);
-    expect(cardHeadingEl).toHaveClass('nhsuk-card__heading');
-    expect(cardHeadingEl).toHaveProperty('tagName', 'H2');
-  });
+    expect(cardEl).toHaveClass(`nhsuk-card--${modifier}`)
+    expect(cardEl).toContainElement(cardHeadingEl)
+    expect(cardHeadingEl).toHaveClass('nhsuk-card__heading')
+    expect(cardHeadingEl).toHaveProperty('tagName', 'H2')
+  })
 
   it.each<Required<Pick<HeadingProps, 'size'>>>([
     { size: 's' },
     { size: 'm' },
     { size: 'l' },
-    { size: 'xl' },
+    { size: 'xl' }
   ])('renders the heading with custom size $size', (props) => {
-    const { container } = render(
+    render(
       <Card>
         <Card.Heading {...props}>Example card heading</Card.Heading>
-      </Card>,
-    );
+      </Card>
+    )
 
-    const cardEl = container.querySelector('.nhsuk-card');
-    const cardHeadingEl = cardEl?.querySelector('.nhsuk-card__heading');
+    const cardHeadingEl = screen.getByRole('heading', { name: 'Example card heading' })
 
-    expect(cardHeadingEl).toHaveClass(`nhsuk-heading-${props.size}`);
-  });
+    expect(cardHeadingEl).toHaveClass('nhsuk-card__heading', `nhsuk-heading-${props.size}`)
+  })
 
   describe('Care card variant', () => {
     describe.each<{
-      heading: string;
-      cardType: CareCardType;
-      visuallyHidden: string;
+      heading: string
+      cardType: CareCardType
+      visuallyHidden: string
     }>([
       {
         heading: 'Non urgent heading (blue)',
         cardType: 'non-urgent',
-        visuallyHidden: 'Non-urgent advice',
+        visuallyHidden: 'Non-urgent advice'
       },
       {
         heading: 'Urgent heading (red)',
         cardType: 'urgent',
-        visuallyHidden: 'Urgent advice',
+        visuallyHidden: 'Urgent advice'
       },
       {
         heading: 'Emergency heading (red and black)',
         cardType: 'emergency',
-        visuallyHidden: 'Immediate action required',
-      },
+        visuallyHidden: 'Immediate action required'
+      }
     ])('$cardType', ({ heading, cardType, visuallyHidden }) => {
       it('matches the snapshot', () => {
         const { container } = render(
           <Card cardType={cardType}>
             <Card.Heading>{heading}</Card.Heading>
-          </Card>,
-        );
+          </Card>
+        )
 
-        expect(container).toMatchSnapshot();
-      });
+        expect(container).toMatchSnapshot()
+      })
 
-      it('adds classes to card', () => {
-        const { container } = render(
+      it('adds classes to card', async () => {
+        const { modules } = await renderClient(
           <Card cardType={cardType}>
             <Card.Heading>{heading}</Card.Heading>
           </Card>,
-        );
+          { className: 'nhsuk-card' }
+        )
 
-        const cardEl = container.querySelector('.nhsuk-card');
+        const [cardEl] = modules
 
-        expect(cardEl).toHaveClass('nhsuk-card--care');
-        expect(cardEl).toHaveClass(`nhsuk-card--care--${cardType}`);
-      });
+        expect(cardEl).toHaveClass('nhsuk-card--care')
+        expect(cardEl).toHaveClass(`nhsuk-card--care--${cardType}`)
+      })
 
       it('renders the heading with the expected hidden text', () => {
-        const { container } = render(
+        render(
           <Card cardType={cardType}>
             <Card.Heading>{heading}</Card.Heading>
-          </Card>,
-        );
+          </Card>
+        )
 
-        const headingEl = container.querySelector('h2');
+        const headingEl = screen.getByRole('heading', { level: 2 })
 
-        expect(headingEl).toHaveTextContent(`${visuallyHidden}: ${heading}`);
-      });
+        expect(headingEl).toHaveTextContent(`${visuallyHidden}: ${heading}`)
+      })
 
       it('renders the heading with custom visually hidden text', () => {
-        const { container } = render(
+        render(
           <Card cardType={cardType}>
             <Card.Heading visuallyHiddenText="Custom">{heading}</Card.Heading>
-          </Card>,
-        );
+          </Card>
+        )
 
-        const headingEl = container.querySelector('h2');
+        const headingEl = screen.getByRole('heading', { level: 2 })
 
-        expect(headingEl).toHaveTextContent(`Custom: ${heading}`);
-      });
+        expect(headingEl).toHaveTextContent(`Custom: ${heading}`)
+      })
 
       it('renders the heading with custom visually hidden HTML', () => {
-        const { container } = render(
+        render(
           <Card cardType={cardType}>
             <Card.Heading
               visuallyHiddenText={
@@ -208,46 +214,45 @@ describe('Card', () => {
             >
               {heading}
             </Card.Heading>
-          </Card>,
-        );
+          </Card>
+        )
 
-        const headingEl = container.querySelector('h2');
+        const headingEl = screen.getByRole('heading', { level: 2 })
 
-        expect(headingEl).toHaveTextContent(`Custom with HTML: ${heading}`);
-        expect(headingEl).toContainHTML('Custom <em>with HTML</em>');
-      });
+        expect(headingEl).toHaveTextContent(`Custom with HTML: ${heading}`)
+        expect(headingEl).toContainHTML('Custom <em>with HTML</em>')
+      })
 
       it('renders the heading with custom heading level', () => {
-        const { container } = render(
+        render(
           <Card cardType={cardType}>
             <Card.Heading headingLevel="h3">{heading}</Card.Heading>
-          </Card>,
-        );
+          </Card>
+        )
 
-        const headingEl = container.querySelector('h3');
+        const headingEl = screen.getByRole('heading', { level: 3 })
 
-        expect(headingEl).toHaveTextContent(`${visuallyHidden}: ${heading}`);
-      });
+        expect(headingEl).toHaveTextContent(`${visuallyHidden}: ${heading}`)
+      })
 
       it.each<Required<Pick<HeadingProps, 'size'>>>([
         { size: 's' },
         { size: 'm' },
         { size: 'l' },
-        { size: 'xl' },
+        { size: 'xl' }
       ])('renders the heading with custom size $size', (props) => {
-        const { container } = render(
+        render(
           <Card cardType={cardType}>
             <Card.Heading {...props}>Example card heading</Card.Heading>
-          </Card>,
-        );
+          </Card>
+        )
 
-        const cardEl = container.querySelector('.nhsuk-card');
-        const cardHeadingEl = cardEl?.querySelector('.nhsuk-card__heading');
+        const cardHeadingEl = screen.getByRole('heading', { level: 2 })
 
-        expect(cardHeadingEl).toHaveClass(`nhsuk-heading-${props.size}`);
-      });
-    });
-  });
+        expect(cardHeadingEl).toHaveClass('nhsuk-card__heading', `nhsuk-heading-${props.size}`)
+      })
+    })
+  })
 
   describe('Card.Group', () => {
     it('matches snapshot', () => {
@@ -265,10 +270,10 @@ describe('Card', () => {
               <Card.Description>Test Card 2 Description</Card.Description>
             </Card>
           </Card.GroupItem>
-        </Card.Group>,
-      );
+        </Card.Group>
+      )
 
-      expect(container).toMatchSnapshot();
-    });
-  });
-});
+      expect(container).toMatchSnapshot()
+    })
+  })
+})

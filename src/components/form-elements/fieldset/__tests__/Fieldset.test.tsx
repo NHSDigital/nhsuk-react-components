@@ -1,28 +1,30 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react'
 
-import { Fieldset } from '..';
-import { TextInput } from '../..';
+import { Fieldset } from '..'
+import { TextInput } from '../..'
 
 describe('Fieldset', () => {
   it('matches snapshot', () => {
     const { container } = render(
       <Fieldset>
         <TextInput id="test-input" />
-      </Fieldset>,
-    );
+      </Fieldset>
+    )
 
-    expect(container).toMatchSnapshot('Fieldset');
-  });
+    expect(container).toMatchSnapshot('Fieldset')
+  })
 
   it('renders children', () => {
-    const { container } = render(<Fieldset>Text</Fieldset>);
+    const { container } = render(<Fieldset>Text</Fieldset>)
 
-    expect(container.textContent).toBe('Text');
-  });
+    expect(container).toHaveTextContent(/^Text$/)
+  })
 
   it('renders null with no children', () => {
-    const { container } = render(<Fieldset />);
+    render(<Fieldset />)
 
-    expect(container.querySelector('fieldset')).toBeNull();
-  });
-});
+    const fieldsetEl = screen.queryByRole('group')
+
+    expect(fieldsetEl).not.toBeInTheDocument()
+  })
+})

@@ -1,7 +1,7 @@
-import { Markdown } from '@storybook/addon-docs/blocks';
-import { type Meta, type StoryObj } from '@storybook/react-vite';
+import { Markdown } from '@storybook/addon-docs/blocks'
+import { type Meta, type StoryObj } from '@storybook/react-vite'
 
-import { PasswordInput } from '#components/form-elements/password-input/index.js';
+import { PasswordInput } from '#components/form-elements/password-input/index.js'
 
 const meta: Meta<typeof PasswordInput> = {
   title: 'Form Elements/Password input',
@@ -15,48 +15,48 @@ const meta: Meta<typeof PasswordInput> = {
           manual](https://service-manual.nhs.uk/design-system/components/password-input) for
           guidance, examples and options.
         </Markdown>
-      ),
-    },
+      )
+    }
   },
   args: {
     id: 'input-example',
     name: 'example',
     label: 'Password',
-    labelProps: { isPageHeading: true, size: 'l' },
+    labelProps: { isPageHeading: true, size: 'l' }
   },
   argTypes: {
-    ref: { table: { disable: true } },
-  },
-};
+    ref: { table: { disable: true } }
+  }
+}
 
-export default meta;
-type Story = StoryObj<typeof PasswordInput>;
+export default meta
+type Story = StoryObj<typeof PasswordInput>
 
 export const Default: Story = {
-  name: 'Password input default',
-};
+  name: 'Password input default'
+}
 
 export const WithHint: Story = {
   name: 'Password input with hint',
   args: {
-    hint: 'It probably has some letters, numbers and maybe even some symbols in it',
-  },
-};
+    hint: 'It probably has some letters, numbers and maybe even some symbols in it'
+  }
+}
 
 export const WithError: Story = {
   name: 'Password input with error message',
   args: {
-    error: 'Enter a password',
-  },
-};
+    error: 'Enter a password'
+  }
+}
 
 export const WithErrorAndHint: Story = {
   name: 'Password input with error message and hint',
   args: {
     error: 'Enter a password',
-    hint: 'It probably has some letters, numbers and maybe even some symbols in it',
-  },
-};
+    hint: 'It probably has some letters, numbers and maybe even some symbols in it'
+  }
+}
 
 export const WithTranslations: Story = {
   name: 'Password input with translations',
@@ -68,7 +68,7 @@ export const WithTranslations: Story = {
       showPasswordAriaLabel: 'Datgelu cyfrinair',
       hidePasswordAriaLabel: 'Cuddio cyfrinair',
       passwordShownAnnouncement: 'Mae eich cyfrinair yn weladwy.',
-      passwordHiddenAnnouncement: "Mae eich cyfrinair wedi'i guddio.",
-    },
-  },
-};
+      passwordHiddenAnnouncement: "Mae eich cyfrinair wedi'i guddio."
+    }
+  }
+}

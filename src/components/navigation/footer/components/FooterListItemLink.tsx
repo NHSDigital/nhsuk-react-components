@@ -1,9 +1,9 @@
-import classNames from 'classnames';
-import { forwardRef } from 'react';
+import classNames from 'classnames'
+import { forwardRef } from 'react'
 
-import { type AsElementLink } from '#util/types/index.js';
+import { type AsElementLink } from '#util/types/index.js'
 
-export type FooterListItemLinkProps = AsElementLink<HTMLAnchorElement>;
+export type FooterListItemLinkProps = AsElementLink<HTMLAnchorElement>
 
 export const FooterListItemLink = forwardRef<HTMLAnchorElement, FooterListItemLinkProps>(
   ({ className, asElement: Element = 'a', ...rest }, forwardedRef) => (
@@ -12,7 +12,7 @@ export const FooterListItemLink = forwardRef<HTMLAnchorElement, FooterListItemLi
       ref={forwardedRef}
       {...rest}
     />
-  ),
-);
+  )
+)
 
-FooterListItemLink.displayName = 'Footer.ListItemLink';
+FooterListItemLink.displayName = 'Footer.ListItemLink'

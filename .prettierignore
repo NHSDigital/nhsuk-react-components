@@ -1,3 +1,6 @@
+# Temporary only
+.cache/
+
 # Node.js modules
 node_modules/
 
@@ -10,3 +13,4 @@ dist/
 # Files to ignore
 .yarnrc.yml
 package-lock.json
+*.html

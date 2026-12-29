@@ -1,16 +1,16 @@
-'use client';
+'use client'
 
-import classNames from 'classnames';
-import { type ComponentPropsWithoutRef, type FC, useContext, useEffect } from 'react';
+import classNames from 'classnames'
+import { type ComponentPropsWithoutRef, type FC, useContext, useEffect } from 'react'
 
-import { Container } from '#components/layout/index.js';
+import { Container } from '#components/layout/index.js'
 
-import { HeaderContext, type IHeaderContext } from '../HeaderContext.js';
-import { HeaderMenuToggle } from './HeaderMenuToggle.js';
+import { HeaderContext, type IHeaderContext } from '../HeaderContext.js'
+import { HeaderMenuToggle } from './HeaderMenuToggle.js'
 
 export interface HeaderNavigationProps extends ComponentPropsWithoutRef<'nav'> {
-  white?: boolean;
-  open?: boolean;
+  white?: boolean
+  open?: boolean
 }
 
 export const HeaderNavigation: FC<HeaderNavigationProps> = ({
@@ -21,23 +21,23 @@ export const HeaderNavigation: FC<HeaderNavigationProps> = ({
   'aria-label': ariaLabel = 'Menu',
   ...rest
 }) => {
-  const { setMenuOpen } = useContext<IHeaderContext>(HeaderContext);
+  const { setMenuOpen } = useContext<IHeaderContext>(HeaderContext)
 
   useEffect(() => {
     if (open === undefined) {
-      return;
+      return
     }
 
-    setMenuOpen(open);
-    return () => setMenuOpen(false);
-  }, [open, setMenuOpen]);
+    setMenuOpen(open)
+    return () => setMenuOpen(false)
+  }, [open, setMenuOpen])
 
   return (
     <nav
       className={classNames(
         'nhsuk-header__navigation',
         { 'nhsuk-header__navigation--white': !!white },
-        className,
+        className
       )}
       aria-label={ariaLabel}
       {...rest}
@@ -49,7 +49,7 @@ export const HeaderNavigation: FC<HeaderNavigationProps> = ({
         </ul>
       </Container>
     </nav>
-  );
-};
+  )
+}
 
-HeaderNavigation.displayName = 'Header.Navigation';
+HeaderNavigation.displayName = 'Header.Navigation'

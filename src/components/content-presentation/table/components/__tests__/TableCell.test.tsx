@@ -1,6 +1,6 @@
-import { render } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react'
 
-import { Table } from '../..';
+import { Table } from '../..'
 
 describe('Table.Cell', () => {
   it('matches snapshot', () => {
@@ -11,14 +11,14 @@ describe('Table.Cell', () => {
             <Table.Cell>Cell</Table.Cell>
           </Table.Row>
         </Table.Body>
-      </Table>,
-    );
+      </Table>
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('prints dev warning when used outside of a head or body', () => {
-    jest.spyOn(console, 'warn').mockImplementation();
+    jest.spyOn(console, 'warn').mockImplementation()
 
     render(
       <table>
@@ -27,47 +27,51 @@ describe('Table.Cell', () => {
             <Table.Cell>Cell</Table.Cell>
           </tr>
         </thead>
-      </table>,
-    );
+      </table>
+    )
 
-    expect(console.warn).toHaveBeenCalled();
+    expect(console.warn).toHaveBeenCalled()
     expect(console.warn).toHaveBeenLastCalledWith(
-      'Table.Cell used outside of a Table.Head or Table.Body component. Unable to determine section type from context.',
-    );
-  });
+      'Table.Cell used outside of a Table.Head or Table.Body component. Unable to determine section type from context.'
+    )
+  })
 
   it('returns th element when inside a Table.Head', () => {
-    const { container } = render(
+    render(
       <Table>
         <Table.Head>
           <Table.Row>
             <Table.Cell id="test-id">Cell</Table.Cell>
           </Table.Row>
         </Table.Head>
-      </Table>,
-    );
-    const cellWrapper = container.querySelector('th.nhsuk-table__header');
+      </Table>
+    )
 
-    expect(cellWrapper).toBeTruthy();
-  });
+    const cellEl = screen.getByRole('columnheader', { name: 'Cell' })
+
+    expect(cellEl).toHaveProperty('tagName', 'TH')
+    expect(cellEl).toHaveClass('nhsuk-table__header')
+  })
 
   it('returns td element when inside a Table.Body', () => {
-    const { container } = render(
+    render(
       <Table>
         <Table.Body>
           <Table.Row>
             <Table.Cell id="test-id" />
           </Table.Row>
         </Table.Body>
-      </Table>,
-    );
-    const cellWrapper = container.querySelector('td.nhsuk-table__cell');
+      </Table>
+    )
 
-    expect(cellWrapper).toBeTruthy();
-  });
+    const cellEl = screen.getByRole('cell')
+
+    expect(cellEl).toHaveProperty('tagName', 'TD')
+    expect(cellEl).toHaveClass('nhsuk-table__cell')
+  })
 
   it('adds responsive heading when responsive', () => {
-    const { container } = render(
+    render(
       <Table responsive>
         <Table.Head>
           <Table.Row>
@@ -79,64 +83,74 @@ describe('Table.Cell', () => {
             <Table.Cell id="test-id" />
           </Table.Row>
         </Table.Body>
-      </Table>,
-    );
-    const cellElement = container.querySelector('td');
-    const spanWrapper = container.querySelector('td > span');
+      </Table>
+    )
 
-    expect(cellElement).toBeTruthy();
-    expect(spanWrapper?.textContent).toBe('TestHeading ');
-  });
+    const cellEl = screen.getByRole('cell')
+    const headingEl = within(cellEl).getByText('TestHeading')
+
+    expect(cellEl).toHaveProperty('tagName', 'TD')
+    expect(headingEl).toHaveProperty('tagName', 'SPAN')
+    expect(headingEl).toHaveClass('nhsuk-table-responsive__heading')
+    expect(headingEl).toHaveTextContent(/^TestHeading $/, { normalizeWhitespace: false })
+  })
 
   it('adds the numeric class when `format: numeric` is set', () => {
-    const { container } = render(
+    render(
       <table>
         <tbody>
           <tr>
-            <Table.Cell data-test="cell" format="numeric" />
+            <Table.Cell format="numeric" />
           </tr>
         </tbody>
-      </table>,
-    );
-    const cell = container.querySelector('td[data-test="cell"].nhsuk-table__cell--numeric');
+      </table>
+    )
 
-    expect(cell).toBeTruthy();
-  });
+    const cellEl = screen.getByRole('cell')
+
+    expect(cellEl).toHaveProperty('tagName', 'TD')
+    expect(cellEl).toHaveClass('nhsuk-table__cell--numeric')
+  })
 
   it('adds the numeric header class when `format: numeric` is set', () => {
-    const { container } = render(
+    render(
       <table>
         <Table.Head>
           <tr>
-            <Table.Cell data-test="cell" format="numeric" />
+            <Table.Cell format="numeric" />
           </tr>
         </Table.Head>
-      </table>,
-    );
-    const cell = container.querySelector('th[data-test="cell"].nhsuk-table__header--numeric');
+      </table>
+    )
 
-    expect(cell).toBeTruthy();
-  });
+    const cellEl = screen.getByRole('columnheader')
+
+    expect(cellEl).toHaveProperty('tagName', 'TH')
+    expect(cellEl).toHaveClass('nhsuk-table__header--numeric')
+  })
 
   it('does not add the numeric header when `format: numeric` is omitted', () => {
-    const { container } = render(
+    render(
       <table>
         <Table.Head>
           <tr>
-            <Table.Cell data-test="header" />
+            <Table.Cell />
           </tr>
         </Table.Head>
         <tbody>
           <tr>
-            <Table.Cell data-test="cell" />
+            <Table.Cell />
           </tr>
         </tbody>
-      </table>,
-    );
-    const header = container.querySelector('th[data-test="header"].nhsuk-table__header--numeric');
-    const cell = container.querySelector('td[data-test="cell"].nhsuk-table__header--numeric');
+      </table>
+    )
 
-    expect(header).toBeFalsy();
-    expect(cell).toBeFalsy();
-  });
-});
+    const headerEl = screen.getByRole('columnheader')
+    const cellEl = screen.getByRole('cell')
+
+    expect(headerEl).toHaveProperty('tagName', 'TH')
+    expect(headerEl).not.toHaveClass('nhsuk-table__header--numeric')
+    expect(cellEl).toHaveProperty('tagName', 'TD')
+    expect(cellEl).not.toHaveClass('nhsuk-table__header--numeric')
+  })
+})

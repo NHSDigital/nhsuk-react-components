@@ -1,8 +1,9 @@
-import { createRef } from 'react';
+import { screen } from '@testing-library/react'
+import { createRef } from 'react'
 
-import { renderClient, renderServer } from '#util/components';
+import { renderClient, renderServer } from '#util/components'
 
-import { Checkboxes } from '..';
+import { Checkboxes } from '..'
 
 describe('Checkboxes', () => {
   it('matches snapshot', async () => {
@@ -18,11 +19,11 @@ describe('Checkboxes', () => {
         <Checkboxes.Item value="phone">Phone</Checkboxes.Item>
         <Checkboxes.Item value="text">Text message</Checkboxes.Item>
       </Checkboxes>,
-      { moduleName: 'nhsuk-checkboxes' },
-    );
+      { moduleName: 'nhsuk-checkboxes' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with error message', async () => {
     const { container } = await renderClient(
@@ -38,11 +39,11 @@ describe('Checkboxes', () => {
         <Checkboxes.Item value="phone">Phone</Checkboxes.Item>
         <Checkboxes.Item value="text">Text message</Checkboxes.Item>
       </Checkboxes>,
-      { moduleName: 'nhsuk-checkboxes' },
-    );
+      { moduleName: 'nhsuk-checkboxes' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with HTML in props', async () => {
     const { container } = await renderClient(
@@ -54,7 +55,7 @@ describe('Checkboxes', () => {
         }
         legendProps={{
           isPageHeading: true,
-          size: 'l',
+          size: 'l'
         }}
         hint={
           <>
@@ -83,11 +84,11 @@ describe('Checkboxes', () => {
         <Checkboxes.Item value="phone">Phone</Checkboxes.Item>
         <Checkboxes.Item value="text">Text message</Checkboxes.Item>
       </Checkboxes>,
-      { moduleName: 'nhsuk-checkboxes' },
-    );
+      { moduleName: 'nhsuk-checkboxes' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with an exclusive checkbox', async () => {
     const { container } = await renderClient(
@@ -106,11 +107,11 @@ describe('Checkboxes', () => {
           None
         </Checkboxes.Item>
       </Checkboxes>,
-      { moduleName: 'nhsuk-checkboxes' },
-    );
+      { moduleName: 'nhsuk-checkboxes' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot with an exclusive checkbox and named groups', async () => {
     const { container } = await renderClient(
@@ -135,14 +136,14 @@ describe('Checkboxes', () => {
           None of the above
         </Checkboxes.Item>
       </Checkboxes>,
-      { moduleName: 'nhsuk-checkboxes' },
-    );
+      { moduleName: 'nhsuk-checkboxes' }
+    )
 
-    expect(container).toMatchSnapshot();
-  });
+    expect(container).toMatchSnapshot()
+  })
 
   it('matches snapshot (via server)', async () => {
-    const { container, element } = await renderServer(
+    const { container, element } = renderServer(
       <Checkboxes
         legend="How do you want to be contacted about this?"
         legendProps={{ size: 'l' }}
@@ -154,48 +155,48 @@ describe('Checkboxes', () => {
         <Checkboxes.Item value="phone">Phone</Checkboxes.Item>
         <Checkboxes.Item value="text">Text message</Checkboxes.Item>
       </Checkboxes>,
-      { moduleName: 'nhsuk-checkboxes' },
-    );
+      { moduleName: 'nhsuk-checkboxes' }
+    )
 
-    expect(container).toMatchSnapshot('server');
+    expect(container).toMatchSnapshot('server')
 
     await renderClient(element, {
       moduleName: 'nhsuk-checkboxes',
       hydrate: true,
-      container,
-    });
+      container
+    })
 
-    expect(container).toMatchSnapshot('client');
-  });
+    expect(container).toMatchSnapshot('client')
+  })
 
   it('forwards refs', async () => {
-    const groupRef = createRef<HTMLDivElement>();
-    const moduleRef = createRef<HTMLDivElement>();
-    const fieldRef = createRef<HTMLInputElement>();
+    const groupRef = createRef<HTMLDivElement>()
+    const moduleRef = createRef<HTMLDivElement>()
+    const fieldRef = createRef<HTMLInputElement>()
 
-    const { container } = await renderClient(
+    const { modules } = await renderClient(
       <Checkboxes formGroupProps={{ ref: groupRef }} ref={moduleRef}>
         <Checkboxes.Item ref={fieldRef}>Yes</Checkboxes.Item>
       </Checkboxes>,
-      { moduleName: 'nhsuk-checkboxes' },
-    );
+      { moduleName: 'nhsuk-checkboxes' }
+    )
 
-    const groupEl = container.querySelectorAll('div')[0];
-    const moduleEl = container.querySelectorAll('div')[1];
-    const inputEl = container.querySelector('input');
+    const [moduleEl] = modules
+    const groupEl = moduleEl.closest('.nhsuk-form-group')
+    const inputEl = screen.getByRole('checkbox')
 
-    expect(groupRef.current).toBe(groupEl);
-    expect(groupRef.current).toHaveClass('nhsuk-form-group');
+    expect(groupRef.current).toBe(groupEl)
+    expect(groupRef.current).toHaveClass('nhsuk-form-group')
 
-    expect(moduleRef.current).toBe(moduleEl);
-    expect(moduleRef.current).toHaveClass('nhsuk-checkboxes');
+    expect(moduleRef.current).toBe(moduleEl)
+    expect(moduleRef.current).toHaveClass('nhsuk-checkboxes')
 
-    expect(fieldRef.current).toBe(inputEl);
-    expect(fieldRef.current).toHaveClass('nhsuk-checkboxes__input');
-  });
+    expect(fieldRef.current).toBe(inputEl)
+    expect(fieldRef.current).toHaveClass('nhsuk-checkboxes__input')
+  })
 
   it('does not render the conditional content if not checked', async () => {
-    const { container } = await renderClient(
+    await renderClient(
       <Checkboxes id="example" name="example">
         <Checkboxes.Item value="email" conditional={<p className="conditional-test">Test</p>}>
           Email
@@ -203,15 +204,15 @@ describe('Checkboxes', () => {
         <Checkboxes.Item value="phone">Phone</Checkboxes.Item>
         <Checkboxes.Item value="text">Text message</Checkboxes.Item>
       </Checkboxes>,
-      { moduleName: 'nhsuk-checkboxes' },
-    );
+      { moduleName: 'nhsuk-checkboxes' }
+    )
 
-    const conditionalElement = container.querySelector('.conditional-test');
-    expect(conditionalElement?.parentElement).toHaveClass('nhsuk-checkboxes__conditional--hidden');
-  });
+    const conditionalElement = screen.getByText('Test')
+    expect(conditionalElement.parentElement).toHaveClass('nhsuk-checkboxes__conditional--hidden')
+  })
 
   it('renders the conditional content if checked', async () => {
-    const { container } = await renderClient(
+    await renderClient(
       <Checkboxes id="example" name="example">
         <Checkboxes.Item
           value="email"
@@ -223,15 +224,15 @@ describe('Checkboxes', () => {
         <Checkboxes.Item value="phone">Phone</Checkboxes.Item>
         <Checkboxes.Item value="text">Text message</Checkboxes.Item>
       </Checkboxes>,
-      { moduleName: 'nhsuk-checkboxes' },
-    );
+      { moduleName: 'nhsuk-checkboxes' }
+    )
 
-    const conditionalElement = container.querySelector('.conditional-test');
-    expect(conditionalElement).toHaveTextContent('Test');
-  });
+    const conditionalElement = screen.getByText('Test')
+    expect(conditionalElement).toHaveClass('conditional-test')
+  })
 
   it('sets attribute `data-checkbox-exclusive` when items are exclusive', async () => {
-    const { container } = await renderClient(
+    await renderClient(
       <Checkboxes id="example" name="example">
         <Checkboxes.Item value="text">Text message</Checkboxes.Item>
         <Checkboxes.Divider />
@@ -239,18 +240,18 @@ describe('Checkboxes', () => {
           None of the above
         </Checkboxes.Item>
       </Checkboxes>,
-      { moduleName: 'nhsuk-checkboxes' },
-    );
+      { moduleName: 'nhsuk-checkboxes' }
+    )
 
-    const inputEl1 = container.querySelector<HTMLInputElement>('#example-1');
-    const inputEl2 = container.querySelector<HTMLInputElement>('#example-2');
+    const inputEl1 = screen.getByRole<HTMLInputElement>('checkbox', { name: 'Text message' })
+    const inputEl2 = screen.getByRole<HTMLInputElement>('checkbox', { name: 'None of the above' })
 
-    expect(inputEl1?.dataset).not.toHaveProperty('checkboxExclusive');
-    expect(inputEl2?.dataset).toHaveProperty('checkboxExclusive', 'true');
-  });
+    expect(inputEl1).not.toHaveAttribute('data-checkbox-exclusive')
+    expect(inputEl2).toHaveAttribute('data-checkbox-exclusive', 'true')
+  })
 
   it('sets attribute `data-checkbox-exclusive-group` when items have exclusive groups', async () => {
-    const { container } = await renderClient(
+    await renderClient(
       <Checkboxes id="example" name="example">
         <Checkboxes.Item value="text" exclusiveGroup="communication-preferences">
           Text message
@@ -260,15 +261,15 @@ describe('Checkboxes', () => {
           None of the above
         </Checkboxes.Item>
       </Checkboxes>,
-      { moduleName: 'nhsuk-checkboxes' },
-    );
+      { moduleName: 'nhsuk-checkboxes' }
+    )
 
-    const inputEl1 = container.querySelector<HTMLInputElement>('#example-1');
-    const inputEl2 = container.querySelector<HTMLInputElement>('#example-2');
+    const inputEl1 = screen.getByRole<HTMLInputElement>('checkbox', { name: 'Text message' })
+    const inputEl2 = screen.getByRole<HTMLInputElement>('checkbox', { name: 'None of the above' })
 
-    expect(inputEl1?.dataset).not.toHaveProperty('checkboxExclusive');
-    expect(inputEl1?.dataset).toHaveProperty('checkboxExclusiveGroup', 'communication-preferences');
-    expect(inputEl2?.dataset).toHaveProperty('checkboxExclusive', 'true');
-    expect(inputEl2?.dataset).toHaveProperty('checkboxExclusiveGroup', 'communication-preferences');
-  });
-});
+    expect(inputEl1).not.toHaveAttribute('data-checkbox-exclusive')
+    expect(inputEl1).toHaveAttribute('data-checkbox-exclusive-group', 'communication-preferences')
+    expect(inputEl2).toHaveAttribute('data-checkbox-exclusive', 'true')
+    expect(inputEl2).toHaveAttribute('data-checkbox-exclusive-group', 'communication-preferences')
+  })
+})
