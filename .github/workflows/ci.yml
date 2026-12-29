@@ -70,8 +70,7 @@ jobs:
         uses: chromaui/action@b89b03bdfe16d94ac5117dde8d322d02d278d9ff
         with:
           autoAcceptChanges: main
-          branchName: ${{ env.CHROMATIC_BRANCH}}
+          branchName: ${{ env.CHROMATIC_BRANCH }}
           exitZeroOnChanges: false
           onlyChanged: ${{ github.event_name == 'pull_request' }}
           projectToken: ${{ env.CHROMATIC_PROJECT_TOKEN }}
-          token: ${{ env.GITHUB_TOKEN }}
