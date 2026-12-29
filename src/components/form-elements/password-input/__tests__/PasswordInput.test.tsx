@@ -83,7 +83,7 @@ describe('PasswordInput', () => {
     expect(mock).toHaveBeenCalledTimes(1)
   })
 
-  it.each<InputWidth | undefined>([undefined, '5', '10'])(
+  it.each<InputWidth>(['5', '10'])(
     'sets the provided input width if specified with %s',
     async (width) => {
       const { modules } = await renderClient(<PasswordInput width={width} />, {
@@ -92,13 +92,19 @@ describe('PasswordInput', () => {
 
       const [inputEl] = modules
 
-      if (width) {
-        expect(inputEl).toHaveClass(`nhsuk-input--width-${width}`)
-      } else {
-        expect(inputEl.className.indexOf('nhsuk-input--width')).toBe(-1)
-      }
+      expect(inputEl).toHaveClass(`nhsuk-input--width-${width}`)
     }
   )
+
+  it('does not set an input width if not specified', async () => {
+    const { modules } = await renderClient(<PasswordInput />, {
+      className: 'nhsuk-input'
+    })
+
+    const [inputEl] = modules
+
+    expect(inputEl.className).not.toContain('nhsuk-input--width')
+  })
 
   it('sets the error class when error message is provided', async () => {
     const { modules } = await renderClient(

@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 
 import { renderClient, renderServer } from '#util/components'
@@ -102,20 +102,24 @@ describe('TextInput', () => {
     expect(mock).toHaveBeenCalledTimes(1)
   })
 
-  it.each<InputWidth | undefined>([undefined, '5', '10'])(
+  it.each<InputWidth>(['5', '10'])(
     'sets the provided input width if specified with %s',
     (width) => {
       const { container } = render(<TextInput width={width} />)
 
-      const input = container.querySelector('.nhsuk-input')
+      const inputEl = container.querySelector('.nhsuk-input')
 
-      if (width) {
-        expect(input).toHaveClass(`nhsuk-input--width-${width}`)
-      } else {
-        expect(input?.className.indexOf('nhsuk-input--width')).toBe(-1)
-      }
+      expect(inputEl).toHaveClass(`nhsuk-input--width-${width}`)
     }
   )
+
+  it('does not set an input width if not specified', () => {
+    const { container } = render(<TextInput />)
+
+    const inputEl = container.querySelector('.nhsuk-input')
+
+    expect(inputEl?.className.indexOf('nhsuk-input--width')).toBe(-1)
+  })
 
   it('sets the error class when error message is provided', async () => {
     const { modules } = await renderClient(
@@ -138,40 +142,97 @@ describe('TextInput', () => {
     expect(container.querySelector('.nhsuk-input')).toHaveClass('nhsuk-input--width-5')
   })
 
-  it.each`
-    prefix       | suffix
-    ${'£'}       | ${'per item'}
-    ${'£'}       | ${undefined}
-    ${undefined} | ${'per item'}
-    ${undefined} | ${undefined}
-  `(
-    'Renders expected prefix and suffix when provided $prefix and $suffix',
-    ({ prefix, suffix }) => {
-      const { container } = render(<TextInput prefix={prefix} suffix={suffix} />)
-
-      const prefixElement = container.querySelector('.nhsuk-input-wrapper__prefix')
-      const suffixElement = container.querySelector('.nhsuk-input-wrapper__suffix')
-
-      if (prefix) {
-        expect(prefixElement).not.toBeNull()
-        expect(prefixElement?.textContent).toBe(prefix)
-      } else {
-        expect(prefixElement).toBeNull()
-      }
-
-      if (suffix) {
-        expect(suffixElement).not.toBeNull()
-        expect(suffixElement?.textContent).toBe(suffix)
-      } else {
-        expect(suffixElement).toBeNull()
-      }
-
-      if (!prefix && !suffix) {
-        expect(container.querySelector('.nhsuk-input-wrapper')).toBeNull()
-        expect(container.querySelector('.nhsuk-input')).not.toBeNull()
-      } else {
-        expect(container.querySelector('.nhsuk-input-wrapper > .nhsuk-input')).not.toBeNull()
-      }
+  it.each<{ prefix: string; suffix?: string }>([
+    {
+      prefix: '£',
+      suffix: 'per item'
+    },
+    {
+      prefix: '£',
+      suffix: undefined
     }
-  )
+  ])('renders expected prefix when provided $prefix and $suffix', async ({ prefix, suffix }) => {
+    const { modules } = await renderClient(<TextInput prefix={prefix} suffix={suffix} />, {
+      className: 'nhsuk-input-wrapper'
+    })
+
+    const [wrapperEl] = modules
+    const prefixEl = screen.getByText(prefix)
+    const inputEl = screen.getByRole('textbox')
+
+    expect(prefixEl).toHaveClass('nhsuk-input-wrapper__prefix')
+    expect(prefixEl).toHaveTextContent(prefix)
+    expect(wrapperEl).toContainElement(prefixEl)
+    expect(wrapperEl).toContainElement(inputEl)
+  })
+
+  it.each<{ prefix?: string; suffix: string }>([
+    {
+      prefix: '£',
+      suffix: 'per item'
+    },
+    {
+      prefix: undefined,
+      suffix: 'per item'
+    }
+  ])('renders expected suffix when provided $prefix and $suffix', async ({ prefix, suffix }) => {
+    const { modules } = await renderClient(<TextInput prefix={prefix} suffix={suffix} />, {
+      className: 'nhsuk-input-wrapper'
+    })
+
+    const [wrapperEl] = modules
+    const suffixEl = screen.getByText(suffix)
+    const inputEl = screen.getByRole('textbox')
+
+    expect(suffixEl).toHaveClass('nhsuk-input-wrapper__suffix')
+    expect(suffixEl).toHaveTextContent(suffix)
+    expect(wrapperEl).toContainElement(suffixEl)
+    expect(wrapperEl).toContainElement(inputEl)
+  })
+
+  it.each<{ prefix?: string; suffix?: string }>([
+    {
+      prefix: undefined,
+      suffix: 'per item'
+    },
+    {
+      prefix: undefined,
+      suffix: undefined
+    }
+  ])('renders no prefix when provided $prefix and $suffix', ({ prefix, suffix }) => {
+    const { container } = render(<TextInput prefix={prefix} suffix={suffix} />)
+
+    const prefixEl = container.querySelector('.nhsuk-input-wrapper__prefix')
+
+    expect(prefixEl).toBeNull()
+  })
+
+  it.each<{ prefix?: string; suffix?: string }>([
+    {
+      prefix: '£',
+      suffix: undefined
+    },
+    {
+      prefix: undefined,
+      suffix: undefined
+    }
+  ])('renders no suffix when provided $prefix and $suffix', ({ prefix, suffix }) => {
+    const { container } = render(<TextInput prefix={prefix} suffix={suffix} />)
+
+    const suffixEl = container.querySelector('.nhsuk-input-wrapper__suffix')
+
+    expect(suffixEl).toBeNull()
+  })
+
+  it('renders no wrapper when prefix and suffix are not provided', () => {
+    const { container } = render(<TextInput />)
+
+    const wrapperEl = container.querySelector('.nhsuk-input-wrapper')
+    const prefixEl = container.querySelector('.nhsuk-input-wrapper__prefix')
+    const suffixEl = container.querySelector('.nhsuk-input-wrapper__suffix')
+
+    expect(wrapperEl).toBeNull()
+    expect(prefixEl).toBeNull()
+    expect(suffixEl).toBeNull()
+  })
 })
