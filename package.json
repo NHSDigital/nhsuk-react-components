@@ -112,7 +112,7 @@
     "react-dom": "^19.3.1",
     "rollup": "^5.2.0",
     "rollup-preserve-directives": "^2.0.0",
-    "sass-embedded": "^2.3.0",
+    "sass-embedded": "^1.109.0",
     "storybook": "^11.1.0",
     "tslib": "^2.9.1",
     "typed-query-selector": "^2.12.4",
