@@ -3,8 +3,6 @@ import { type Preview } from '@storybook/react-vite'
 
 import { Col, type ColProps, Container, Row } from '#components/layout/index.js'
 
-import './storybook.scss'
-
 const preview: Preview = {
   decorators: (Story, { parameters }) => {
     const { width } = parameters as {
