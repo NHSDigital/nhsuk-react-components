@@ -1,30 +1,20 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { NotificationBannerLink } from '#components/content-presentation/notification-banner/components/index.js'
 import { NotificationBanner } from '#components/content-presentation/notification-banner/index.js'
 
-const meta: Meta<typeof NotificationBanner> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Content Presentation/Notification banner',
   component: NotificationBanner,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the notification banner component and when to use it, visit the
-          [design system in the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/notification-banners) for
-          guidance, examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the notification banner component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/notification-banners) for guidance, examples and options.'
     }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof NotificationBanner>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Notification banner default',
   render: (args) => (
     <NotificationBanner {...args}>
@@ -33,9 +23,9 @@ export const Default: Story = {
       </NotificationBanner.Heading>
     </NotificationBanner>
   )
-}
+})
 
-export const Success: Story = {
+export const Success = meta.story({
   name: 'Notification banner success',
   args: {
     success: true
@@ -50,9 +40,9 @@ export const Success: Story = {
       </p>
     </NotificationBanner>
   )
-}
+})
 
-export const WithLink: Story = {
+export const WithLink = meta.story({
   name: 'Notification banner with link',
   render: (args) => (
     <NotificationBanner {...args}>
@@ -62,9 +52,9 @@ export const WithLink: Story = {
       </NotificationBanner.Heading>
     </NotificationBanner>
   )
-}
+})
 
-export const WithCustomTitle: Story = {
+export const WithCustomTitle = meta.story({
   name: 'Notification banner with custom title',
   args: {
     title: 'Important Message'
@@ -75,9 +65,9 @@ export const WithCustomTitle: Story = {
       <p>The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.</p>
     </NotificationBanner>
   )
-}
+})
 
-export const WithCustomTitleElement: Story = {
+export const WithCustomTitleElement = meta.story({
   name: 'Notification banner with custom title element',
   render: (args) => (
     <NotificationBanner {...args}>
@@ -88,9 +78,9 @@ export const WithCustomTitleElement: Story = {
       <p>The service will be unavailable from 8pm to 9pm on Thursday 1 January 2025.</p>
     </NotificationBanner>
   )
-}
+})
 
-export const WithList: Story = {
+export const WithList = meta.story({
   name: 'Notification banner with list',
   render: (args) => (
     <NotificationBanner {...args}>
@@ -111,9 +101,9 @@ export const WithList: Story = {
       </ul>
     </NotificationBanner>
   )
-}
+})
 
-export const WithLotsOfContent: Story = {
+export const WithLotsOfContent = meta.story({
   name: 'Notification banner with lots of content',
   render: (args) => (
     <NotificationBanner {...args}>
@@ -139,4 +129,4 @@ export const WithLotsOfContent: Story = {
       </ul>
     </NotificationBanner>
   )
-}
+})

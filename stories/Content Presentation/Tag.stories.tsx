@@ -1,35 +1,26 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { Tag } from '#components/content-presentation/tag/index.js'
 
-const meta: Meta<typeof Tag> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Content Presentation/Tag',
   component: Tag,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the tag component and when to use it, visit the [design system in the
-          NHS digital service manual](https://service-manual.nhs.uk/design-system/components/tag)
-          for guidance, examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the tag component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/tag) for guidance, examples and options.'
     }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof Tag>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Tag default',
   args: {
     children: 'Active'
   }
-}
+})
 
-export const Colours: Story = {
+export const Colours = meta.story({
   name: 'Tag colours',
   render: () => (
     <>
@@ -65,4 +56,4 @@ export const Colours: Story = {
       </p>
     </>
   )
-}
+})

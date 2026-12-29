@@ -1,30 +1,20 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { Panel } from '#components/content-presentation/panel/index.js'
 import { Button } from '#components/form-elements/button/index.js'
 
-const meta: Meta<typeof Panel> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Content Presentation/Panel',
   component: Panel,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the panel component and when to use it, visit the [design system in
-          the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/panel) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the panel component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/panel) for guidance, examples and options.'
     }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof Panel>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Panel default',
   render: (args) => (
     <Panel {...args}>
@@ -32,9 +22,9 @@ export const Default: Story = {
       We have sent you a confirmation email
     </Panel>
   )
-}
+})
 
-export const InterruptionPanel: Story = {
+export const InterruptionPanel = meta.story({
   name: 'Interruption panel',
   args: {
     interruption: true
@@ -54,9 +44,9 @@ export const InterruptionPanel: Story = {
       </div>
     </Panel>
   )
-}
+})
 
-export const InterruptionPanelCancel: Story = {
+export const InterruptionPanelCancel = meta.story({
   name: 'Interruption panel for confirmation to cancel',
   args: {
     interruption: true
@@ -77,9 +67,9 @@ export const InterruptionPanelCancel: Story = {
       </div>
     </Panel>
   )
-}
+})
 
-export const InterruptionPanelContinue: Story = {
+export const InterruptionPanelContinue = meta.story({
   name: 'Interruption panel for confirmation to continue',
   args: {
     interruption: true
@@ -98,4 +88,4 @@ export const InterruptionPanelContinue: Story = {
       </div>
     </Panel>
   )
-}
+})

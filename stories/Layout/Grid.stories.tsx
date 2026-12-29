@@ -1,19 +1,17 @@
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { Col, Container, Row } from '#components/layout/index.js'
 import { Card } from '#components/navigation/card/index.js'
 
-const meta: Meta = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Layout/Grid',
   parameters: {
     layout: 'fullscreen',
     width: false
   }
-}
+})
 
-export default meta
-
-export const Grid: StoryObj = {
+export const Grid = meta.story({
   render: (args) => (
     <Container>
       <main className="nhsuk-main-wrapper" id="maincontent">
@@ -58,4 +56,4 @@ export const Grid: StoryObj = {
       </main>
     </Container>
   )
-}
+})

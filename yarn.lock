@@ -4225,7 +4225,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/types@npm:8.77.0, @typescript-eslint/types@npm:^8.77.0":
+"@typescript-eslint/types@npm:8.77.0, @typescript-eslint/types@npm:^8.60.0, @typescript-eslint/types@npm:^8.77.0":
   version: 8.77.0
   resolution: "@typescript-eslint/types@npm:8.77.0"
   checksum: 10c0/244c9484cb4e25ac11a3ec1f049614798846b214920298bca5407452eb184bc476252a47f8b3bb3bcdb359158c43425cc18c0199e1b6cc3a0021522037266dd2
@@ -4284,7 +4284,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/utils@npm:8.77.0":
+"@typescript-eslint/utils@npm:8.77.0, @typescript-eslint/utils@npm:^8.60.0":
   version: 8.77.0
   resolution: "@typescript-eslint/utils@npm:8.77.0"
   dependencies:
@@ -5820,6 +5820,18 @@ __metadata:
     eslint:
       optional: true
   checksum: 10c0/4a28bf00ea43aab90a3ef8c2e64b11eeb459475464ad3b80db6e8e0f3bcd385d20cefe33893d13178e96fe6f0fb7621d7f7a7cbf0256c567258a53204d210b96
+  languageName: node
+  linkType: hard
+
+"eslint-plugin-storybook@npm:^11.1.0":
+  version: 11.1.0
+  resolution: "eslint-plugin-storybook@npm:11.1.0"
+  dependencies:
+    "@typescript-eslint/types": "npm:^8.60.0"
+    "@typescript-eslint/utils": "npm:^8.60.0"
+  peerDependencies:
+    eslint: ">=8"
+  checksum: 10c0/5388b54ebfe9b9b0ff80870d5aa3b0a4d9366ac25c5fdad8f1504c40f420c4e4e5cfba0fda660bde702c93ba976b0da5c1519a4a8e5969f20db6f3b75eae6df1
   languageName: node
   linkType: hard
 
@@ -7889,6 +7901,7 @@ __metadata:
     eslint-plugin-jsx-a11y-x: "npm:^0.2.1"
     eslint-plugin-node-import: "npm:^1.2.0"
     eslint-plugin-promise: "npm:^7.3.0"
+    eslint-plugin-storybook: "npm:^11.1.0"
     eslint-plugin-testing-library: "npm:^7.16.3"
     globals: "npm:^17.15.1"
     jest: "npm:^30.5.2"

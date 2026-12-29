@@ -1,30 +1,20 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { Table } from '#components/content-presentation/table/index.js'
 import { Card } from '#components/navigation/card/index.js'
 
-const meta: Meta<typeof Table> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Content Presentation/Table',
   component: Table,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the table component and when to use it, visit the [design system in
-          the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/table) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the table component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/table) for guidance, examples and options.'
     }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof Table>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Table default',
   args: {
     caption: 'Skin symptoms and possible causes'
@@ -53,9 +43,9 @@ export const Default: Story = {
       </Table.Body>
     </Table>
   )
-}
+})
 
-export const AsACard: Story = {
+export const AsACard = meta.story({
   name: 'Table as a card',
   args: {
     caption: 'Impetigo can look similar to other skin conditions'
@@ -87,9 +77,9 @@ export const AsACard: Story = {
       </Table>
     </Card>
   )
-}
+})
 
-export const Responsive: Story = {
+export const Responsive = meta.story({
   name: 'Table responsive',
   args: {
     caption: 'Ibuprofen syrup dosages for children',
@@ -123,9 +113,9 @@ export const Responsive: Story = {
       </Table.Body>
     </Table>
   )
-}
+})
 
-export const WithCustomHTML: Story = {
+export const WithCustomHTML = meta.story({
   name: 'Table with custom HTML',
   args: {
     caption: 'Skin symptoms and possible causes'
@@ -198,9 +188,9 @@ export const WithCustomHTML: Story = {
       </Table.Body>
     </Table>
   )
-}
+})
 
-export const FirstCellAsHeader: Story = {
+export const FirstCellAsHeader = meta.story({
   name: 'Table with first cell as header',
   args: {
     firstCellIsHeader: true
@@ -245,9 +235,9 @@ export const FirstCellAsHeader: Story = {
       </Table.Body>
     </Table>
   )
-}
+})
 
-export const NumericCells: Story = {
+export const NumericCells = meta.story({
   name: 'Table with numeric cells',
   args: {
     caption: 'Number of cases'
@@ -276,4 +266,4 @@ export const NumericCells: Story = {
       </Table.Body>
     </Table>
   )
-}
+})

@@ -1,29 +1,19 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { ContentsList } from '#components/navigation/contents-list/index.js'
 
-const meta: Meta<typeof ContentsList> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Navigation/Contents list',
   component: ContentsList,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the contents list component and when to use it, visit the [design
-          system in the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/contents-list) for
-          guidance, examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the contents list component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/contents-list) for guidance, examples and options.'
     }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof ContentsList>
-
-export const Default: Story = {
+export const Default = meta.story({
   argTypes: {
     'aria-label': {
       control: 'text',
@@ -55,4 +45,4 @@ export const Default: Story = {
       </ContentsList.Item>
     </ContentsList>
   )
-}
+})

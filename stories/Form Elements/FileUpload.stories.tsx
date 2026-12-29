@@ -1,21 +1,14 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { FileUpload } from '#components/form-elements/file-upload/index.js'
 
-const meta: Meta<typeof FileUpload> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Form Elements/File upload',
   component: FileUpload,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the file upload component and when to use it, visit the [design system
-          in the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/file-upload) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the file upload component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/file-upload) for guidance, examples and options.'
     }
   },
   args: {
@@ -27,59 +20,56 @@ const meta: Meta<typeof FileUpload> = {
   argTypes: {
     ref: { table: { disable: true } }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof FileUpload>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'File upload default'
-}
+})
 
-export const WithHint: Story = {
+export const WithHint = meta.story({
   name: 'File upload with hint',
   args: {
     hint: 'Your photo may be in your Pictures, Photos, Downloads or Desktop folder'
   }
-}
+})
 
-export const WithError: Story = {
+export const WithError = meta.story({
   name: 'File upload with error message',
   args: {
     error: 'The selected file must be a JPG, BMP or TIF'
   }
-}
+})
 
-export const WithErrorAndHint: Story = {
+export const WithErrorAndHint = meta.story({
   name: 'File upload with error message and hint',
   args: {
     error: 'The selected file must be a JPG, BMP or TIF',
     hint: 'Your photo may be in your Pictures, Photos, Downloads or Desktop folder'
   }
-}
+})
 
-export const WithSmallPrimaryButton: Story = {
+export const WithSmallPrimaryButton = meta.story({
   name: 'File upload with small primary button',
   args: {
     chooseFilesButtonClassList: ['nhsuk-button--small']
   }
-}
+})
 
-export const WithSecondaryButton: Story = {
+export const WithSecondaryButton = meta.story({
   name: 'File upload with secondary button',
   args: {
     chooseFilesButtonClassList: ['nhsuk-button--secondary']
   }
-}
+})
 
-export const WithSmallSecondaryButton: Story = {
+export const WithSmallSecondaryButton = meta.story({
   name: 'File upload with small secondary button',
   args: {
     chooseFilesButtonClassList: ['nhsuk-button--small', 'nhsuk-button--secondary']
   }
-}
+})
 
-export const WithMultiple: Story = {
+export const WithMultiple = meta.story({
   name: 'File upload with multiple',
   args: {
     label: 'Upload multiple files',
@@ -90,9 +80,9 @@ export const WithMultiple: Story = {
       noFileChosen: 'No files chosen'
     }
   }
-}
+})
 
-export const WithTranslations: Story = {
+export const WithTranslations = meta.story({
   name: 'File upload with translations',
   args: {
     label: 'Upload multiple files',
@@ -109,11 +99,11 @@ export const WithTranslations: Story = {
       leftDropZone: "Parth gollwng i'r chwith"
     }
   }
-}
+})
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   name: 'File upload disabled',
   args: {
     disabled: true
   }
-}
+})

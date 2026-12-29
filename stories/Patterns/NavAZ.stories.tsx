@@ -1,8 +1,8 @@
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { NavAZ } from '#patterns/nav-a-z/index.js'
 
-const meta: Meta<typeof NavAZ> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Patterns/A to Z navigation',
   component: NavAZ,
   args: {
@@ -11,12 +11,9 @@ const meta: Meta<typeof NavAZ> = {
     disabledLetters: [],
     letters: []
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof NavAZ>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'A to Z navigation default',
   render: (args) => (
     <NavAZ {...args}>
@@ -48,43 +45,43 @@ export const Default: Story = {
       <NavAZ.LinkItem href="#Z">Z</NavAZ.LinkItem>
     </NavAZ>
   )
-}
+})
 
-export const UsingFullAlphabetProp: Story = {
+export const UsingFullAlphabetProp = meta.story({
   name: 'A to Z navigation using full alphabet',
   args: {
     fullAlphabet: true
   }
-}
+})
 
-export const UsingFullAlphabetPropWithDisabledLetters: Story = {
+export const UsingFullAlphabetPropWithDisabledLetters = meta.story({
   name: 'A to Z navigation using full alphabet with disabled letters',
   args: {
     disabledLetters: ['A', 'B', 'C'],
     fullAlphabet: true
   }
-}
+})
 
-export const UsingFullAlphabetPropWithRemovedLetters: Story = {
+export const UsingFullAlphabetPropWithRemovedLetters = meta.story({
   name: 'A to Z navigation using full alphabet with removed letters',
   args: {
     removedLetters: ['A', 'B', 'C'],
     fullAlphabet: true
   }
-}
+})
 
-export const UsingIndividualLetters: Story = {
+export const UsingIndividualLetters = meta.story({
   name: 'A to Z navigation using individual letters',
   args: {
     letters: ['A', 'B', 'C']
   }
-}
+})
 
-export const UsingACombinationOfProps: Story = {
+export const UsingACombinationOfProps = meta.story({
   name: 'A to Z navigation (complex)',
   args: {
     letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),
     disabledLetters: 'QWERTY'.split(''),
     removedLetters: 'UIOP'.split('')
   }
-}
+})

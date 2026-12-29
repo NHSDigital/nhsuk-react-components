@@ -100,6 +100,7 @@
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "eslint-plugin-node-import": "^1.2.0",
     "eslint-plugin-promise": "^7.3.0",
+    "eslint-plugin-storybook": "^11.1.0",
     "eslint-plugin-testing-library": "^7.16.3",
     "globals": "^17.15.1",
     "jest": "^30.5.2",

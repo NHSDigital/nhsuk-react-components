@@ -1,38 +1,28 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { Images } from '#components/content-presentation/images/index.js'
 
-const meta: Meta<typeof Images> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Content Presentation/Images',
   component: Images,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the images component and when to use it, visit the [design system in
-          the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/images) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the images component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/images) for guidance, examples and options.'
     }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof Images>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Image default',
   args: {
     src: 'https://assets.nhs.uk/prod/images/A_0218_exercise-main_FKW1X7.width-690.jpg',
     caption:
       'No specific amount of time is recommended, but a typical training session could take less than 20 minutes.'
   }
-}
+})
 
-export const WithSrcSet: Story = {
+export const WithSrcSet = meta.story({
   name: 'Image with srcset',
   args: {
     src: 'https://service-manual.nhs.uk/assets/image-example-stretch-marks-600w.jpg',
@@ -42,20 +32,20 @@ export const WithSrcSet: Story = {
     caption:
       'Stretch marks can be pink, red, brown, black, silver or purple. They usually start off darker and fade over time.'
   }
-}
+})
 
-export const WithSrcSetAltText: Story = {
+export const WithSrcSetAltText = meta.story({
   name: 'Image with srcset and alt text',
   args: {
-    ...WithSrcSet.args,
+    ...WithSrcSet.input.args,
     alt: "Close-up of a person's tummy showing a number of creases in the skin under their belly button. Shown on light brown skin."
   }
-}
+})
 
-export const WithoutCaption: Story = {
+export const WithoutCaption = meta.story({
   name: 'Image without caption',
   args: {
-    ...WithSrcSetAltText,
+    ...WithSrcSetAltText.input,
     caption: undefined
   }
-}
+})

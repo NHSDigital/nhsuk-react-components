@@ -1,50 +1,41 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 
 import { DateInput, type DateInputValue } from '#components/form-elements/date-input/index.js'
 
-const meta: Meta<typeof DateInput> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Form Elements/Date input',
   component: DateInput,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the date input component and when to use it, visit the [design system
-          in the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/date-input) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the date input component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/date-input) for guidance, examples and options.'
     }
   },
   args: {
     legend: 'What is your date of birth?',
     legendProps: { isPageHeading: true, size: 'l' }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof DateInput>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Date input default',
   args: {
     hint: 'For example, 15 3 1984'
   },
   render: (args) => <DateInput {...args} />
-}
+})
 
-export const WithError: Story = {
+export const WithError = meta.story({
   name: 'Date input with error message only',
   args: {
     error: 'Enter your date of birth'
   },
   render: (args) => <DateInput {...args} />
-}
+})
 
-export const WithErrorDay: Story = {
+export const WithErrorDay = meta.story({
   name: 'Date input with error on day input',
   args: {
     error: 'Date of birth must include a day'
@@ -56,9 +47,9 @@ export const WithErrorDay: Story = {
       <DateInput.Year defaultValue="1984" error={false} />
     </DateInput>
   )
-}
+})
 
-export const WithErrorMonth: Story = {
+export const WithErrorMonth = meta.story({
   name: 'Date input with error on month input',
   args: {
     error: 'Date of birth must include a month'
@@ -70,9 +61,9 @@ export const WithErrorMonth: Story = {
       <DateInput.Year defaultValue="1984" error={false} />
     </DateInput>
   )
-}
+})
 
-export const WithErrorYear: Story = {
+export const WithErrorYear = meta.story({
   name: 'Date input with error on year input',
   args: {
     error: 'Date of birth must include a year'
@@ -84,18 +75,18 @@ export const WithErrorYear: Story = {
       <DateInput.Year />
     </DateInput>
   )
-}
+})
 
-export const WithErrorAndHint: Story = {
+export const WithErrorAndHint = meta.story({
   name: 'Date input with error message and hint',
   args: {
     hint: 'For example, 15 3 1984',
     error: 'Enter your date of birth'
   },
   render: (args) => <DateInput {...args} />
-}
+})
 
-export const WithValue: Story = {
+export const WithValue = meta.story({
   name: 'Date input with value',
   args: {
     defaultValue: {
@@ -104,9 +95,9 @@ export const WithValue: Story = {
       year: '1996'
     }
   }
-}
+})
 
-export const WithValues: Story = {
+export const WithValues = meta.story({
   name: 'Date input with values',
   args: {
     defaultValue: {
@@ -122,9 +113,9 @@ export const WithValues: Story = {
       <DateInput.Year defaultValue={defaultValue?.year} />
     </DateInput>
   )
-}
+})
 
-export const WithValueControlled: Story = {
+export const WithValueControlled = meta.story({
   name: 'Date input with value, controlled',
   parameters: {
     chromatic: {
@@ -138,9 +129,9 @@ export const WithValueControlled: Story = {
       year: '1996'
     }
   }
-}
+})
 
-export const WithValuesControlled: Story = {
+export const WithValuesControlled = meta.story({
   name: 'Date input with values, controlled',
   parameters: {
     chromatic: {
@@ -163,9 +154,9 @@ export const WithValuesControlled: Story = {
       </DateInput>
     )
   }
-}
+})
 
-export const WithValueStateControlled: Story = {
+export const WithValueStateControlled = meta.story({
   name: 'Date input with value state, controlled',
   parameters: {
     chromatic: {
@@ -181,9 +172,9 @@ export const WithValueStateControlled: Story = {
 
     return <DateInput value={value} onChange={(e) => setValue(e.currentTarget.value)} {...args} />
   }
-}
+})
 
-export const OnChangeHandler: Story = {
+export const OnChangeHandler = meta.story({
   name: 'Date input change handler',
   parameters: {
     chromatic: {
@@ -202,4 +193,4 @@ export const OnChangeHandler: Story = {
       <DateInput onChange={(e) => console.log(e.target.value)} {...args} />
     </>
   )
-}
+})

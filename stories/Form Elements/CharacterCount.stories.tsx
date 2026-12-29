@@ -1,21 +1,14 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { CharacterCount } from '#components/form-elements/character-count/index.js'
 
-const meta: Meta<typeof CharacterCount> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Form Elements/Character count',
   component: CharacterCount,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the character count component and when to use it, visit the [design
-          system in the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/character-count) for
-          guidance, examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the character count component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/character-count) for guidance, examples and options.'
     }
   },
   args: {
@@ -25,36 +18,33 @@ const meta: Meta<typeof CharacterCount> = {
     name: 'example',
     rows: 5
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof CharacterCount>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Character count default',
   args: {
     maxLength: 200
   }
-}
+})
 
-export const WordCountLimit: Story = {
+export const WordCountLimit = meta.story({
   name: 'Character count with maxwords',
   args: {
     id: 'with-word-count',
     maxWords: 150
   }
-}
+})
 
-export const MessageThreshold: Story = {
+export const MessageThreshold = meta.story({
   name: 'Character count with threshold',
   args: {
     id: 'with-threshold',
     maxLength: 112,
     threshold: 75
   }
-}
+})
 
-export const WithTranslations: Story = {
+export const WithTranslations = meta.story({
   name: 'Character count with translations',
   args: {
     label: 'Allwch chi roi mwy o fanylion?',
@@ -79,4 +69,4 @@ export const WithTranslations: Story = {
       }
     }
   }
-}
+})

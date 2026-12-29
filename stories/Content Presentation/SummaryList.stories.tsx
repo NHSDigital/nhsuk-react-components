@@ -1,23 +1,16 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { SummaryList } from '#components/content-presentation/summary-list/index.js'
 import { Card } from '#components/navigation/card/index.js'
 import { BodyText } from '#components/typography/BodyText.js'
 
-const meta: Meta<typeof SummaryList> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Content Presentation/Summary list',
   component: SummaryList,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the summary list component and when to use it, visit the [design
-          system in the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/summary-list) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the summary list component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/summary-list) for guidance, examples and options.'
     }
   },
   argTypes: {
@@ -25,12 +18,9 @@ const meta: Meta<typeof SummaryList> = {
       type: 'boolean'
     }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof SummaryList>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Summary list default',
   render: (args) => (
     <SummaryList {...args}>
@@ -73,9 +63,9 @@ export const Default: Story = {
       </SummaryList.Row>
     </SummaryList>
   )
-}
+})
 
-export const WithMultipleActions: Story = {
+export const WithMultipleActions = meta.story({
   name: 'Summary list with multiple actions',
   parameters: {
     width: 'full'
@@ -138,9 +128,9 @@ export const WithMultipleActions: Story = {
       </SummaryList.Row>
     </SummaryList>
   )
-}
+})
 
-export const SummaryListWithoutActions: Story = {
+export const SummaryListWithoutActions = meta.story({
   name: 'Summary list without actions',
   render: (args) => (
     <SummaryList {...args}>
@@ -171,9 +161,9 @@ export const SummaryListWithoutActions: Story = {
       </SummaryList.Row>
     </SummaryList>
   )
-}
+})
 
-export const SummaryListWithoutRowActions: Story = {
+export const SummaryListWithoutRowActions = meta.story({
   name: 'Summary list without row actions',
   render: (args) => (
     <SummaryList {...args}>
@@ -213,9 +203,9 @@ export const SummaryListWithoutRowActions: Story = {
       </SummaryList.Row>
     </SummaryList>
   )
-}
+})
 
-export const SummaryListWithoutBorder: Story = {
+export const SummaryListWithoutBorder = meta.story({
   name: 'Summary list without border',
   args: {
     noBorder: true
@@ -249,9 +239,9 @@ export const SummaryListWithoutBorder: Story = {
       </SummaryList.Row>
     </SummaryList>
   )
-}
+})
 
-export const SummaryListWithoutRowBorder: Story = {
+export const SummaryListWithoutRowBorder = meta.story({
   name: 'Summary list without row border',
   render: (args) => (
     <SummaryList {...args}>
@@ -282,9 +272,9 @@ export const SummaryListWithoutRowBorder: Story = {
       </SummaryList.Row>
     </SummaryList>
   )
-}
+})
 
-export const SummaryListAsACard: Story = {
+export const SummaryListAsACard = meta.story({
   name: 'Summary list as a card',
   render: (args) => (
     <Card>
@@ -311,9 +301,9 @@ export const SummaryListAsACard: Story = {
       </SummaryList>
     </Card>
   )
-}
+})
 
-export const SummaryListAsACardWithActions: Story = {
+export const SummaryListAsACardWithActions = meta.story({
   name: 'Summary list as a card with actions',
   render: (args) => (
     <Card>
@@ -342,9 +332,9 @@ export const SummaryListAsACardWithActions: Story = {
       </SummaryList>
     </Card>
   )
-}
+})
 
-export const SummaryListAsACardClickableWithoutActions: Story = {
+export const SummaryListAsACardClickableWithoutActions = meta.story({
   name: 'Summary list as a card (clickable) without actions',
   render: (args) => (
     <Card clickable>
@@ -373,9 +363,9 @@ export const SummaryListAsACardClickableWithoutActions: Story = {
       </SummaryList>
     </Card>
   )
-}
+})
 
-export const SummaryListAsACardFeatureWithActions: Story = {
+export const SummaryListAsACardFeatureWithActions = meta.story({
   name: 'Summary list as a card (feature) with actions',
   render: (args) => (
     <Card feature>
@@ -404,9 +394,9 @@ export const SummaryListAsACardFeatureWithActions: Story = {
       </SummaryList>
     </Card>
   )
-}
+})
 
-export const SummaryListAsACardSecondaryWithActions: Story = {
+export const SummaryListAsACardSecondaryWithActions = meta.story({
   name: 'Summary list as a card (secondary) with actions',
   render: (args) => (
     <Card secondary>
@@ -435,9 +425,9 @@ export const SummaryListAsACardSecondaryWithActions: Story = {
       </SummaryList>
     </Card>
   )
-}
+})
 
-export const SummaryListAsACardWithMultipleActions: Story = {
+export const SummaryListAsACardWithMultipleActions = meta.story({
   name: 'Summary list as a card with multiple actions',
   parameters: {
     width: 'full'
@@ -505,4 +495,4 @@ export const SummaryListAsACardWithMultipleActions: Story = {
       </SummaryList>
     </Card>
   )
-}
+})
