@@ -1,32 +1,22 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { Footer } from '#components/navigation/footer/index.js'
 import { BodyText } from '#components/typography/BodyText.js'
 
-const meta: Meta<typeof Footer> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Navigation/Footer',
   component: Footer,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the footer component and when to use it, visit the [design system in
-          the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/footer) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the footer component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/footer) for guidance, examples and options.'
     },
     layout: 'fullscreen',
     width: false
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof Footer>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Footer default',
   render: (args) => (
     <Footer {...args}>
@@ -39,14 +29,14 @@ export const Default: Story = {
       </Footer.Meta>
     </Footer>
   )
-}
+})
 
-export const WithCopyrightTextOnly: Story = {
+export const WithCopyrightTextOnly = meta.story({
   name: 'Footer with copyright text only',
   render: (args) => <Footer {...args}></Footer>
-}
+})
 
-export const WithCopyrightTextCustom: Story = {
+export const WithCopyrightTextCustom = meta.story({
   name: 'Footer with custom copyright text',
   render: (args) => (
     <Footer {...args}>
@@ -55,9 +45,9 @@ export const WithCopyrightTextCustom: Story = {
       </Footer.Meta>
     </Footer>
   )
-}
+})
 
-export const WithMetaAndNavigation: Story = {
+export const WithMetaAndNavigation = meta.story({
   name: 'Footer with meta and navigation',
   render: (args) => (
     <Footer {...args}>
@@ -105,14 +95,14 @@ export const WithMetaAndNavigation: Story = {
       </Footer.Meta>
     </Footer>
   )
-}
+})
 
-export const WithMetaLinksOnly: Story = {
+export const WithMetaLinksOnly = meta.story({
   name: 'Footer with meta (links only)',
-  render: Default.render
-}
+  render: Default.input.render
+})
 
-export const WithMetaLinksAndHTML: Story = {
+export const WithMetaLinksAndHTML = meta.story({
   name: 'Footer with meta (links and custom HTML)',
   render: (args) => (
     <Footer {...args}>
@@ -130,9 +120,9 @@ export const WithMetaLinksAndHTML: Story = {
       </Footer.Meta>
     </Footer>
   )
-}
+})
 
-export const WithMultipleNavigationGroups: Story = {
+export const WithMultipleNavigationGroups = meta.story({
   name: 'Footer with multiple navigation groups',
   render: (args) => (
     <Footer {...args}>
@@ -170,9 +160,9 @@ export const WithMultipleNavigationGroups: Story = {
       </Footer.List>
     </Footer>
   )
-}
+})
 
-export const WithMultipleNavigationGroupsCustomHTML: Story = {
+export const WithMultipleNavigationGroupsCustomHTML = meta.story({
   name: 'Footer with multiple navigation groups and custom HTML',
   render: (args) => (
     <Footer columns="3" {...args}>
@@ -209,9 +199,9 @@ export const WithMultipleNavigationGroupsCustomHTML: Story = {
       </Footer.Meta>
     </Footer>
   )
-}
+})
 
-export const WithMultipleTitledNavigationGroups: Story = {
+export const WithMultipleTitledNavigationGroups = meta.story({
   name: 'Footer with multiple titled navigation groups',
   render: (args) => (
     <Footer {...args}>
@@ -238,9 +228,9 @@ export const WithMultipleTitledNavigationGroups: Story = {
       </Footer.List>
     </Footer>
   )
-}
+})
 
-export const WithSingleNavigationGroup: Story = {
+export const WithSingleNavigationGroup = meta.story({
   name: 'Footer with single navigation group',
   render: (args) => (
     <Footer {...args}>
@@ -253,4 +243,4 @@ export const WithSingleNavigationGroup: Story = {
       </Footer.List>
     </Footer>
   )
-}
+})

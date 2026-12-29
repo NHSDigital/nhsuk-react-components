@@ -1,30 +1,20 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { Pagination } from '#components/navigation/pagination/index.js'
 
-const meta: Meta<typeof Pagination> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Navigation/Pagination',
   component: Pagination,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the pagination component and when to use it, visit the [design system
-          in the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/pagination) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the pagination component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/pagination) for guidance, examples and options.'
     },
     width: 'full'
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof Pagination>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Pagination default',
   render: (args) => (
     <Pagination {...args}>
@@ -32,27 +22,27 @@ export const Default: Story = {
       <Pagination.Item href="/section/symptoms" labelText="Symptoms" next />
     </Pagination>
   )
-}
+})
 
-export const WithOnlyNext: Story = {
+export const WithOnlyNext = meta.story({
   name: 'Pagination with only next',
   render: (args) => (
     <Pagination {...args}>
       <Pagination.Item href="/section/treatments" labelText="Symptoms" next />
     </Pagination>
   )
-}
+})
 
-export const WithOnlyPrevious: Story = {
+export const WithOnlyPrevious = meta.story({
   name: 'Pagination with only previous',
   render: (args) => (
     <Pagination {...args}>
       <Pagination.Item href="/section/treatments" labelText="Treatments" previous />
     </Pagination>
   )
-}
+})
 
-export const WithTranslations: Story = {
+export const WithTranslations = meta.story({
   name: 'Pagination with translations',
   render: (args) => (
     <Pagination {...args}>
@@ -64,9 +54,9 @@ export const WithTranslations: Story = {
       </Pagination.Item>
     </Pagination>
   )
-}
+})
 
-export const Numbered: Story = {
+export const Numbered = meta.story({
   name: 'Pagination numbered',
   render: (args) => (
     <Pagination {...args}>
@@ -77,9 +67,9 @@ export const Numbered: Story = {
       <Pagination.Link href="/results?page=3" next />
     </Pagination>
   )
-}
+})
 
-export const NumberedFirstPage: Story = {
+export const NumberedFirstPage = meta.story({
   name: 'Pagination numbered first page',
   render: (args) => (
     <Pagination {...args}>
@@ -89,9 +79,9 @@ export const NumberedFirstPage: Story = {
       <Pagination.Link href="/results?page=2" next />
     </Pagination>
   )
-}
+})
 
-export const NumberedLastPage: Story = {
+export const NumberedLastPage = meta.story({
   name: 'Pagination numbered last page',
   render: (args) => (
     <Pagination {...args}>
@@ -101,9 +91,9 @@ export const NumberedLastPage: Story = {
       <Pagination.Item href="/results?page=3" number={3} current />
     </Pagination>
   )
-}
+})
 
-export const NumberedWithManyPages: Story = {
+export const NumberedWithManyPages = meta.story({
   name: 'Pagination numbered with many pages',
   render: (args) => (
     <Pagination {...args}>
@@ -120,9 +110,9 @@ export const NumberedWithManyPages: Story = {
       <Pagination.Link href="/results?page=11" next />
     </Pagination>
   )
-}
+})
 
-export const NumberedWithTranslations: Story = {
+export const NumberedWithTranslations = meta.story({
   name: 'Pagination numbered with translations',
   render: (args) => (
     <Pagination {...args}>
@@ -137,4 +127,4 @@ export const NumberedWithTranslations: Story = {
       </Pagination.Link>
     </Pagination>
   )
-}
+})

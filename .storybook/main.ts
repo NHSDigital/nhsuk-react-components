@@ -1,9 +1,8 @@
-import { type StorybookConfig } from '@storybook/react-vite'
+import { defineMain } from '@storybook/react-vite/node'
 import preserveDirectives from 'rollup-preserve-directives'
 import { type InlineConfig, mergeConfig } from 'vite'
-import tsConfigPaths from 'vite-tsconfig-paths'
 
-const config: StorybookConfig = {
+export default defineMain({
   addons: ['@storybook/addon-docs'],
   features: {
     actions: false,
@@ -21,22 +20,27 @@ const config: StorybookConfig = {
           plugins: [preserveDirectives()]
         }
       },
-      css: {
-        preprocessorOptions: {
-          scss: {
-            quietDeps: true,
-            loadPaths: ['node_modules']
-          }
-        }
-      },
       oxc: {
         jsx: {
           runtime: 'automatic'
         }
       },
-      plugins: [tsConfigPaths()]
+      resolve: {
+        tsconfigPaths: true
+      }
     } satisfies InlineConfig)
-  }
-}
-
-export default config
+  },
+  storySorts: [
+    {
+      order: [
+        'Welcome',
+        'Migration Guides',
+        'Form Elements',
+        'Content Presentation',
+        'Navigation',
+        'Layout',
+        'Patterns'
+      ]
+    }
+  ]
+})

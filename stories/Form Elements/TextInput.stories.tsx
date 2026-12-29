@@ -1,23 +1,16 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { Button } from '#components/form-elements/button/Button.js'
 import { TextInput, type TextInputProps } from '#components/form-elements/text-input/index.js'
 
-const meta: Meta<typeof TextInput> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Form Elements/Text input',
   component: TextInput,
   excludeStories: /^Example/,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the text input component and when to use it, visit the [design system
-          in the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/text-input) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the text input component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/text-input) for guidance, examples and options.'
     }
   },
   args: {
@@ -29,16 +22,13 @@ const meta: Meta<typeof TextInput> = {
   argTypes: {
     ref: { table: { disable: true } }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof TextInput>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Text input default'
-}
+})
 
-export const WithHint: Story = {
+export const WithHint = meta.story({
   name: 'Text input with hint',
   args: {
     label: 'What is your NHS number?',
@@ -52,9 +42,9 @@ export const WithHint: Story = {
       </>
     )
   }
-}
+})
 
-export const WithError: Story = {
+export const WithError = meta.story({
   name: 'Text input with error message',
   args: {
     label: 'What is your NHS number?',
@@ -63,9 +53,9 @@ export const WithError: Story = {
     inputMode: 'numeric',
     spellCheck: false
   }
-}
+})
 
-export const WithErrorAndHint: Story = {
+export const WithErrorAndHint = meta.story({
   name: 'Text input with error message and hint',
   args: {
     label: 'What is your NHS number?',
@@ -80,9 +70,9 @@ export const WithErrorAndHint: Story = {
       </>
     )
   }
-}
+})
 
-export const WithWidthModifier: Story = {
+export const WithWidthModifier = meta.story({
   name: 'Text input with width modifier',
   args: {
     label: 'What is your NHS number?',
@@ -97,27 +87,27 @@ export const WithWidthModifier: Story = {
       </>
     )
   }
-}
+})
 
-export const WithPrefix: Story = {
+export const WithPrefix = meta.story({
   name: 'Text input with prefix',
   args: {
     label: 'Cost in pounds',
     prefix: '£',
     width: 5
   }
-}
+})
 
-export const WithSuffix: Story = {
+export const WithSuffix = meta.story({
   name: 'Text input with suffix',
   args: {
     label: 'Weight in kilograms',
     suffix: 'kg',
     width: 5
   }
-}
+})
 
-export const WithPrefixAndSuffix: Story = {
+export const WithPrefixAndSuffix = meta.story({
   name: 'Text input with prefix and suffix',
   args: {
     label: 'Cost per item, in pounds',
@@ -125,9 +115,9 @@ export const WithPrefixAndSuffix: Story = {
     suffix: 'per item',
     width: 5
   }
-}
+})
 
-export const WithPrefixAndSuffixAndError: Story = {
+export const WithPrefixAndSuffixAndError = meta.story({
   name: 'Text input with prefix and suffix and error message',
   args: {
     label: 'Cost per item, in pounds',
@@ -136,9 +126,9 @@ export const WithPrefixAndSuffixAndError: Story = {
     suffix: 'per item',
     width: 5
   }
-}
+})
 
-export const WithButton: Story = {
+export const WithButton = meta.story({
   name: 'Text input with button',
   args: {
     label: 'What is your NHS number?',
@@ -154,9 +144,9 @@ export const WithButton: Story = {
       )
     }
   }
-}
+})
 
-export const WithButtonAndError: Story = {
+export const WithButtonAndError = meta.story({
   name: 'Text input with button and error message',
   args: {
     label: 'What is your NHS number?',
@@ -173,7 +163,7 @@ export const WithButtonAndError: Story = {
       )
     }
   }
-}
+})
 
 export const ExampleEmail = (args: TextInputProps) => (
   <TextInput

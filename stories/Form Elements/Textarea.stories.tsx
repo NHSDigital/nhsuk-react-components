@@ -1,21 +1,14 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { Textarea } from '#components/form-elements/textarea/index.js'
 
-const meta: Meta<typeof Textarea> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Form Elements/Textarea',
   component: Textarea,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the textarea component and when to use it, visit the [design system in
-          the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/textarea) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the textarea component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/textarea) for guidance, examples and options.'
     }
   },
   args: {
@@ -25,40 +18,37 @@ const meta: Meta<typeof Textarea> = {
     name: 'example',
     rows: 5
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof Textarea>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Textarea default'
-}
+})
 
-export const WithHint: Story = {
+export const WithHint = meta.story({
   name: 'Textarea with hint',
   args: {
     hint: 'Do not include personal information, like your name, date of birth or NHS number'
   }
-}
+})
 
-export const WithError: Story = {
+export const WithError = meta.story({
   name: 'Textarea with error message',
   args: {
     error: 'You must provide an explanation'
   }
-}
+})
 
-export const WithErrorAndHint: Story = {
+export const WithErrorAndHint = meta.story({
   name: 'Textarea with error and hint text',
   args: {
     error: 'You must provide an explanation',
     hint: 'Do not include personal information, like your name, date of birth or NHS number'
   }
-}
+})
 
-export const WithAutoCompleteAttribute: Story = {
+export const WithAutoCompleteAttribute = meta.story({
   name: 'Textarea with autocomplete attribute',
   args: {
     autoComplete: 'street-address'
   }
-}
+})

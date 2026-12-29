@@ -1,10 +1,10 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
 import { type FC, type ReactNode } from 'react'
 
 import { HintText } from '#components/form-elements/hint-text/index.js'
 import { Col, Container, Row } from '#components/layout/index.js'
 import { SkipLink } from '#components/navigation/skip-link/index.js'
+
+import preview from '../../.storybook/preview.js'
 
 const CodeText: FC<{ children: ReactNode }> = ({ children }) => (
   <span
@@ -22,19 +22,13 @@ const CodeText: FC<{ children: ReactNode }> = ({ children }) => (
   </span>
 )
 
-const meta: Meta<typeof SkipLink> = {
+const meta = preview.meta({
   title: 'Navigation/Skip link',
   component: SkipLink,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the skip link component and when to use it, visit the [design system
-          in the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/skip-link) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the skip link component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/skip-link) for guidance, examples and options.'
     },
     layout: 'fullscreen',
     width: false
@@ -61,9 +55,6 @@ const meta: Meta<typeof SkipLink> = {
       </Container>
     </>
   )
-}
+})
 
-export default meta
-type Story = StoryObj<typeof SkipLink>
-
-export const Default: Story = {}
+export const Default = meta.story()

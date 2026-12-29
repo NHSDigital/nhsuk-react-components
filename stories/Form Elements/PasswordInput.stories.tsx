@@ -1,21 +1,14 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { PasswordInput } from '#components/form-elements/password-input/index.js'
 
-const meta: Meta<typeof PasswordInput> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Form Elements/Password input',
   component: PasswordInput,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the password input component and when to use it, visit the [design
-          system in the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/password-input) for
-          guidance, examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the password input component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/password-input) for guidance, examples and options.'
     }
   },
   args: {
@@ -27,38 +20,35 @@ const meta: Meta<typeof PasswordInput> = {
   argTypes: {
     ref: { table: { disable: true } }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof PasswordInput>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Password input default'
-}
+})
 
-export const WithHint: Story = {
+export const WithHint = meta.story({
   name: 'Password input with hint',
   args: {
     hint: 'It probably has some letters, numbers and maybe even some symbols in it'
   }
-}
+})
 
-export const WithError: Story = {
+export const WithError = meta.story({
   name: 'Password input with error message',
   args: {
     error: 'Enter a password'
   }
-}
+})
 
-export const WithErrorAndHint: Story = {
+export const WithErrorAndHint = meta.story({
   name: 'Password input with error message and hint',
   args: {
     error: 'Enter a password',
     hint: 'It probably has some letters, numbers and maybe even some symbols in it'
   }
-}
+})
 
-export const WithTranslations: Story = {
+export const WithTranslations = meta.story({
   name: 'Password input with translations',
   args: {
     label: 'Cyfrinair',
@@ -71,4 +61,4 @@ export const WithTranslations: Story = {
       passwordHiddenAnnouncement: "Mae eich cyfrinair wedi'i guddio."
     }
   }
-}
+})

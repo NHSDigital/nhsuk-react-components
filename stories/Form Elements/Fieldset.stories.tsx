@@ -1,30 +1,20 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { Fieldset } from '#components/form-elements/fieldset/index.js'
 import { TextInput } from '#components/form-elements/text-input/index.js'
 
-const meta: Meta<typeof Fieldset> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Form Elements/Fieldset',
   component: Fieldset,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the fieldset component and when to use it, visit the [design system in
-          the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/fieldset) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the fieldset component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/fieldset) for guidance, examples and options.'
     }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof Fieldset>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Fieldset default',
   render: (args) => (
     <Fieldset {...args}>
@@ -59,9 +49,9 @@ export const Default: Story = {
       />
     </Fieldset>
   )
-}
+})
 
-export const WithCustomLegendSizeS: Story = {
+export const WithCustomLegendSizeS = meta.story({
   name: 'Fieldset with size S legend',
   render: (args) => (
     <Fieldset {...args}>
@@ -70,9 +60,9 @@ export const WithCustomLegendSizeS: Story = {
       </Fieldset.Legend>
     </Fieldset>
   )
-}
+})
 
-export const WithCustomLegendSizeM: Story = {
+export const WithCustomLegendSizeM = meta.story({
   name: 'Fieldset with size M legend',
   render: (args) => (
     <Fieldset {...args}>
@@ -81,9 +71,9 @@ export const WithCustomLegendSizeM: Story = {
       </Fieldset.Legend>
     </Fieldset>
   )
-}
+})
 
-export const WithCustomLegendSizeL: Story = {
+export const WithCustomLegendSizeL = meta.story({
   name: 'Fieldset with size L legend',
   render: (args) => (
     <Fieldset {...args}>
@@ -92,9 +82,9 @@ export const WithCustomLegendSizeL: Story = {
       </Fieldset.Legend>
     </Fieldset>
   )
-}
+})
 
-export const WithCustomLegendSizeXL: Story = {
+export const WithCustomLegendSizeXL = meta.story({
   name: 'Fieldset with size XL legend',
   render: (args) => (
     <Fieldset {...args}>
@@ -103,4 +93,4 @@ export const WithCustomLegendSizeXL: Story = {
       </Fieldset.Legend>
     </Fieldset>
   )
-}
+})

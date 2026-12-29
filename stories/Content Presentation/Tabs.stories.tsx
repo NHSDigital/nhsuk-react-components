@@ -1,29 +1,20 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { Tabs } from '#components/content-presentation/tabs/index.js'
 
-const meta: Meta<typeof Tabs> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Content Presentation/Tabs',
   component: Tabs,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the tabs component and when to use it, visit the [design system in the
-          NHS digital service manual](https://service-manual.nhs.uk/design-system/components/tabs)
-          for guidance, examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the tabs component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/tabs) for guidance, examples and options.'
     },
     width: 'full'
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof Tabs>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Tabs default',
   render: (args) => (
     <Tabs {...args}>
@@ -47,4 +38,4 @@ export const Default: Story = {
       </Tabs.Contents>
     </Tabs>
   )
-}
+})

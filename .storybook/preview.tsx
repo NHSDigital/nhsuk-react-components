@@ -1,11 +1,17 @@
-import { Description, Stories, Subtitle, Title } from '@storybook/addon-docs/blocks'
-import { type Preview } from '@storybook/react-vite'
+import addonDocs, { type DocsTypes } from '@storybook/addon-docs'
+import {
+  Description,
+  Markdown,
+  Stories,
+  Subtitle,
+  Title,
+  useOf
+} from '@storybook/addon-docs/blocks'
+import { definePreview } from '@storybook/react-vite'
 
 import { Col, type ColProps, Container, Row } from '#components/layout/index.js'
 
-import './storybook.scss'
-
-const preview: Preview = {
+export default definePreview({
   decorators: (Story, { parameters }) => {
     const { width } = parameters as {
       width?: ColProps['width'] | false
@@ -37,32 +43,24 @@ const preview: Preview = {
     },
     docs: {
       codePanel: true,
-      page: () => (
-        <>
-          <Title />
-          <Subtitle />
-          <Description />
-          <Stories />
-        </>
-      )
+      page: function DocsPage() {
+        const { preparedMeta } = useOf('meta', ['meta'])
+        const { docs }: DocsTypes['parameters'] = preparedMeta.parameters
+
+        return (
+          <>
+            <Title />
+            <Subtitle>{docs?.subtitle ? <Markdown>{docs.subtitle}</Markdown> : null}</Subtitle>
+            <Description />
+            <Stories />
+          </>
+        )
+      }
     },
     width: 'two-thirds',
     layout: 'fullscreen',
     initialGlobals: {
       backgrounds: { value: 'light' }
-    },
-    options: {
-      storySort: {
-        order: [
-          'Welcome',
-          'Migration Guides',
-          'Form Elements',
-          'Content Presentation',
-          'Navigation',
-          'Layout',
-          'Patterns'
-        ]
-      }
     },
     viewport: {
       options: {
@@ -117,7 +115,6 @@ const preview: Preview = {
       }
     }
   },
-  tags: ['autodocs']
-}
-
-export default preview
+  tags: ['autodocs'],
+  addons: [addonDocs()]
+})

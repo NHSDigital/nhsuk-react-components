@@ -1,21 +1,14 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { InsetText } from '#components/content-presentation/inset-text/index.js'
 
-const meta: Meta<typeof InsetText> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Content Presentation/Inset text',
   component: InsetText,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the inset text component and when to use it, visit the [design system
-          in the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/inset-text) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the inset text component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/inset-text) for guidance, examples and options.'
     }
   },
   render: (args) => (
@@ -29,9 +22,6 @@ const meta: Meta<typeof InsetText> = {
       </p>
     </InsetText>
   )
-}
+})
 
-export default meta
-type Story = StoryObj<typeof InsetText>
-
-export const Default: Story = {}
+export const Default = meta.story()

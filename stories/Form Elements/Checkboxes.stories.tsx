@@ -1,5 +1,3 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
 import { type ChangeEvent, Fragment, useState } from 'react'
 
 import { SummaryList } from '#components/content-presentation/summary-list/index.js'
@@ -8,21 +6,16 @@ import { Fieldset } from '#components/form-elements/fieldset/Fieldset.js'
 import { BodyText } from '#components/typography/BodyText.js'
 import { Heading } from '#components/typography/Heading.js'
 
+import preview from '../../.storybook/preview.js'
 import { ExampleEmail, ExampleMobilePhoneNumber, ExamplePhoneNumber } from './TextInput.stories.js'
 
-const meta: Meta<typeof Checkboxes> = {
+const meta = preview.meta({
   title: 'Form Elements/Checkboxes',
   component: Checkboxes,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the checkboxes component and when to use it, visit the [design system
-          in the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/checkboxes) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the checkboxes component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/checkboxes) for guidance, examples and options.'
     }
   },
   args: {
@@ -30,12 +23,9 @@ const meta: Meta<typeof Checkboxes> = {
     legendProps: { isPageHeading: true, size: 'l' },
     name: 'example'
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof Checkboxes>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Checkboxes default',
   args: {
     hint: 'Select all options that are relevant to you',
@@ -48,20 +38,20 @@ export const Default: Story = {
       <Checkboxes.Item value="text">Text message</Checkboxes.Item>
     </Checkboxes>
   )
-}
+})
 
-export const Small: Story = {
+export const Small = meta.story({
   name: 'Checkboxes small',
   args: {
-    ...Default.args,
+    ...Default.input.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small',
     small: true
   },
-  render: Default.render
-}
+  render: Default.input.render
+})
 
-export const WithCaption: Story = {
+export const WithCaption = meta.story({
   name: 'Checkboxes with caption',
   args: {
     legend: (
@@ -72,13 +62,13 @@ export const WithCaption: Story = {
     ),
     name: 'with-caption'
   },
-  render: Default.render
-}
+  render: Default.input.render
+})
 
-export const SmallWithCaption: Story = {
+export const SmallWithCaption = meta.story({
   name: 'Checkboxes with caption, small',
   args: {
-    ...WithCaption.args,
+    ...WithCaption.input.args,
     legend: (
       <>
         <span className="nhsuk-caption-m">About you</span> How do you want to be contacted about
@@ -89,10 +79,10 @@ export const SmallWithCaption: Story = {
     name: 'small-with-caption',
     small: true
   },
-  render: WithCaption.render
-}
+  render: WithCaption.input.render
+})
 
-export const WithHint: Story = {
+export const WithHint = meta.story({
   name: 'Checkboxes with hint',
   args: {
     legend: 'What is your nationality?',
@@ -106,20 +96,20 @@ export const WithHint: Story = {
       <Checkboxes.Item value="other">Citizen of another country</Checkboxes.Item>
     </Checkboxes>
   )
-}
+})
 
-export const SmallWithHint: Story = {
+export const SmallWithHint = meta.story({
   name: 'Checkboxes with hint, small',
   args: {
-    ...WithHint.args,
+    ...WithHint.input.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-hint',
     small: true
   },
-  render: WithHint.render
-}
+  render: WithHint.input.render
+})
 
-export const WithHintOnItems: Story = {
+export const WithHintOnItems = meta.story({
   name: 'Checkboxes with hints on items',
   args: {
     legend: 'What is your nationality?',
@@ -135,61 +125,61 @@ export const WithHintOnItems: Story = {
       <Checkboxes.Item value="other">Citizen of another country</Checkboxes.Item>
     </Checkboxes>
   )
-}
+})
 
-export const SmallWithHintOnItems: Story = {
+export const SmallWithHintOnItems = meta.story({
   name: 'Checkboxes with hints on items, small',
   args: {
-    ...WithHintOnItems.args,
+    ...WithHintOnItems.input.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-hint-on-items',
     small: true
   },
-  render: WithHintOnItems.render
-}
+  render: WithHintOnItems.input.render
+})
 
-export const WithError: Story = {
+export const WithError = meta.story({
   name: 'Checkboxes with error message',
   args: {
     error: 'Select how you want to be contacted',
     name: 'with-error'
   },
-  render: Default.render
-}
+  render: Default.input.render
+})
 
-export const SmallWithError: Story = {
+export const SmallWithError = meta.story({
   name: 'Checkboxes with error message, small',
   args: {
-    ...WithError.args,
+    ...WithError.input.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-error',
     small: true
   },
-  render: WithError.render
-}
+  render: WithError.input.render
+})
 
-export const WithHintAndError: Story = {
+export const WithHintAndError = meta.story({
   name: 'Checkboxes with error message and hint',
   args: {
     hint: 'Select all options that are relevant to you',
     error: 'Select how you want to be contacted',
     name: 'with-hint-and-error'
   },
-  render: Default.render
-}
+  render: Default.input.render
+})
 
-export const SmallWithHintAndError: Story = {
+export const SmallWithHintAndError = meta.story({
   name: 'Checkboxes with error message and hint, small',
   args: {
-    ...WithHintAndError.args,
+    ...WithHintAndError.input.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-hint-and-error',
     small: true
   },
-  render: WithHintAndError.render
-}
+  render: WithHintAndError.input.render
+})
 
-export const WithDisabledItem: Story = {
+export const WithDisabledItem = meta.story({
   name: 'Checkboxes with disabled item',
   args: {
     name: 'with-disabled-item'
@@ -203,20 +193,20 @@ export const WithDisabledItem: Story = {
       </Checkboxes.Item>
     </Checkboxes>
   )
-}
+})
 
-export const SmallWithDisabledItem: Story = {
+export const SmallWithDisabledItem = meta.story({
   name: 'Checkboxes with disabled item, small',
   args: {
-    ...WithDisabledItem.args,
+    ...WithDisabledItem.input.args,
     legendProps: { isPageHeading: true, size: 'm' },
     name: 'small-with-disabled-item',
     small: true
   },
-  render: WithDisabledItem.render
-}
+  render: WithDisabledItem.input.render
+})
 
-export const WithValues: Story = {
+export const WithValues = meta.story({
   name: 'Checkboxes with pre-checked values',
   args: {
     name: 'with-values'
@@ -232,9 +222,9 @@ export const WithValues: Story = {
       </Checkboxes.Item>
     </Checkboxes>
   )
-}
+})
 
-export const WithValueStateControlled: Story = {
+export const WithValueStateControlled = meta.story({
   name: 'Checkboxes with pre-checked values state, controlled',
   parameters: {
     chromatic: {
@@ -281,9 +271,9 @@ export const WithValueStateControlled: Story = {
       </>
     )
   }
-}
+})
 
-export const WithConditionalContent: Story = {
+export const WithConditionalContent = meta.story({
   name: 'Checkboxes with conditional content',
   args: {
     hint: 'Select all options that are relevant to you',
@@ -302,9 +292,9 @@ export const WithConditionalContent: Story = {
       </Checkboxes.Item>
     </Checkboxes>
   )
-}
+})
 
-export const WithConditionalContentValues: Story = {
+export const WithConditionalContentValues = meta.story({
   name: 'Checkboxes with conditional content and pre-checked values',
   args: {
     name: 'with-conditional-content-values'
@@ -330,9 +320,9 @@ export const WithConditionalContentValues: Story = {
       </Checkboxes.Item>
     </Checkboxes>
   )
-}
+})
 
-export const WithConditionalContentValuesStateControlled: Story = {
+export const WithConditionalContentValuesStateControlled = meta.story({
   name: 'Checkboxes with conditional content and pre-checked values state, controlled',
   args: {
     name: 'with-conditional-content-values-state-controlled'
@@ -434,19 +424,19 @@ export const WithConditionalContentValuesStateControlled: Story = {
       </>
     )
   }
-}
+})
 
-export const WithConditionalContentError: Story = {
+export const WithConditionalContentError = meta.story({
   name: 'Checkboxes with conditional content, error message',
   args: {
     hint: 'Select all options that are relevant to you',
     error: 'Select how you like to be contacted',
     name: 'with-conditional-content-error'
   },
-  render: WithConditionalContent.render
-}
+  render: WithConditionalContent.input.render
+})
 
-export const WithConditionalContentErrorNested: Story = {
+export const WithConditionalContentErrorNested = meta.story({
   name: 'Checkboxes with conditional content, error message (nested)',
   args: {
     hint: 'Select all options that are relevant to you',
@@ -469,9 +459,9 @@ export const WithConditionalContentErrorNested: Story = {
       </Checkboxes.Item>
     </Checkboxes>
   )
-}
+})
 
-export const WithExclusiveNoneOption: Story = {
+export const WithExclusiveNoneOption = meta.story({
   name: 'Checkboxes with "none of the above" option',
   args: {
     legend: 'How do you want to be contacted about this?',
@@ -489,9 +479,9 @@ export const WithExclusiveNoneOption: Story = {
       </Checkboxes.Item>
     </Checkboxes>
   )
-}
+})
 
-export const WithExclusiveNoneOptionConditional: Story = {
+export const WithExclusiveNoneOptionConditional = meta.story({
   name: 'Checkboxes with "none of the above" option, conditional content',
   args: {
     legend: 'How do you want to be contacted about this?',
@@ -515,9 +505,9 @@ export const WithExclusiveNoneOptionConditional: Story = {
       </Checkboxes.Item>
     </Checkboxes>
   )
-}
+})
 
-export const WithExclusiveNoneOptionNamed: Story = {
+export const WithExclusiveNoneOptionNamed = meta.story({
   name: 'Checkboxes with "none of the above" option (named groups)',
   args: {
     name: 'with-exclusive-none-option-named'
@@ -591,9 +581,9 @@ export const WithExclusiveNoneOptionNamed: Story = {
       </Checkboxes>
     </Fieldset>
   )
-}
+})
 
-export const NoIDSupplied: Story = {
+export const NoIDSupplied = meta.story({
   name: 'Checkboxes with no ID supplied',
   parameters: {
     chromatic: {
@@ -649,9 +639,9 @@ export const NoIDSupplied: Story = {
       </>
     )
   }
-}
+})
 
-export const NameSupplied: Story = {
+export const NameSupplied = meta.story({
   name: 'Checkboxes with name supplied',
   parameters: {
     chromatic: {
@@ -707,9 +697,9 @@ export const NameSupplied: Story = {
       </>
     )
   }
-}
+})
 
-export const IDPrefixSupplied: Story = {
+export const IDPrefixSupplied = meta.story({
   name: 'Checkboxes with ID prefix supplied',
   parameters: {
     chromatic: {
@@ -766,9 +756,9 @@ export const IDPrefixSupplied: Story = {
       </>
     )
   }
-}
+})
 
-export const IDPrefixAndNameSupplied: Story = {
+export const IDPrefixAndNameSupplied = meta.story({
   name: 'Checkboxes with ID prefix and name supplied',
   parameters: {
     chromatic: {
@@ -825,9 +815,9 @@ export const IDPrefixAndNameSupplied: Story = {
       </>
     )
   }
-}
+})
 
-export const OnChangeHandler: Story = {
+export const OnChangeHandler = meta.story({
   name: 'Checkboxes change handler',
   args: {
     name: 'change-handler'
@@ -871,4 +861,4 @@ export const OnChangeHandler: Story = {
       </>
     )
   }
-}
+})

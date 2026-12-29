@@ -1,29 +1,19 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { WarningCallout } from '#components/content-presentation/warning-callout/index.js'
 
-const meta: Meta<typeof WarningCallout> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Content Presentation/Warning callout',
   component: WarningCallout,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the warning callout component and when to use it, visit the [design
-          system in the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/warning-callout) for
-          guidance, examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the warning callout component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/warning-callout) for guidance, examples and options.'
     }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof WarningCallout>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Warning callout default',
   render: (args) => (
     <WarningCallout {...args}>
@@ -34,9 +24,9 @@ export const Default: Story = {
       </p>
     </WarningCallout>
   )
-}
+})
 
-export const WithCustomHeading: Story = {
+export const WithCustomHeading = meta.story({
   name: 'Warning callout with custom heading',
   render: (args) => (
     <WarningCallout {...args}>
@@ -47,9 +37,9 @@ export const WithCustomHeading: Story = {
       </p>
     </WarningCallout>
   )
-}
+})
 
-export const WithCustomHeadingLevel: Story = {
+export const WithCustomHeadingLevel = meta.story({
   name: 'Warning callout with custom heading level',
   render: (args) => (
     <WarningCallout {...args}>
@@ -60,4 +50,4 @@ export const WithCustomHeadingLevel: Story = {
       </p>
     </WarningCallout>
   )
-}
+})

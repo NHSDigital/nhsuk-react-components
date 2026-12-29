@@ -55,7 +55,6 @@ updates:
           - '@storybook/*'
           - 'del-cli'
           - 'outdent'
-          - 'sass-embedded'
           - 'storybook'
           - 'vite'
           - 'vite-*'

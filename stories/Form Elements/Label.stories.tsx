@@ -1,21 +1,14 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { Label } from '#components/form-elements/label/index.js'
 
-const meta: Meta<typeof Label> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Form Elements/Label',
   component: Label,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the label component and when to use it, visit the [design system in
-          the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/label) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the label component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/label) for guidance, examples and options.'
     }
   },
   args: {
@@ -26,42 +19,39 @@ const meta: Meta<typeof Label> = {
   argTypes: {
     size: { control: 'select', options: [undefined, 's', 'm', 'l', 'xl'] }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof Label>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Label default',
   args: {
     size: 'l'
   }
-}
+})
 
-export const WithCustomSizeS: Story = {
+export const WithCustomSizeS = meta.story({
   name: 'Label with size S text',
   args: {
     size: 's'
   }
-}
+})
 
-export const WithCustomSizeM: Story = {
+export const WithCustomSizeM = meta.story({
   name: 'Label with size M text',
   args: {
     size: 'm'
   }
-}
+})
 
-export const WithCustomSizeL: Story = {
+export const WithCustomSizeL = meta.story({
   name: 'Label with size L text',
   args: {
     size: 'l'
   }
-}
+})
 
-export const WithCustomSizeXL: Story = {
+export const WithCustomSizeXL = meta.story({
   name: 'Label with size XL text',
   args: {
     size: 'xl'
   }
-}
+})

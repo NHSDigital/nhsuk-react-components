@@ -1,29 +1,19 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { DoAndDontList } from '#components/content-presentation/do-and-dont-list/index.js'
 
-const meta: Meta<typeof DoAndDontList> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: "Content Presentation/Do and Don't list",
   component: DoAndDontList,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the do and don&apos;t list component and when to use it, visit the
-          [design system in the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/do-and-dont-lists) for
-          guidance, examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the do and don&apos;t list component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/do-and-dont-lists) for guidance, examples and options.'
     }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof DoAndDontList>
-
-export const Do: Story = {
+export const Do = meta.story({
   name: "Do and Don't list (do)",
   args: {
     listType: 'do'
@@ -39,9 +29,9 @@ export const Do: Story = {
       </DoAndDontList.Item>
     </DoAndDontList>
   )
-}
+})
 
-export const Dont: Story = {
+export const Dont = meta.story({
   name: "Do and Don't list (don't)",
   args: {
     listType: 'dont'
@@ -56,9 +46,9 @@ export const Dont: Story = {
       </DoAndDontList.Item>
     </DoAndDontList>
   )
-}
+})
 
-export const CustomPrefixText: Story = {
+export const CustomPrefixText = meta.story({
   name: "Do and Don't list with custom prefix",
   args: {
     listType: 'dont'
@@ -80,4 +70,4 @@ export const CustomPrefixText: Story = {
       </DoAndDontList.Item>
     </DoAndDontList>
   )
-}
+})

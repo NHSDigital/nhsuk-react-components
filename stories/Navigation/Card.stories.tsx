@@ -1,25 +1,20 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { SummaryList } from '#components/content-presentation/summary-list/index.js'
 import { Tag } from '#components/content-presentation/tag/index.js'
 import { Button } from '#components/form-elements/button/index.js'
+import { type ColProps } from '#components/layout/index.js'
 import { ActionLink } from '#components/navigation/action-link/index.js'
 import { Card } from '#components/navigation/card/index.js'
 import { BodyText, Heading } from '#components/typography/index.js'
 
-const meta: Meta<typeof Card> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Navigation/Card',
   component: Card,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the card component and when to use it, visit the [design system in the
-          NHS digital service manual](https://service-manual.nhs.uk/design-system/components/card)
-          for guidance, examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the card component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/card) for guidance, examples and options.'
     }
   },
   argTypes: {
@@ -36,13 +31,9 @@ const meta: Meta<typeof Card> = {
       options: [undefined, 'non-urgent', 'urgent', 'emergency']
     }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof Card>
-type StoryGroup = StoryObj<typeof Card.GroupItem>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Basic card default',
   render: (args) => (
     <Card {...args}>
@@ -52,9 +43,9 @@ export const Default: Story = {
       </Card.Description>
     </Card>
   )
-}
+})
 
-export const WithCustomHTML: Story = {
+export const WithCustomHTML = meta.story({
   name: 'Basic card with custom HTML',
   render: (args) => (
     <Card {...args}>
@@ -69,9 +60,9 @@ export const WithCustomHTML: Story = {
       <BodyText>For a life-threatening emergency call 999.</BodyText>
     </Card>
   )
-}
+})
 
-export const WithHeadingLink: Story = {
+export const WithHeadingLink = meta.story({
   name: 'Basic card with heading link',
   render: (args) => (
     <Card {...args}>
@@ -83,9 +74,9 @@ export const WithHeadingLink: Story = {
       </Card.Description>
     </Card>
   )
-}
+})
 
-export const WithoutHeading: Story = {
+export const WithoutHeading = meta.story({
   name: 'Basic card without heading',
   render: (args) => (
     <Card {...args}>
@@ -94,9 +85,9 @@ export const WithoutHeading: Story = {
       </Card.Description>
     </Card>
   )
-}
+})
 
-export const WithSummaryList: Story = {
+export const WithSummaryList = meta.story({
   name: 'Basic card with summary list',
   render: (args) => (
     <Card {...args}>
@@ -113,9 +104,9 @@ export const WithSummaryList: Story = {
       </SummaryList>
     </Card>
   )
-}
+})
 
-export const WithSummaryListAndActions: Story = {
+export const WithSummaryListAndActions = meta.story({
   name: 'Basic card with summary list and actions',
   render: (args) => (
     <Card {...args}>
@@ -134,9 +125,9 @@ export const WithSummaryListAndActions: Story = {
       </SummaryList>
     </Card>
   )
-}
+})
 
-export const WithSummaryListAndButton: Story = {
+export const WithSummaryListAndButton = meta.story({
   name: 'Basic card with summary list and button',
   render: (args) => (
     <Card {...args}>
@@ -156,9 +147,9 @@ export const WithSummaryListAndButton: Story = {
       </Button>
     </Card>
   )
-}
+})
 
-export const WithSummaryListAndHeadingLink: Story = {
+export const WithSummaryListAndHeadingLink = meta.story({
   name: 'Basic card with summary list and heading link',
   render: (args) => (
     <Card {...args}>
@@ -177,9 +168,9 @@ export const WithSummaryListAndHeadingLink: Story = {
       </SummaryList>
     </Card>
   )
-}
+})
 
-export const WithSummaryLists: Story = {
+export const WithSummaryLists = meta.story({
   name: 'Basic card with summary lists',
   render: (args) => (
     <Card {...args}>
@@ -206,9 +197,9 @@ export const WithSummaryLists: Story = {
       </SummaryList>
     </Card>
   )
-}
+})
 
-export const ClickableCard: Story = {
+export const ClickableCard = meta.story({
   name: 'Clickable card',
   args: {
     clickable: true
@@ -223,9 +214,9 @@ export const ClickableCard: Story = {
       </Card.Description>
     </Card>
   )
-}
+})
 
-export const NonUrgentCard: Story = {
+export const NonUrgentCard = meta.story({
   name: 'Non-urgent card',
   args: {
     cardType: 'non-urgent'
@@ -247,9 +238,9 @@ export const NonUrgentCard: Story = {
       </p>
     </Card>
   )
-}
+})
 
-export const UrgentCard: Story = {
+export const UrgentCard = meta.story({
   name: 'Urgent card',
   args: {
     cardType: 'urgent'
@@ -272,9 +263,9 @@ export const UrgentCard: Story = {
       </p>
     </Card>
   )
-}
+})
 
-export const EmergencyCard: Story = {
+export const EmergencyCard = meta.story({
   name: 'Emergency card',
   args: {
     cardType: 'emergency'
@@ -293,9 +284,9 @@ export const EmergencyCard: Story = {
       </p>
     </Card>
   )
-}
+})
 
-export const EmergencyCardWithActionLink: Story = {
+export const EmergencyCardWithActionLink = meta.story({
   name: 'Emergency card with action link',
   args: {
     cardType: 'emergency'
@@ -318,9 +309,9 @@ export const EmergencyCardWithActionLink: Story = {
       </ActionLink>
     </Card>
   )
-}
+})
 
-export const CardWithImage: Story = {
+export const CardWithImage = meta.story({
   name: 'Basic card with image',
   args: {
     clickable: true
@@ -339,9 +330,9 @@ export const CardWithImage: Story = {
       </Card.Description>
     </Card>
   )
-}
+})
 
-export const CardWithImageAndCustomHTML: Story = {
+export const CardWithImageAndCustomHTML = meta.story({
   name: 'Basic card with image and custom HTML',
   args: {
     clickable: true
@@ -372,9 +363,9 @@ export const CardWithImageAndCustomHTML: Story = {
       </Card.Description>
     </Card>
   )
-}
+})
 
-export const TopTask: Story = {
+export const TopTask = meta.story({
   name: 'Top task',
   args: {
     clickable: true
@@ -389,9 +380,9 @@ export const TopTask: Story = {
       </Card.Heading>
     </Card>
   )
-}
+})
 
-export const FeatureCard: Story = {
+export const FeatureCard = meta.story({
   name: 'Feature card',
   args: {
     feature: true
@@ -402,9 +393,9 @@ export const FeatureCard: Story = {
       <Card.Description>Feature card description</Card.Description>
     </Card>
   )
-}
+})
 
-export const FeatureCardWithNestedCardAndSummaryList: Story = {
+export const FeatureCardWithNestedCardAndSummaryList = meta.story({
   name: 'Feature card with nested card and summary list',
   args: {
     feature: true
@@ -445,9 +436,9 @@ export const FeatureCardWithNestedCardAndSummaryList: Story = {
       </Card>
     </Card>
   )
-}
+})
 
-export const FeatureCardWithAZContent: Story = {
+export const FeatureCardWithAZContent = meta.story({
   name: 'Feature card with A to Z content',
   args: {
     feature: true
@@ -470,9 +461,9 @@ export const FeatureCardWithAZContent: Story = {
       </ul>
     </Card>
   )
-}
+})
 
-export const PrimaryCardWithChevron: Story = {
+export const PrimaryCardWithChevron = meta.story({
   name: 'Primary card (with chevron)',
   args: {
     primary: true,
@@ -485,9 +476,9 @@ export const PrimaryCardWithChevron: Story = {
       </Card.Heading>
     </Card>
   )
-}
+})
 
-export const PrimaryCardWithChevronAndDescription: Story = {
+export const PrimaryCardWithChevronAndDescription = meta.story({
   name: 'Primary card (with chevron and description)',
   args: {
     primary: true,
@@ -503,9 +494,9 @@ export const PrimaryCardWithChevronAndDescription: Story = {
       </Card.Description>
     </Card>
   )
-}
+})
 
-export const SecondaryCard: Story = {
+export const SecondaryCard = meta.story({
   name: 'Secondary card',
   args: {
     secondary: true,
@@ -521,9 +512,9 @@ export const SecondaryCard: Story = {
       </Card.Description>
     </Card>
   )
-}
+})
 
-export const SecondaryNonClickableWithCustomHTML: Story = {
+export const SecondaryNonClickableWithCustomHTML = meta.story({
   name: 'Secondary non-clickable card with custom HTML',
   args: {
     secondary: true
@@ -542,9 +533,9 @@ export const SecondaryNonClickableWithCustomHTML: Story = {
       </Card.Description>
     </Card>
   )
-}
+})
 
-export const CardGroup: StoryGroup = {
+export const CardGroup = meta.type<{ args: ColProps }>().story({
   name: 'Basic card group',
   args: { width: 'one-half' },
   argTypes: {
@@ -597,4 +588,4 @@ export const CardGroup: StoryGroup = {
       </Card.GroupItem>
     </Card.Group>
   )
-}
+})

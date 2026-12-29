@@ -1,29 +1,19 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { Details } from '#components/content-presentation/details/index.js'
 
-const meta: Meta<typeof Details> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Content Presentation/Details',
   component: Details,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the details component and when to use it, visit the [design system in
-          the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/details) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the details component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/details) for guidance, examples and options.'
     }
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof Details>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Details default',
   argTypes: {
     expander: {
@@ -51,10 +41,9 @@ export const Default: Story = {
       </Details.Text>
     </Details>
   )
-}
+})
 
-export const Expander: Story = {
-  name: 'Expander',
+export const Expander = meta.story({
   args: {
     expander: true
   },
@@ -105,9 +94,9 @@ export const Expander: Story = {
       </Details.Text>
     </Details>
   )
-}
+})
 
-export const ExpanderGroup: Story = {
+export const ExpanderGroup = meta.story({
   name: 'Expander group',
   render: (args) => (
     <Details.ExpanderGroup>
@@ -144,4 +133,4 @@ export const ExpanderGroup: Story = {
       </Details>
     </Details.ExpanderGroup>
   )
-}
+})

@@ -1,5 +1,3 @@
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import {
   ArrowLeftIcon,
   ArrowRightCircleIcon,
@@ -11,49 +9,44 @@ import {
   UserIcon
 } from '#components/content-presentation/icons/individual/index.js'
 
-const meta: Meta = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Content Presentation/Icons'
-}
+})
 
-export default meta
-type Story = StoryObj<Element>
-
-export const ArrowLeft: Story = {
+export const ArrowLeft = meta.story({
   name: 'Arrow left',
-  render: (args) => <ArrowLeftIcon />
-}
+  render: () => <ArrowLeftIcon />
+})
 
-export const ArrowRight: Story = {
+export const ArrowRight = meta.story({
   name: 'Arrow right',
-  render: (args) => <ArrowRightIcon />
-}
+  render: () => <ArrowRightIcon />
+})
 
-export const ArrowRightCircle: Story = {
+export const ArrowRightCircle = meta.story({
   name: 'Arrow right circle',
-  render: (args) => <ArrowRightCircleIcon />
-}
+  render: () => <ArrowRightCircleIcon />
+})
 
-export const ChevronRightCircle: Story = {
+export const ChevronRightCircle = meta.story({
   name: 'Chevron right circle',
-  render: (args) => <ChevronRightCircleIcon />
-}
+  render: () => <ChevronRightCircleIcon />
+})
 
-export const Cross: Story = {
-  name: 'Cross',
-  render: (args) => <CrossIcon />
-}
+export const Cross = meta.story({
+  render: () => <CrossIcon />
+})
 
-export const Search: Story = {
-  name: 'Search',
-  render: (args) => <SearchIcon />
-}
+export const Search = meta.story({
+  render: () => <SearchIcon />
+})
 
-export const Tick: Story = {
-  name: 'Tick',
-  render: (args) => <TickIcon />
-}
+export const Tick = meta.story({
+  render: () => <TickIcon />
+})
 
-export const User: Story = {
-  name: 'User',
-  render: (args) => <UserIcon />
-}
+export const User = meta.story({
+  render: () => <UserIcon />
+})

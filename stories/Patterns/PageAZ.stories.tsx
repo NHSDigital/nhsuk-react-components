@@ -1,11 +1,11 @@
-import { type Meta, type StoryObj } from '@storybook/react-vite'
-
 import { Col, Container, Row } from '#components/layout/index.js'
 import { Card } from '#components/navigation/card/index.js'
 import { Heading } from '#components/typography/index.js'
 import { NavAZ } from '#patterns/nav-a-z/index.js'
 
-const meta: Meta = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Patterns/A to Z page',
   args: {
     fullAlphabet: false,
@@ -17,12 +17,9 @@ const meta: Meta = {
     layout: 'fullscreen',
     width: false
   }
-}
+})
 
-export default meta
-type Story = StoryObj
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'A to Z page default',
   render: () => (
     <Container>
@@ -137,4 +134,4 @@ export const Default: Story = {
       </main>
     </Container>
   )
-}
+})

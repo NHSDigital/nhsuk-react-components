@@ -11,6 +11,7 @@ import pluginJest from 'eslint-plugin-jest'
 import pluginJsxA11y from 'eslint-plugin-jsx-a11y-x'
 import pluginNodeImport from 'eslint-plugin-node-import'
 import pluginPromise from 'eslint-plugin-promise'
+import pluginStorybook from 'eslint-plugin-storybook'
 import pluginTestingLibrary from 'eslint-plugin-testing-library'
 import globals from 'globals'
 import pluginTypeScript from 'typescript-eslint'
@@ -230,6 +231,7 @@ export default defineConfig([
   },
   {
     files: ['**/*.stories.tsx'],
+    extends: [pluginStorybook.configs['flat/recommended']],
     rules: { '@typescript-eslint/no-unused-vars': 'off' }
   },
   globalIgnores(['**/coverage/', '**/dist/']),

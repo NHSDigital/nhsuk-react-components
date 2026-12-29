@@ -1,32 +1,23 @@
-import { Markdown } from '@storybook/addon-docs/blocks'
-import { type Meta, type StoryObj } from '@storybook/react-vite'
 import { type ComponentProps } from 'react'
 
 import { Header } from '#components/navigation/header/index.js'
 
-const meta: Meta<typeof Header> = {
+import preview from '../../.storybook/preview.js'
+
+const meta = preview.meta({
   title: 'Navigation/Header',
   component: Header,
   parameters: {
     docs: {
-      subtitle: (
-        <Markdown>
-          To learn more about the header component and when to use it, visit the [design system in
-          the NHS digital service
-          manual](https://service-manual.nhs.uk/design-system/components/header) for guidance,
-          examples and options.
-        </Markdown>
-      )
+      subtitle:
+        'To learn more about the header component and when to use it, visit the [design system in the NHS digital service manual](https://service-manual.nhs.uk/design-system/components/header) for guidance, examples and options.'
     },
     layout: 'fullscreen',
     width: false
   }
-}
+})
 
-export default meta
-type Story = StoryObj<typeof Header>
-
-export const Default: Story = {
+export const Default = meta.story({
   name: 'Header default',
   args: {
     service: {
@@ -49,9 +40,9 @@ export const Default: Story = {
       </Header.Navigation>
     </Header>
   )
-}
+})
 
-export const Basic: Story = {
+export const Basic = meta.story({
   name: 'Header basic',
   args: {
     logo: {
@@ -59,9 +50,9 @@ export const Basic: Story = {
     }
   },
   render: (args) => <Header {...args} />
-}
+})
 
-export const WithServiceName: Story = {
+export const WithServiceName = meta.story({
   name: 'Header with service name',
   args: {
     service: {
@@ -70,9 +61,9 @@ export const WithServiceName: Story = {
     }
   },
   render: (args) => <Header {...args} />
-}
+})
 
-export const WithSearch: Story = {
+export const WithSearch = meta.story({
   name: 'Header with search',
   args: {
     logo: {
@@ -84,9 +75,9 @@ export const WithSearch: Story = {
       <Header.Search />
     </Header>
   )
-}
+})
 
-export const WithNavigation: Story = {
+export const WithNavigation = meta.story({
   name: 'Header with navigation',
   args: {
     logo: {
@@ -106,9 +97,9 @@ export const WithNavigation: Story = {
       </Header.Navigation>
     </Header>
   )
-}
+})
 
-export const WithAccount: Story = {
+export const WithAccount = meta.story({
   name: 'Header with account',
   args: {
     service: {
@@ -128,9 +119,9 @@ export const WithAccount: Story = {
       </Header.Account>
     </Header>
   )
-}
+})
 
-export const WithAccountComplex: Story = {
+export const WithAccountComplex = meta.story({
   name: 'Header with account (complex)',
   args: {
     service: {
@@ -156,9 +147,9 @@ export const WithAccountComplex: Story = {
       </Header.Navigation>
     </Header>
   )
-}
+})
 
-export const BlueWithNavigation: Story = {
+export const BlueWithNavigation = meta.story({
   name: 'Header blue with navigation',
   args: {
     logo: { href: '/' },
@@ -182,9 +173,9 @@ export const BlueWithNavigation: Story = {
       </Header.Navigation>
     </Header>
   )
-}
+})
 
-export const WhiteWithNavigation: Story = {
+export const WhiteWithNavigation = meta.story({
   name: 'Header white with navigation',
   args: {
     logo: { href: '/' },
@@ -209,9 +200,9 @@ export const WhiteWithNavigation: Story = {
       </Header.Navigation>
     </Header>
   )
-}
+})
 
-export const WhiteWithNavigationWhite: Story = {
+export const WhiteWithNavigationWhite = meta.story({
   name: 'Header white with navigation (white)',
   args: {
     logo: { href: '/' },
@@ -236,9 +227,9 @@ export const WhiteWithNavigationWhite: Story = {
       </Header.Navigation>
     </Header>
   )
-}
+})
 
-export const WithCustomNavigationItemComponent: Story = {
+export const WithCustomNavigationItemComponent = meta.story({
   name: 'Header with custom navigation item component',
   args: {
     logo: { href: '/' },
@@ -272,4 +263,4 @@ export const WithCustomNavigationItemComponent: Story = {
       </Header>
     )
   }
-}
+})
