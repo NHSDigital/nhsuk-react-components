@@ -21,14 +21,6 @@ const config: StorybookConfig = {
           plugins: [preserveDirectives()]
         }
       },
-      css: {
-        preprocessorOptions: {
-          scss: {
-            quietDeps: true,
-            loadPaths: ['node_modules']
-          }
-        }
-      },
       oxc: {
         jsx: {
           runtime: 'automatic'
