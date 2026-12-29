@@ -7972,7 +7972,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"magic-string@npm:^0.30.3, magic-string@npm:^0.30.5":
+"magic-string@npm:^0.30.21":
+  version: 0.30.21
+  resolution: "magic-string@npm:0.30.21"
+  dependencies:
+    "@jridgewell/sourcemap-codec": "npm:^1.5.5"
+  checksum: 10c0/299378e38f9a270069fc62358522ddfb44e94244baa0d6a8980ab2a9b2490a1d03b236b447eee309e17eb3bddfa482c61259d47960eb018a904f0ded52780c4a
+  languageName: node
+  linkType: hard
+
+"magic-string@npm:^0.30.3":
   version: 0.30.19
   resolution: "magic-string@npm:0.30.19"
   dependencies:
@@ -8298,7 +8307,7 @@ __metadata:
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     rollup: "npm:^4.68.8"
-    rollup-preserve-directives: "npm:^1.1.3"
+    rollup-preserve-directives: "npm:^2.0.0"
     sass-embedded: "npm:^1.108.2"
     storybook: "npm:^10.6.9"
     tslib: "npm:^2.9.1"
@@ -9211,14 +9220,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rollup-preserve-directives@npm:^1.1.3":
-  version: 1.1.3
-  resolution: "rollup-preserve-directives@npm:1.1.3"
+"rollup-preserve-directives@npm:^2.0.0":
+  version: 2.0.0
+  resolution: "rollup-preserve-directives@npm:2.0.0"
   dependencies:
-    magic-string: "npm:^0.30.5"
+    magic-string: "npm:^0.30.21"
   peerDependencies:
-    rollup: ^2.0.0 || ^3.0.0 || ^4.0.0
-  checksum: 10c0/a3d1ecb0672f5dd15c8350d6c741345dfbc267e33d9f1c805a22af264d58fc7abb407bd57b8fceee7d522bd57948898c2f55361572e6735085e69d842055b680
+    rollup: ^4.0.0 || ^5.0.0
+  checksum: 10c0/fc421ef2c3936cd6139013ec85fe95e575d8106750148a7f3376ee2dda018883d05eda4d66b0c4da5c1027ce066768fa27442e4aed96b2b2ebe2056093bf4a3a
   languageName: node
   linkType: hard
 
