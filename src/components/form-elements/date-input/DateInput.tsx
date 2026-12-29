@@ -16,6 +16,7 @@ import {
 } from 'react'
 
 import { FormGroup } from '#components/utils/index.js'
+import { withOverrides } from '#util/tools/index.js'
 import { type FormElementProps } from '#util/types/FormTypes.js'
 
 import { DateInputContext, type IDateInputContext } from './DateInputContext.js'
@@ -35,9 +36,8 @@ export interface DateInputChangeEvent extends Omit<
   currentTarget: DateInputElement
 }
 
-export interface DateInputElement extends Omit<HTMLInputElement, 'value' | 'onChange'> {
-  value?: Partial<DateInputValue>
-  onChange?: EventHandler<DateInputChangeEvent>
+export interface DateInputElement extends Omit<HTMLInputElement, 'value'> {
+  value: DateInputValue
 }
 
 export interface DateInputElementProps extends Omit<
@@ -91,21 +91,17 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
       (inputType: DateInputType, event: ChangeEvent<HTMLInputElement>): void => {
         event.stopPropagation()
 
-        const newEventValue: DateInputValue = {
-          ...internalDate,
-          [inputType]: event.target.value
-        }
+        const newTarget: DateInputElement = withOverrides(event.target, {
+          value: { ...internalDate, [inputType]: event.target.value }
+        })
 
-        const newEvent: ChangeEvent<DateInputElement> = {
-          ...event,
-          // eslint-disable-next-line @typescript-eslint/no-misused-spread
-          target: { ...event.target, value: newEventValue },
-          // eslint-disable-next-line @typescript-eslint/no-misused-spread
-          currentTarget: { ...event.currentTarget, value: newEventValue }
-        }
+        const newEvent: DateInputChangeEvent = withOverrides(event, {
+          target: newTarget,
+          currentTarget: newTarget
+        })
 
         onChange?.(newEvent)
-        setInternalDate(newEventValue)
+        setInternalDate(newTarget.value)
       },
       [internalDate, onChange]
     )

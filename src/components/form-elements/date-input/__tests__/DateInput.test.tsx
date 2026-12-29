@@ -205,4 +205,25 @@ describe('DateInput', () => {
       year: '2024'
     })
   })
+
+  it('preserves input element and event properties in onChange', async () => {
+    const onChange = jest.fn<unknown, [DateInputChangeEvent]>()
+
+    const { modules } = await renderClient(<DateInput id="dob" name="dob" onChange={onChange} />, {
+      className: 'nhsuk-input'
+    })
+
+    const [dayInput] = modules
+
+    fireEvent.change(dayInput, { target: { value: '21' } })
+
+    const event = onChange.mock.lastCall?.[0]
+
+    expect(event?.target).toBeInstanceOf(HTMLInputElement)
+    expect(event?.target.id).toBe('dob-day')
+    expect(event?.target.name).toBe('dob-day')
+    expect(event?.currentTarget.name).toBe('dob-day')
+    expect(event?.isPropagationStopped()).toBe(true)
+    expect(() => event?.preventDefault()).not.toThrow()
+  })
 })
