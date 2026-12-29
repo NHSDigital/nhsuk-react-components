@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 
 import { renderClient, renderServer } from '#util/components'
@@ -34,27 +34,32 @@ describe('DoAndDontList', () => {
     it('forwards refs', async () => {
       const ref = createRef<HTMLDivElement>()
 
-      const { container } = await renderClient(<DoAndDontList listType="do" ref={ref} />, {
+      const { modules } = await renderClient(<DoAndDontList listType="do" ref={ref} />, {
         className: 'nhsuk-do-dont-list'
       })
 
-      const listEl = container.querySelector('div')
+      const [listEl] = modules
 
       expect(ref.current).toBe(listEl)
       expect(ref.current).toHaveClass('nhsuk-do-dont-list')
     })
 
     it('adds the correct headings', () => {
-      const { container } = render(<DoAndDontList listType="do" />)
+      render(<DoAndDontList listType="do" />)
 
-      expect(container.querySelector('h3.nhsuk-do-dont-list__label')?.textContent).toBe('Do')
+      const headingEl = screen.getByRole('heading', { level: 3, name: 'Do' })
+
+      expect(headingEl).toHaveClass('nhsuk-do-dont-list__label')
     })
 
     it('adds the correct classes', () => {
-      const { container } = render(<DoAndDontList listType="do" />)
+      render(<DoAndDontList listType="do" />)
 
-      expect(container.querySelector('ul.nhsuk-list--tick')).toBeTruthy()
-      expect(container.querySelector('ul.nhsuk-list--cross')).toBeFalsy()
+      const listEl = screen.getByRole('list')
+
+      expect(listEl).toHaveProperty('tagName', 'UL')
+      expect(listEl).toHaveClass('nhsuk-list--tick')
+      expect(listEl).not.toHaveClass('nhsuk-list--cross')
     })
 
     describe('dev warning', () => {
@@ -97,16 +102,21 @@ describe('DoAndDontList', () => {
     })
 
     it('adds the correct headings', () => {
-      const { container } = render(<DoAndDontList listType="dont" />)
+      render(<DoAndDontList listType="dont" />)
 
-      expect(container.querySelector('h3.nhsuk-do-dont-list__label')?.textContent).toBe("Don't")
+      const headingEl = screen.getByRole('heading', { level: 3, name: "Don't" })
+
+      expect(headingEl).toHaveClass('nhsuk-do-dont-list__label')
     })
 
     it('adds the correct classes', () => {
-      const { container } = render(<DoAndDontList listType="dont" />)
+      render(<DoAndDontList listType="dont" />)
 
-      expect(container.querySelector('ul.nhsuk-list--tick')).toBeFalsy()
-      expect(container.querySelector('ul.nhsuk-list--cross')).toBeTruthy()
+      const listEl = screen.getByRole('list')
+
+      expect(listEl).toHaveProperty('tagName', 'UL')
+      expect(listEl).not.toHaveClass('nhsuk-list--tick')
+      expect(listEl).toHaveClass('nhsuk-list--cross')
     })
   })
 
@@ -130,7 +140,7 @@ describe('DoAndDontList', () => {
       })
 
       it('items render custom prefix text', () => {
-        const { container } = render(
+        render(
           <DoAndDontList listType="do">
             <DoAndDontList.Item prefixText="do ">something good 1</DoAndDontList.Item>
             <DoAndDontList.Item>something good 2</DoAndDontList.Item>
@@ -142,21 +152,16 @@ describe('DoAndDontList', () => {
           </DoAndDontList>
         )
 
-        expect(container.querySelector('.nhsuk-list--tick')?.children[0].textContent).toBe(
-          'do something good 1'
-        )
-        expect(container.querySelector('.nhsuk-list--tick')?.children[1].textContent).toBe(
-          'something good 2'
-        )
-        expect(container.querySelector('.nhsuk-list--tick')?.children[2].textContent).toBe(
-          'also do something good 3'
-        )
-        expect(container.querySelector('.nhsuk-list--tick')?.children[3].textContent).toBe(
-          'something good 4'
-        )
-        expect(container.querySelector('.nhsuk-list--tick')?.children[4].textContent).toBe(
-          'something good 5'
-        )
+        const listEl = screen.getByRole('list')
+        const itemEls = screen.getAllByRole('listitem')
+
+        expect(listEl).toHaveClass('nhsuk-list--tick')
+        expect(itemEls).toHaveLength(5)
+        expect(itemEls[0]).toHaveTextContent(/^do something good 1$/)
+        expect(itemEls[1]).toHaveTextContent(/^something good 2$/)
+        expect(itemEls[2]).toHaveTextContent(/^also do something good 3$/)
+        expect(itemEls[3]).toHaveTextContent(/^something good 4$/)
+        expect(itemEls[4]).toHaveTextContent(/^something good 5$/)
       })
     })
 
@@ -173,18 +178,20 @@ describe('DoAndDontList', () => {
       })
 
       it("item includes 'do not' by default", () => {
-        const { container } = render(
+        render(
           <DoAndDontList listType="dont">
             <DoAndDontList.Item>do something bad</DoAndDontList.Item>
           </DoAndDontList>
         )
-        expect(container.querySelector('.nhsuk-list--cross')?.textContent).toBe(
-          'do not do something bad'
-        )
+
+        const listEl = screen.getByRole('list')
+
+        expect(listEl).toHaveClass('nhsuk-list--cross')
+        expect(listEl).toHaveTextContent(/^do not do something bad$/)
       })
 
       it('items render custom prefix text', () => {
-        const { container } = render(
+        render(
           <DoAndDontList listType="dont">
             <DoAndDontList.Item prefixText="do not ">do something bad 1</DoAndDontList.Item>
             <DoAndDontList.Item>do something bad 2</DoAndDontList.Item>
@@ -196,21 +203,16 @@ describe('DoAndDontList', () => {
           </DoAndDontList>
         )
 
-        expect(container.querySelector('.nhsuk-list--cross')?.children[0].textContent).toBe(
-          'do not do something bad 1'
-        )
-        expect(container.querySelector('.nhsuk-list--cross')?.children[1].textContent).toBe(
-          'do not do something bad 2'
-        )
-        expect(container.querySelector('.nhsuk-list--cross')?.children[2].textContent).toBe(
-          "don't do something bad 3"
-        )
-        expect(container.querySelector('.nhsuk-list--cross')?.children[3].textContent).toBe(
-          'do not something bad 4'
-        )
-        expect(container.querySelector('.nhsuk-list--cross')?.children[4].textContent).toBe(
-          'something bad 5'
-        )
+        const listEl = screen.getByRole('list')
+        const itemEls = screen.getAllByRole('listitem')
+
+        expect(listEl).toHaveClass('nhsuk-list--cross')
+        expect(itemEls).toHaveLength(5)
+        expect(itemEls[0]).toHaveTextContent(/^do not do something bad 1$/)
+        expect(itemEls[1]).toHaveTextContent(/^do not do something bad 2$/)
+        expect(itemEls[2]).toHaveTextContent(/^don't do something bad 3$/)
+        expect(itemEls[3]).toHaveTextContent(/^do not something bad 4$/)
+        expect(itemEls[4]).toHaveTextContent(/^something bad 5$/)
       })
     })
   })

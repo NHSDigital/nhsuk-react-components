@@ -1,11 +1,7 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 
 import { TableCell, TableRow } from '..'
 import { type ITableContext, TableContext, TableSection, TableSectionContext } from '../..'
-
-const assertCellText = (container: HTMLElement, cellNumber: number, text: string) => {
-  expect(container.querySelector(`[data-test="cell-${cellNumber}"]`)).toHaveTextContent(text)
-}
 
 describe('Table.Row', () => {
   it('matches snapshot', () => {
@@ -39,9 +35,9 @@ describe('Table.Row', () => {
           <TableSectionContext.Provider value={TableSection.BODY}>
             <tbody>
               <TableRow>
-                <TableCell data-test="cell-1">1</TableCell>
-                <TableCell data-test="cell-2">2</TableCell>
-                <TableCell data-test="cell-3">3</TableCell>
+                <TableCell>1</TableCell>
+                <TableCell>2</TableCell>
+                <TableCell>3</TableCell>
               </TableRow>
             </tbody>
           </TableSectionContext.Provider>
@@ -49,9 +45,13 @@ describe('Table.Row', () => {
       </table>
     )
 
-    assertCellText(container, 1, 'A 1')
-    assertCellText(container, 2, 'B 2')
-    assertCellText(container, 3, 'C description 3')
+    const cellEls = screen.getAllByRole('cell')
+
+    expect(cellEls).toHaveLength(3)
+    expect(cellEls[0]).toHaveTextContent('A 1')
+    expect(cellEls[1]).toHaveTextContent('B 2')
+    expect(cellEls[2]).toHaveTextContent('C description 3')
+
     expect(container.querySelectorAll('.nhsuk-table-responsive__heading')).toHaveLength(3)
   })
 
@@ -68,9 +68,9 @@ describe('Table.Row', () => {
           <TableSectionContext.Provider value={TableSection.BODY}>
             <tbody>
               <TableRow>
-                <td data-test="cell-1">1</td>
-                <td data-test="cell-2">2</td>
-                <td data-test="cell-3">3</td>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
               </TableRow>
             </tbody>
           </TableSectionContext.Provider>
@@ -78,9 +78,13 @@ describe('Table.Row', () => {
       </table>
     )
 
-    assertCellText(container, 1, '1')
-    assertCellText(container, 2, '2')
-    assertCellText(container, 3, '3')
+    const cellEls = screen.getAllByRole('cell')
+
+    expect(cellEls).toHaveLength(3)
+    expect(cellEls[0]).toHaveTextContent('1')
+    expect(cellEls[1]).toHaveTextContent('2')
+    expect(cellEls[2]).toHaveTextContent('3')
+
     expect(container.querySelectorAll('.nhsuk-table-responsive__heading')).toHaveLength(0)
   })
 
@@ -151,9 +155,9 @@ describe('Table.Row', () => {
           <TableSectionContext.Provider value={TableSection.HEAD}>
             <thead>
               <TableRow>
-                <TableCell data-test="cell-1">1</TableCell>
-                <TableCell data-test="cell-2">2</TableCell>
-                <TableCell data-test="cell-3">3</TableCell>
+                <TableCell>1</TableCell>
+                <TableCell>2</TableCell>
+                <TableCell>3</TableCell>
               </TableRow>
             </thead>
           </TableSectionContext.Provider>
@@ -161,9 +165,13 @@ describe('Table.Row', () => {
       </table>
     )
 
-    assertCellText(container, 1, '1')
-    assertCellText(container, 2, '2')
-    assertCellText(container, 3, '3')
+    const cellEls = screen.getAllByRole('columnheader')
+
+    expect(cellEls).toHaveLength(3)
+    expect(cellEls[0]).toHaveTextContent('1')
+    expect(cellEls[1]).toHaveTextContent('2')
+    expect(cellEls[2]).toHaveTextContent('3')
+
     expect(container.querySelectorAll('.nhsuk-table-responsive__heading')).toHaveLength(0)
   })
 })

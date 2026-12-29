@@ -1,4 +1,4 @@
-import { waitFor } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import { createRef } from 'react'
 
 import { Container } from '#components/layout'
@@ -80,7 +80,7 @@ describe('SkipLink', () => {
   })
 
   it('focuses the main content when clicked', async () => {
-    const { container, modules } = await renderClient(
+    const { modules } = await renderClient(
       <>
         <SkipLink />
         <Container>
@@ -94,7 +94,7 @@ describe('SkipLink', () => {
 
     skipLinkEl.click()
 
-    const mainEl = container.querySelector('main')
-    await waitFor(() => expect(document.activeElement).toBe(mainEl))
+    const mainEl = screen.getByRole('main')
+    await waitFor(() => expect(mainEl).toHaveFocus())
   })
 })

@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 
 import { renderClient, renderServer } from '#util/components'
@@ -73,7 +73,7 @@ describe('Tabs', () => {
   it('forwards refs', async () => {
     const ref = createRef<HTMLDivElement>()
 
-    const { container } = await renderClient(
+    const { modules } = await renderClient(
       <Tabs ref={ref}>
         <Tabs.List>
           <Tabs.ListItem id="tab-one">Tab One</Tabs.ListItem>
@@ -83,14 +83,14 @@ describe('Tabs', () => {
       { moduleName: 'nhsuk-tabs' }
     )
 
-    const tabsEl = container.querySelector('div')
+    const [tabsEl] = modules
 
     expect(ref.current).toBe(tabsEl)
     expect(ref.current).toHaveClass('nhsuk-tabs')
   })
 
   it('switches visibility of tabs when clicked', async () => {
-    const { container } = await renderClient(
+    await renderClient(
       <Tabs>
         <Tabs.Title>Contents</Tabs.Title>
         <Tabs.List>
@@ -109,16 +109,20 @@ describe('Tabs', () => {
       { moduleName: 'nhsuk-tabs' }
     )
 
-    const firstTabLink = container.querySelector<HTMLAnchorElement>('#tab_tab-one')
-    const secondTabLink = container.querySelector<HTMLAnchorElement>('#tab_tab-two')
+    const [firstListItemEl, secondListItemEl] = screen.getAllByRole('presentation')
+    const firstTabEl = screen.getByRole('tab', { name: 'Tab One' })
+    const secondTabEl = screen.getByRole('tab', { name: 'Tab Two' })
 
-    expect(firstTabLink?.parentElement).toHaveClass('nhsuk-tabs__list-item--selected')
-    expect(secondTabLink?.parentElement).not.toHaveClass('nhsuk-tabs__list-item--selected')
+    expect(firstListItemEl).toContainElement(firstTabEl)
+    expect(secondListItemEl).toContainElement(secondTabEl)
 
-    secondTabLink?.click()
+    expect(firstListItemEl).toHaveClass('nhsuk-tabs__list-item--selected')
+    expect(secondListItemEl).not.toHaveClass('nhsuk-tabs__list-item--selected')
 
-    expect(firstTabLink?.parentElement).not.toHaveClass('nhsuk-tabs__list-item--selected')
-    expect(secondTabLink?.parentElement).toHaveClass('nhsuk-tabs__list-item--selected')
+    fireEvent.click(secondTabEl)
+
+    expect(firstListItemEl).not.toHaveClass('nhsuk-tabs__list-item--selected')
+    expect(secondListItemEl).toHaveClass('nhsuk-tabs__list-item--selected')
   })
 
   describe('Tabs.Title', () => {
@@ -128,64 +132,74 @@ describe('Tabs', () => {
       { headingLevel: 'h3' },
       { headingLevel: 'h4' }
     ])('renders with custom heading level $headingLevel', (props) => {
-      const { container } = render(<Tabs.Title {...props}>Test title</Tabs.Title>)
+      render(<Tabs.Title {...props}>Test title</Tabs.Title>)
 
-      const title = container.querySelector('.nhsuk-tabs__title')
+      const titleEl = screen.getByRole('heading', { name: 'Test title' })
 
-      expect(title).toHaveProperty('tagName', props.headingLevel?.toUpperCase())
+      expect(titleEl).toHaveClass('nhsuk-tabs__title')
+      expect(titleEl).toHaveProperty('tagName', props.headingLevel?.toUpperCase())
     })
   })
 
   describe('Tabs.List', () => {
     it('renders expected children', () => {
-      const { container } = render(
+      render(
         <Tabs.List>
-          <div id="list-contents" />
+          <div data-testid="list-contents" />
         </Tabs.List>
       )
 
-      const listElement = container.querySelector('.nhsuk-tabs__list')
+      const listEl = screen.getByRole('list')
+      const listContentsEl = screen.getByTestId('list-contents')
 
-      expect(listElement?.querySelector('#list-contents')).toBeTruthy()
+      expect(listEl).toHaveClass('nhsuk-tabs__list')
+      expect(listEl).toContainElement(listContentsEl)
     })
   })
 
   describe('Tabs.ListItem', () => {
     it('sets the href to be the passed in id prop', () => {
-      const { container } = render(
+      render(
         <Tabs.ListItem id="test-id">
-          <div id="list-item-contents" />
+          <div data-testid="list-item-contents" />
         </Tabs.ListItem>
       )
 
-      expect(container.querySelector('.nhsuk-tabs__tab')?.getAttribute('href')).toBe('#test-id')
+      const tabsItemLinkEl = screen.getByRole('link')
+
+      expect(tabsItemLinkEl).toHaveClass('nhsuk-tabs__tab')
+      expect(tabsItemLinkEl).toHaveAttribute('href', '#test-id')
     })
 
     it('renders expected children', () => {
-      const { container } = render(
+      render(
         <Tabs.ListItem id="test-id">
-          <div id="list-item-contents" />
+          <div data-testid="list-item-contents" />
         </Tabs.ListItem>
       )
 
-      const tabsItemEl = container.querySelector('.nhsuk-tabs__list-item a')
-      const tabsItemContentsEl = container.querySelector<HTMLElement>('#list-item-contents')
+      const tabsItemEl = screen.getByRole('listitem')
+      const tabsItemLinkEl = screen.getByRole('link')
+      const tabsItemContentsEl = screen.getByTestId('list-item-contents')
 
-      expect(tabsItemEl).toHaveAttribute('href', '#test-id')
-      expect(tabsItemEl).toContainElement(tabsItemContentsEl)
+      expect(tabsItemEl).toHaveClass('nhsuk-tabs__list-item')
+      expect(tabsItemEl).toContainElement(tabsItemLinkEl)
+      expect(tabsItemLinkEl).toHaveAttribute('href', '#test-id')
+      expect(tabsItemLinkEl).toContainElement(tabsItemContentsEl)
     })
   })
 
   describe('Tab.Contents', () => {
-    it('renders expected children', () => {
-      const { container } = render(
+    it('renders expected children', async () => {
+      const { modules } = await renderClient(
         <Tabs.Contents id="test-contents">
-          <div id="tab-contents" />
-        </Tabs.Contents>
+          <div data-testid="tab-contents" />
+        </Tabs.Contents>,
+        { className: 'nhsuk-tabs__panel' }
       )
 
-      const tabsPanelEl = container.querySelector('.nhsuk-tabs__panel')
-      const tabsPanelContentsEl = container.querySelector<HTMLElement>('#tab-contents')
+      const [tabsPanelEl] = modules
+      const tabsPanelContentsEl = screen.getByTestId('tab-contents')
 
       expect(tabsPanelEl).toHaveAttribute('id', 'test-contents')
       expect(tabsPanelEl).toContainElement(tabsPanelContentsEl)

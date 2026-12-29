@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 
 import { Pagination } from '..'
@@ -91,14 +91,14 @@ describe('Pagination', () => {
   it('forwards refs', () => {
     const ref = createRef<HTMLElement>()
 
-    const { container } = render(
+    render(
       <Pagination ref={ref}>
         <Pagination.Item href="#" labelText="Treatments" previous />
         <Pagination.Item href="#" labelText="Symptoms" next />
       </Pagination>
     )
 
-    const paginationEl = container.querySelector('nav')
+    const paginationEl = screen.getByRole('navigation')
 
     expect(ref.current).toBe(paginationEl)
     expect(ref.current).toHaveClass('nhsuk-pagination')
@@ -107,7 +107,7 @@ describe('Pagination', () => {
   it('forwards refs with numbered items', () => {
     const ref = createRef<HTMLElement>()
 
-    const { container } = render(
+    render(
       <Pagination ref={ref}>
         <Pagination.Link href="/results?page=1" previous />
         <Pagination.Item href="/results?page=1" number={1} />
@@ -117,7 +117,7 @@ describe('Pagination', () => {
       </Pagination>
     )
 
-    const paginationEl = container.querySelector('nav')
+    const paginationEl = screen.getByRole('navigation')
 
     expect(ref.current).toBe(paginationEl)
     expect(ref.current).toHaveClass('nhsuk-pagination', 'nhsuk-pagination--numbered')
@@ -163,10 +163,11 @@ describe('Pagination', () => {
     it('renders previous elements', () => {
       const { container } = render(<Pagination.Item href="#" labelText="Page name" previous />)
 
-      const itemEl = container.querySelector('li')
-      const linkEl = container.querySelector('a')
-      const titleEl = container.querySelector('.nhsuk-pagination__title')
-      const pageEl = container.querySelector('.nhsuk-pagination__page')
+      const itemEl = screen.getByRole('listitem')
+      const linkEl = screen.getByRole('link')
+      const titleEl = screen.getByText('Previous')
+      const pageEl = screen.getByText('Page name')
+
       const iconEl = container.querySelector('.nhsuk-icon')
 
       expect(itemEl).toHaveClass('nhsuk-pagination-item--previous')
@@ -175,7 +176,9 @@ describe('Pagination', () => {
       expect(linkEl).toHaveClass('nhsuk-pagination__link', 'nhsuk-pagination__link--prev')
       expect(linkEl).not.toHaveClass('nhsuk-pagination__link--next')
 
+      expect(titleEl).toHaveClass('nhsuk-pagination__title')
       expect(titleEl).toHaveTextContent('Previous')
+      expect(pageEl).toHaveClass('nhsuk-pagination__page')
       expect(pageEl).toHaveTextContent('Page name')
 
       expect(iconEl).toHaveClass('nhsuk-icon--arrow-left')
@@ -185,10 +188,11 @@ describe('Pagination', () => {
     it('renders next elements', () => {
       const { container } = render(<Pagination.Item href="#" labelText="Page name" next />)
 
-      const itemEl = container.querySelector('li')
-      const linkEl = container.querySelector('a')
-      const titleEl = container.querySelector('.nhsuk-pagination__title')
-      const pageEl = container.querySelector('.nhsuk-pagination__page')
+      const itemEl = screen.getByRole('listitem')
+      const linkEl = screen.getByRole('link')
+      const titleEl = screen.getByText('Next')
+      const pageEl = screen.getByText('Page name')
+
       const iconEl = container.querySelector('.nhsuk-icon')
 
       expect(itemEl).not.toHaveClass('nhsuk-pagination-item--previous')
@@ -197,7 +201,9 @@ describe('Pagination', () => {
       expect(linkEl).not.toHaveClass('nhsuk-pagination__link--prev')
       expect(linkEl).toHaveClass('nhsuk-pagination__link', 'nhsuk-pagination__link--next')
 
+      expect(titleEl).toHaveClass('nhsuk-pagination__title')
       expect(titleEl).toHaveTextContent('Next')
+      expect(pageEl).toHaveClass('nhsuk-pagination__page')
       expect(pageEl).toHaveTextContent('Page name')
 
       expect(iconEl).not.toHaveClass('nhsuk-icon--arrow-left')
@@ -205,10 +211,10 @@ describe('Pagination', () => {
     })
 
     it('renders number elements', () => {
-      const { container } = render(<Pagination.Item href="#" number={10} />)
+      render(<Pagination.Item href="#" number={10} />)
 
-      const itemEl = container.querySelector('li')
-      const linkEl = container.querySelector('a')
+      const itemEl = screen.getByRole('listitem')
+      const linkEl = screen.getByRole('link')
 
       expect(itemEl).toHaveClass('nhsuk-pagination__item')
       expect(linkEl).toHaveClass('nhsuk-pagination__link')
@@ -217,14 +223,13 @@ describe('Pagination', () => {
     })
 
     it('renders ellipsis elements', () => {
-      const { container } = render(<Pagination.Item ellipsis />)
+      render(<Pagination.Item ellipsis />)
 
-      const itemEl = container.querySelector('li')
-      const linkEl = container.querySelector('a')
+      const itemEl = screen.getByRole('listitem')
 
       expect(itemEl).toHaveClass('nhsuk-pagination__item', 'nhsuk-pagination__item--ellipsis')
       expect(itemEl).toHaveTextContent('⋯')
-      expect(linkEl).toBeNull()
+      expect(screen.queryByRole('link')).not.toBeInTheDocument()
     })
   })
 
@@ -244,13 +249,15 @@ describe('Pagination', () => {
     it('renders previous elements', () => {
       const { container } = render(<Pagination.Link href="#" previous />)
 
-      const linkEl = container.querySelector('a')
-      const titleEl = container.querySelector('.nhsuk-pagination__title')
+      const linkEl = screen.getByRole('link')
+      const titleEl = screen.getByText('Previous')
+
       const iconEl = container.querySelector('.nhsuk-icon')
 
       expect(linkEl).toHaveClass('nhsuk-pagination__previous')
       expect(linkEl).not.toHaveClass('nhsuk-pagination__next')
 
+      expect(titleEl).toHaveClass('nhsuk-pagination__title')
       expect(titleEl).toHaveTextContent('Previous')
 
       expect(iconEl).toHaveClass('nhsuk-icon--arrow-left')
@@ -260,13 +267,15 @@ describe('Pagination', () => {
     it('renders next elements', () => {
       const { container } = render(<Pagination.Link href="#" next />)
 
-      const linkEl = container.querySelector('a')
-      const titleEl = container.querySelector('.nhsuk-pagination__title')
+      const linkEl = screen.getByRole('link')
+      const titleEl = screen.getByText('Next')
+
       const iconEl = container.querySelector('.nhsuk-icon')
 
       expect(linkEl).not.toHaveClass('nhsuk-pagination__previous')
       expect(linkEl).toHaveClass('nhsuk-pagination__next')
 
+      expect(titleEl).toHaveClass('nhsuk-pagination__title')
       expect(titleEl).toHaveTextContent('Next')
 
       expect(iconEl).not.toHaveClass('nhsuk-icon--arrow-left')

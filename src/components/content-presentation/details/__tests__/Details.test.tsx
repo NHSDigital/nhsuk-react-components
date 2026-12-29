@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 
 import { renderClient, renderServer } from '#util/components'
@@ -68,10 +68,12 @@ describe('Details', () => {
     })
 
     it('renders children', () => {
-      const { container } = render(<Details.Summary>Content</Details.Summary>)
-      const summaryText = container.querySelector('span.nhsuk-details__summary-text')
+      render(<Details.Summary>Content</Details.Summary>)
 
-      expect(summaryText?.textContent).toBe('Content')
+      const summaryTextEl = screen.getByText('Content')
+
+      expect(summaryTextEl).toHaveProperty('tagName', 'SPAN')
+      expect(summaryTextEl).toHaveClass('nhsuk-details__summary-text')
     })
   })
 

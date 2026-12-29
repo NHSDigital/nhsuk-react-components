@@ -67,14 +67,17 @@ describe('TextInput', () => {
     expect(container).toMatchSnapshot('client')
   })
 
-  it('forwards refs', () => {
+  it('forwards refs', async () => {
     const groupRef = createRef<HTMLDivElement>()
     const fieldRef = createRef<HTMLInputElement>()
 
-    const { container } = render(<TextInput formGroupProps={{ ref: groupRef }} ref={fieldRef} />)
+    const { modules } = await renderClient(
+      <TextInput formGroupProps={{ ref: groupRef }} ref={fieldRef} />,
+      { className: 'nhsuk-form-group' }
+    )
 
-    const groupEl = container.querySelector('div')
-    const inputEl = container.querySelector('input')
+    const [groupEl] = modules
+    const inputEl = screen.getByRole('textbox')
 
     expect(groupRef.current).toBe(groupEl)
     expect(groupRef.current).toHaveClass('nhsuk-form-group')
@@ -105,20 +108,20 @@ describe('TextInput', () => {
   it.each<InputWidth>(['5', '10'])(
     'sets the provided input width if specified with %s',
     (width) => {
-      const { container } = render(<TextInput width={width} />)
+      render(<TextInput width={width} />)
 
-      const inputEl = container.querySelector('.nhsuk-input')
+      const inputEl = screen.getByRole('textbox')
 
       expect(inputEl).toHaveClass(`nhsuk-input--width-${width}`)
     }
   )
 
   it('does not set an input width if not specified', () => {
-    const { container } = render(<TextInput />)
+    render(<TextInput />)
 
-    const inputEl = container.querySelector('.nhsuk-input')
+    const inputEl = screen.getByRole('textbox')
 
-    expect(inputEl?.className.indexOf('nhsuk-input--width')).toBe(-1)
+    expect(inputEl.className).not.toContain('nhsuk-input--width')
   })
 
   it('sets the error class when error message is provided', async () => {
@@ -137,9 +140,11 @@ describe('TextInput', () => {
   })
 
   it('sets the provided input width if specified', () => {
-    const { container } = render(<TextInput width="5" />)
+    render(<TextInput width="5" />)
 
-    expect(container.querySelector('.nhsuk-input')).toHaveClass('nhsuk-input--width-5')
+    const inputEl = screen.getByRole('textbox')
+
+    expect(inputEl).toHaveClass('nhsuk-input--width-5')
   })
 
   it.each<{ prefix: string; suffix?: string }>([

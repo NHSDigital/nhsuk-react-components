@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 
 import { renderClient, renderServer } from '#util/components'
@@ -91,23 +91,26 @@ describe('Panel', () => {
       { headingLevel: 'h3' },
       { headingLevel: 'h4' }
     ])('renders with custom heading level $headingLevel', (props) => {
-      const { container } = render(<Panel.Title {...props}>Booking complete</Panel.Title>)
+      render(<Panel.Title {...props}>Booking complete</Panel.Title>)
 
-      const title = container.querySelector('.nhsuk-panel__title')
+      const titleEl = screen.getByRole('heading', { name: 'Booking complete' })
 
-      expect(title).toHaveProperty('tagName', props.headingLevel?.toUpperCase())
+      expect(titleEl).toHaveClass('nhsuk-panel__title')
+      expect(titleEl).toHaveProperty('tagName', props.headingLevel?.toUpperCase())
     })
 
     it.each<PanelTitleProps['size']>(['m', 'l', 'xl'])('renders with custom size %s', (size) => {
-      const { container } = render(
+      render(
         <Panel.Title size={size}>
           Jodie Brown had a COVID-19 vaccine less than 3 months ago
         </Panel.Title>
       )
 
-      const title = container.querySelector('.nhsuk-panel__title')
+      const titleEl = screen.getByRole('heading', {
+        name: 'Jodie Brown had a COVID-19 vaccine less than 3 months ago'
+      })
 
-      expect(title).toHaveClass(`nhsuk-panel__title--${size}`)
+      expect(titleEl).toHaveClass('nhsuk-panel__title', `nhsuk-panel__title--${size}`)
     })
   })
 })

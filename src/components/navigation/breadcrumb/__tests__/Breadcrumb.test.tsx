@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { type ComponentProps, createRef } from 'react'
 
 import { Breadcrumb } from '..'
@@ -13,9 +13,9 @@ describe('Breadcrumb', () => {
   it('forwards refs', () => {
     const ref = createRef<HTMLElement>()
 
-    const { container } = render(<Breadcrumb ref={ref} />)
+    render(<Breadcrumb ref={ref} />)
 
-    const breadcrumbEl = container.querySelector('nav')
+    const breadcrumbEl = screen.getByRole('navigation', { name: 'Breadcrumb' })
 
     expect(ref.current).toBe(breadcrumbEl)
     expect(ref.current).toHaveClass('nhsuk-breadcrumb')
@@ -33,7 +33,7 @@ describe('Breadcrumb', () => {
   })
 
   it('places children in correct places', () => {
-    const { container } = render(
+    render(
       <Breadcrumb>
         <Breadcrumb.Item href="/bc-1">Breadcrumb 1</Breadcrumb.Item>
         <Breadcrumb.Item href="/bc-2">Breadcrumb 2</Breadcrumb.Item>
@@ -42,20 +42,28 @@ describe('Breadcrumb', () => {
       </Breadcrumb>
     )
 
-    const breadcrumbListItems = container.querySelectorAll('.nhsuk-breadcrumb__list > li')
+    const breadcrumbListEl = screen.getByRole('list')
+    const breadcrumbListItemEls = within(breadcrumbListEl).getAllByRole('listitem')
 
-    expect(breadcrumbListItems).toHaveLength(2)
+    expect(breadcrumbListEl).toHaveClass('nhsuk-breadcrumb__list')
+    expect(breadcrumbListItemEls).toHaveLength(2)
 
-    breadcrumbListItems.forEach((child) => {
-      expect(child.classList).toContain('nhsuk-breadcrumb__list-item')
+    breadcrumbListItemEls.forEach((listItemEl) => {
+      expect(listItemEl).toHaveClass('nhsuk-breadcrumb__list-item')
     })
 
-    expect(container.querySelector('#otherElement')).toHaveTextContent('Test Element')
-    expect(container.querySelector('.nhsuk-back-link')).toHaveTextContent('Back to Breadcrumb 2')
+    const otherEl = screen.getByText('Test Element')
+    const backLinkEl = screen.getByRole('link', { name: 'Back to Breadcrumb 2' })
+
+    expect(otherEl).toHaveAttribute('id', 'otherElement')
+    expect(breadcrumbListEl).not.toContainElement(otherEl)
+    expect(breadcrumbListEl).not.toContainElement(backLinkEl)
+    expect(backLinkEl).toHaveClass('nhsuk-back-link')
+    expect(backLinkEl).toHaveTextContent('Back to Breadcrumb 2')
   })
 
   it('passes through other children fine', () => {
-    const { container } = render(
+    render(
       <Breadcrumb>
         <Breadcrumb.Item href="/bc-1">Breadcrumb 1</Breadcrumb.Item>
         <Breadcrumb.Item href="/bc-2">Breadcrumb 2</Breadcrumb.Item>
@@ -63,32 +71,36 @@ describe('Breadcrumb', () => {
       </Breadcrumb>
     )
 
-    expect(container.querySelector('#otherElement')).toHaveTextContent('Test Element')
+    const otherEl = screen.getByText('Test Element')
+
+    expect(otherEl).toHaveAttribute('id', 'otherElement')
   })
 
   it.each<string | undefined>([undefined, 'Test label'])(
     'renders as expected when aria label is specified as %s',
     (ariaLabel) => {
-      const { container } = render(<Breadcrumb aria-label={ariaLabel}></Breadcrumb>)
+      render(<Breadcrumb aria-label={ariaLabel}></Breadcrumb>)
 
-      const breadcrumbElement = container.querySelector('.nhsuk-breadcrumb')
+      const breadcrumbEl = screen.getByRole('navigation')
 
-      expect(breadcrumbElement?.getAttribute('aria-label')).toBe(ariaLabel ?? 'Breadcrumb')
+      expect(breadcrumbEl).toHaveClass('nhsuk-breadcrumb')
+      expect(breadcrumbEl).toHaveAttribute('aria-label', ariaLabel ?? 'Breadcrumb')
     }
   )
 
   describe('Breadcrumb back link', () => {
     it('renders as expected with visually hidden text', () => {
-      const { container } = render(
+      render(
         <Breadcrumb>
           <Breadcrumb.Back href="/back">Breadcrumb 2</Breadcrumb.Back>
         </Breadcrumb>
       )
 
-      const visuallyHiddenEl = container.querySelector(
-        '.nhsuk-back-link > .nhsuk-u-visually-hidden'
-      )
+      const backLinkEl = screen.getByRole('link', { name: 'Back to Breadcrumb 2' })
+      const visuallyHiddenEl = within(backLinkEl).getByText('Back to')
 
+      expect(backLinkEl).toHaveClass('nhsuk-back-link')
+      expect(visuallyHiddenEl).toHaveClass('nhsuk-u-visually-hidden')
       expect(visuallyHiddenEl).toHaveTextContent('Back to')
     })
 
@@ -101,7 +113,7 @@ describe('Breadcrumb', () => {
         )
       }
 
-      const { container } = render(
+      render(
         <Breadcrumb>
           <Breadcrumb.Back href="/back" asElement={CustomLink}>
             Breadcrumb 2
@@ -109,15 +121,15 @@ describe('Breadcrumb', () => {
         </Breadcrumb>
       )
 
-      const backLinkEl = container.querySelector('a')
+      const backLinkEl = screen.getByRole('link', { name: 'Back to Breadcrumb 2' })
 
-      expect(backLinkEl?.dataset).toHaveProperty('customLink', 'true')
+      expect(backLinkEl).toHaveAttribute('data-custom-link', 'true')
     })
 
     it('forwards refs', () => {
       const ref = createRef<HTMLAnchorElement>()
 
-      const { container } = render(
+      render(
         <Breadcrumb>
           <Breadcrumb.Back href="/back" ref={ref}>
             Breadcrumb 2
@@ -125,7 +137,7 @@ describe('Breadcrumb', () => {
         </Breadcrumb>
       )
 
-      const backLinkEl = container.querySelector('a')
+      const backLinkEl = screen.getByRole('link', { name: 'Back to Breadcrumb 2' })
 
       expect(ref.current).toBe(backLinkEl)
       expect(ref.current).toHaveClass('nhsuk-back-link')

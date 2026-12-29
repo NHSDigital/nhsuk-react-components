@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 
 import { Footer, type FooterContentProps } from '..'
 
@@ -19,9 +19,9 @@ describe('Footer', () => {
     })
 
     it('sets default column width', () => {
-      const { container } = render(<Footer.Content />)
+      render(<Footer.Content data-testid="column" />)
 
-      const columnEl = container.querySelector('div')
+      const columnEl = screen.getByTestId('column')
 
       expect(columnEl).toHaveClass(`nhsuk-grid-column-one-quarter`)
     })
@@ -32,9 +32,9 @@ describe('Footer', () => {
       { width: 'one-third' },
       { width: 'one-quarter' }
     ])('sets custom column width %s', (props) => {
-      const { container } = render(<Footer.Content {...props} />)
+      render(<Footer.Content {...props} data-testid="column" />)
 
-      const columnEl = container.querySelector('div')
+      const columnEl = screen.getByTestId('column')
 
       expect(columnEl).toHaveClass(`nhsuk-grid-column-${props.width}`)
     })
@@ -102,31 +102,33 @@ describe('Footer', () => {
     })
 
     it('has default visually hidden text', () => {
-      const { container } = render(
+      render(
         <Footer.Meta>
           <Footer.ListItem href="#">Example link</Footer.ListItem>
         </Footer.Meta>
       )
 
-      const visuallyHiddenEl = container.querySelector('.nhsuk-u-visually-hidden')
+      const visuallyHiddenEl = screen.getByRole('heading', { level: 2, name: 'Support links' })
 
+      expect(visuallyHiddenEl).toHaveClass('nhsuk-u-visually-hidden')
       expect(visuallyHiddenEl).toHaveTextContent('Support links')
     })
 
     it('has custom visually hidden text', () => {
-      const { container } = render(
+      render(
         <Footer.Meta visuallyHiddenText="Custom">
           <Footer.ListItem href="#">Example link</Footer.ListItem>
         </Footer.Meta>
       )
 
-      const visuallyHiddenEl = container.querySelector('.nhsuk-u-visually-hidden')
+      const visuallyHiddenEl = screen.getByRole('heading', { level: 2, name: 'Custom' })
 
+      expect(visuallyHiddenEl).toHaveClass('nhsuk-u-visually-hidden')
       expect(visuallyHiddenEl).toHaveTextContent('Custom')
     })
 
     it('has custom visually hidden HTML', () => {
-      const { container } = render(
+      render(
         <Footer.Meta
           visuallyHiddenText={
             <>
@@ -138,8 +140,9 @@ describe('Footer', () => {
         </Footer.Meta>
       )
 
-      const visuallyHiddenEl = container.querySelector('.nhsuk-u-visually-hidden')
+      const visuallyHiddenEl = screen.getByRole('heading', { level: 2, name: 'Custom with HTML' })
 
+      expect(visuallyHiddenEl).toHaveClass('nhsuk-u-visually-hidden')
       expect(visuallyHiddenEl).toHaveTextContent('Custom with HTML')
       expect(visuallyHiddenEl).toContainHTML('Custom <em>with HTML</em>')
     })

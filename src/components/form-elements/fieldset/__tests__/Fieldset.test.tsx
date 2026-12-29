@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 
 import { Fieldset } from '..'
 import { TextInput } from '../..'
@@ -21,8 +21,8 @@ describe('Fieldset', () => {
   })
 
   it('renders null with no children', () => {
-    const { container } = render(<Fieldset />)
+    render(<Fieldset />)
 
-    expect(container.querySelector('fieldset')).toBeNull()
+    expect(screen.queryByRole('group')).not.toBeInTheDocument()
   })
 })

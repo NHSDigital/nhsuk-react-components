@@ -18,6 +18,6 @@ describe('Hint', () => {
   it('renders null with no children', () => {
     const { container } = render(<HintText />)
 
-    expect(container.querySelector('div')).toBeNull()
+    expect(container).toBeEmptyDOMElement()
   })
 })

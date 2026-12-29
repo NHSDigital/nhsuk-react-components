@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 
 import { LedeText } from '..'
 
@@ -12,7 +12,9 @@ describe('LedeText', () => {
   it('renders children', () => {
     const { container } = render(<LedeText>Text</LedeText>)
 
+    const ledeTextEl = screen.getByText('Text')
+
     expect(container.textContent).toBe('Text')
-    expect(container.querySelector('.nhsuk-lede-text')).toBeTruthy()
+    expect(ledeTextEl).toHaveClass('nhsuk-lede-text')
   })
 })

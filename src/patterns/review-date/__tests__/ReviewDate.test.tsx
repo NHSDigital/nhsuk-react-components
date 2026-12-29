@@ -14,7 +14,7 @@ describe('ReviewDate', () => {
       <ReviewDate lastReviewed="19 November 2019" nextReview="19 November 2020" />
     )
 
-    expect(container.querySelector('br')).toBeTruthy()
+    expect(container).toContainHTML('<br>')
     expect(container.textContent).toBe(
       'Page last reviewed: 19 November 2019Next review due: 19 November 2020'
     )

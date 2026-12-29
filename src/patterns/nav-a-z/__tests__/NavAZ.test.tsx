@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 
 import { NavAZ } from '..'
 
@@ -37,22 +37,25 @@ describe('NavAZ', () => {
   })
 
   it('passes through children', () => {
-    const { container } = render(
+    render(
       <NavAZ>
         <p id="child">Child</p>
       </NavAZ>
     )
 
-    expect(container.querySelector('#child')).toBeTruthy()
+    expect(screen.getByText('Child')).toHaveAttribute('id', 'child')
   })
 
   it('renders individual letters', () => {
-    const { container } = render(<NavAZ letters={['A', 'B']} />)
+    render(<NavAZ letters={['A', 'B']} />)
 
-    const navAzElements = container.querySelector('ol.nhsuk-list')
+    const listEl = screen.getByRole('list')
+    const listItemEls = within(listEl).getAllByRole('listitem')
 
-    expect(navAzElements?.childNodes.length).toBe(2)
-    expect(navAzElements?.childNodes[0].textContent).toBe('A')
-    expect(navAzElements?.childNodes[1].textContent).toBe('B')
+    expect(listEl).toHaveProperty('tagName', 'OL')
+    expect(listEl).toHaveClass('nhsuk-list')
+    expect(listItemEls).toHaveLength(2)
+    expect(listItemEls[0]).toHaveTextContent(/^A$/)
+    expect(listItemEls[1]).toHaveTextContent(/^B$/)
   })
 })

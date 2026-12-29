@@ -359,8 +359,8 @@ describe('NotificationBanner', () => {
 
     const [notificationBannerEl] = modules
 
-    expect(notificationBannerEl?.getAttribute('role')).toBe('region')
-    expect(notificationBannerEl?.dataset?.disableAutoFocus).toBeUndefined()
+    expect(notificationBannerEl).toHaveAttribute('role', 'region')
+    expect(notificationBannerEl).not.toHaveAttribute('data-disable-auto-focus')
   })
 
   it('has alert role', async () => {
@@ -373,7 +373,7 @@ describe('NotificationBanner', () => {
 
     const [notificationBannerEl] = modules
 
-    expect(notificationBannerEl?.getAttribute('role')).toBe('alert')
+    expect(notificationBannerEl).toHaveAttribute('role', 'alert')
   })
 
   it('has disabled autofocus', async () => {
@@ -386,7 +386,7 @@ describe('NotificationBanner', () => {
 
     const [notificationBannerEl] = modules
 
-    expect(notificationBannerEl?.dataset?.disableAutoFocus).toBe('true')
+    expect(notificationBannerEl).toHaveAttribute('data-disable-auto-focus', 'true')
   })
 
   it('prioritises id of title element over provided title id', async () => {
@@ -402,6 +402,6 @@ describe('NotificationBanner', () => {
 
     const [notificationBannerEl] = modules
 
-    expect(notificationBannerEl?.getAttribute('aria-labelledby')).toBe('correct-id')
+    expect(notificationBannerEl).toHaveAttribute('aria-labelledby', 'correct-id')
   })
 })

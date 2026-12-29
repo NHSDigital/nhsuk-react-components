@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { type ComponentProps, createRef } from 'react'
 
 import { BackLink } from '..'
@@ -13,13 +13,13 @@ describe('BackLink', () => {
   it('forwards refs', () => {
     const ref = createRef<HTMLAnchorElement>()
 
-    const { container } = render(
+    render(
       <BackLink href="/back" ref={ref}>
         Back
       </BackLink>
     )
 
-    const backLinkEl = container.querySelector('a')
+    const backLinkEl = screen.getByRole('link', { name: 'Back' })
 
     expect(ref.current).toBe(backLinkEl)
     expect(ref.current).toHaveClass('nhsuk-back-link')
@@ -34,14 +34,14 @@ describe('BackLink', () => {
       )
     }
 
-    const { container } = render(
+    render(
       <BackLink href="/back" asElement={CustomLink}>
         Back
       </BackLink>
     )
 
-    const backLinkEl = container.querySelector('a')
+    const backLinkEl = screen.getByRole('link', { name: 'Back' })
 
-    expect(backLinkEl?.dataset).toHaveProperty('customLink', 'true')
+    expect(backLinkEl).toHaveAttribute('data-custom-link', 'true')
   })
 })

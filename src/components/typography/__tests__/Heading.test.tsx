@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 
 import { Heading, type HeadingProps } from '..'
 
@@ -11,11 +11,11 @@ describe('Heading', () => {
     { headingLevel: 'h5' },
     { headingLevel: 'h6' }
   ])('renders with custom heading level $headingLevel', (props) => {
-    const { container } = render(<Heading {...props} />)
+    render(<Heading {...props} />)
 
-    const headingEl = container.querySelector(props.headingLevel)
+    const headingEl = screen.getByRole('heading', { level: Number(props.headingLevel.slice(1)) })
 
-    expect(headingEl).toHaveProperty('tagName', props.headingLevel?.toUpperCase())
+    expect(headingEl).toHaveProperty('tagName', props.headingLevel.toUpperCase())
   })
 
   it.each<Required<Pick<HeadingProps, 'size'>>>([
@@ -24,18 +24,19 @@ describe('Heading', () => {
     { size: 'l' },
     { size: 'xl' }
   ])('renders with custom size $size', (props) => {
-    const { container } = render(<Heading {...props} />)
+    render(<Heading {...props} />)
 
-    const headingEl = container.querySelector('h1')
+    const headingEl = screen.getByRole('heading', { level: 1 })
 
     expect(headingEl).toHaveClass(`nhsuk-heading-${props.size}`)
   })
 
   it('renders with visually hidden text', () => {
-    const { container } = render(<Heading visuallyHiddenText="Custom" />)
+    render(<Heading visuallyHiddenText="Custom" />)
 
-    const visuallyHiddenEl = container.querySelector('.nhsuk-u-visually-hidden')
+    const visuallyHiddenEl = screen.getByText('Custom:')
 
+    expect(visuallyHiddenEl).toHaveClass('nhsuk-u-visually-hidden')
     expect(visuallyHiddenEl).toHaveTextContent('Custom:')
   })
 

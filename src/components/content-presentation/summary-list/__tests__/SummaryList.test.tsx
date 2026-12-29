@@ -1,5 +1,7 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { type ComponentProps, createRef } from 'react'
+
+import { renderClient } from '#util/components'
 
 import { SummaryList } from '..'
 
@@ -16,21 +18,28 @@ describe('SummaryList', () => {
     expect(container).toMatchSnapshot()
   })
 
-  it('forwards refs', () => {
+  it('forwards refs', async () => {
     const ref = createRef<HTMLDListElement>()
 
-    const { container } = render(<SummaryList ref={ref} />)
+    const { modules } = await renderClient(<SummaryList ref={ref} />, {
+      className: 'nhsuk-summary-list'
+    })
 
-    const insetTextEl = container.querySelector('dl')
+    const [summaryListEl] = modules
 
-    expect(ref.current).toBe(insetTextEl)
+    expect(ref.current).toBe(summaryListEl)
+    expect(ref.current).toHaveProperty('tagName', 'DL')
     expect(ref.current).toHaveClass('nhsuk-summary-list')
   })
 
-  it('adds css classes when noBorder prop supplied', () => {
-    const { container } = render(<SummaryList noBorder />)
+  it('adds css classes when noBorder prop supplied', async () => {
+    const { modules } = await renderClient(<SummaryList noBorder />, {
+      className: 'nhsuk-summary-list'
+    })
 
-    expect(container.querySelector('.nhsuk-summary-list--no-border')).toBeTruthy()
+    const [summaryListEl] = modules
+
+    expect(summaryListEl).toHaveClass('nhsuk-summary-list--no-border')
   })
 
   describe('SummaryList.Row', () => {
@@ -142,8 +151,9 @@ describe('SummaryList', () => {
         </SummaryList.Action>
       )
 
-      const visuallyHiddenEl = container.querySelector('.nhsuk-u-visually-hidden')
+      const visuallyHiddenEl = screen.getByText('example key')
 
+      expect(visuallyHiddenEl).toHaveClass('nhsuk-u-visually-hidden')
       expect(visuallyHiddenEl).toContainHTML('example key <em>with HTML</em>')
       expect(container).toHaveTextContent('Edit example key with HTML')
       expect(container).toMatchSnapshot()
@@ -158,27 +168,27 @@ describe('SummaryList', () => {
         )
       }
 
-      const { container } = render(
+      render(
         <SummaryList.Action href="#" visuallyHiddenText="example key" asElement={CustomLink}>
           Edit
         </SummaryList.Action>
       )
 
-      const rowActionEl = container.querySelector('a')
+      const rowActionEl = screen.getByRole('link', { name: 'Edit example key' })
 
-      expect(rowActionEl?.dataset).toHaveProperty('customLink', 'true')
+      expect(rowActionEl).toHaveAttribute('data-custom-link', 'true')
     })
 
     it('forwards refs', () => {
       const ref = createRef<HTMLAnchorElement>()
 
-      const { container } = render(
+      render(
         <SummaryList.Action href="#" visuallyHiddenText="example key" ref={ref}>
           Edit
         </SummaryList.Action>
       )
 
-      const rowActionEl = container.querySelector('a')
+      const rowActionEl = screen.getByRole('link', { name: 'Edit example key' })
 
       expect(ref.current).toBe(rowActionEl)
       expect(ref.current).toHaveAttribute('href', '#')

@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 
 import { type NHSUKSize } from '#util/types/NHSUKTypes.js'
 
@@ -23,8 +23,9 @@ describe('TableCaption', () => {
       </Table>
     )
 
-    const captionEl = container.querySelector('caption')
+    const captionEl = screen.getByText('Caption')
 
+    expect(captionEl).toHaveProperty('tagName', 'CAPTION')
     expect(captionEl).toHaveTextContent('Caption')
     expect(captionEl).toHaveClass(`nhsuk-table__caption--${size}`)
 

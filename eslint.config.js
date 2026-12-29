@@ -223,6 +223,9 @@ export default defineConfig([
         ...globals.browser,
         ...pluginJest.environments.globals.globals
       }
+    },
+    rules: {
+      'testing-library/no-node-access': 'off'
     }
   },
   {

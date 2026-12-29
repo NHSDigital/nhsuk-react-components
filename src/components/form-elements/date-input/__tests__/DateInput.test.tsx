@@ -1,4 +1,4 @@
-import { fireEvent } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 import { createRef } from 'react'
 
 import { renderClient, renderServer } from '#util/components'
@@ -151,7 +151,7 @@ describe('DateInput', () => {
     const [moduleEl] = modules
 
     const groupEl = container.querySelectorAll('div')[0]
-    const inputEls = container.querySelectorAll('input')
+    const inputEls = screen.getAllByRole('textbox')
 
     expect(groupRef.current).toBe(groupEl)
     expect(groupRef.current).toHaveClass('nhsuk-form-group')

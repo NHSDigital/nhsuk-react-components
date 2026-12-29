@@ -1,5 +1,7 @@
 import { render } from '@testing-library/react'
 
+import { renderClient } from '#util/components'
+
 import { Col } from '..'
 
 describe('Col', () => {
@@ -9,9 +11,13 @@ describe('Col', () => {
     expect(container).toMatchSnapshot('Col')
   })
 
-  it('renders a grid column', () => {
-    const { container } = render(<Col width="full" />)
+  it('renders a grid column', async () => {
+    const { modules } = await renderClient(<Col width="full" />, {
+      className: 'nhsuk-grid-column-full'
+    })
 
-    expect(container.querySelector('.nhsuk-grid-column-full')).toBeTruthy()
+    const [colEl] = modules
+
+    expect(colEl).toBeInTheDocument()
   })
 })

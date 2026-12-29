@@ -1,45 +1,58 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
+
+import { renderClient } from '#util/components'
 
 import { Hero } from '..'
 
 describe('Hero', () => {
-  it('matches snapshot', () => {
-    const { container } = render(<Hero />)
+  it('matches snapshot', async () => {
+    const { container, modules } = await renderClient(<Hero />, {
+      className: 'nhsuk-hero'
+    })
 
-    expect(container.querySelector('.nhsuk-hero--image')).toBeFalsy()
+    const [heroEl] = modules
+
+    expect(heroEl).not.toHaveClass('nhsuk-hero--image')
     expect(container).toMatchSnapshot('Hero')
   })
 
-  it('forwards refs', () => {
+  it('forwards refs', async () => {
     const ref = createRef<HTMLElement>()
 
-    const { container } = render(<Hero ref={ref} />)
+    const { modules } = await renderClient(<Hero ref={ref} />, {
+      className: 'nhsuk-hero'
+    })
 
-    const heroEl = container.querySelector('section')
+    const [heroEl] = modules
 
     expect(ref.current).toBe(heroEl)
     expect(ref.current).toHaveClass('nhsuk-hero')
   })
 
-  it('adds correct attributes when imageSrc is provided', () => {
-    const { container } = render(<Hero imageSrc="image.png" />)
+  it('adds correct attributes when imageSrc is provided', async () => {
+    const { container, modules } = await renderClient(<Hero imageSrc="image.png" />, {
+      className: 'nhsuk-hero'
+    })
 
-    expect(container.querySelector('.nhsuk-hero--image')).toBeTruthy()
+    const [heroEl] = modules
+
+    expect(heroEl).toHaveClass('nhsuk-hero--image')
+    expect(heroEl).toHaveStyle('background-image: url(image.png);')
+
     expect(container.querySelector('.nhsuk-hero__overlay')).toBeTruthy()
-    expect(container.querySelector('.nhsuk-hero.nhsuk-hero--image')).toHaveStyle(
-      'background-image: url(image.png);'
-    )
   })
 
-  it('adds correct attributes when imageSrc and children are provided', () => {
-    const { container } = render(<Hero imageSrc="image.png">Children</Hero>)
+  it('adds correct attributes when imageSrc and children are provided', async () => {
+    const { container, modules } = await renderClient(<Hero imageSrc="image.png">Children</Hero>, {
+      className: 'nhsuk-hero'
+    })
 
-    expect(container.querySelector('.nhsuk-hero--image')).toBeTruthy()
-    expect(container.querySelector('.nhsuk-hero--image-description')).toBeTruthy()
-    expect(container.querySelector('.nhsuk-hero.nhsuk-hero--image')).toHaveStyle(
-      'background-image: url(image.png);'
-    )
+    const [heroEl] = modules
+
+    expect(heroEl).toHaveClass('nhsuk-hero--image', 'nhsuk-hero--image-description')
+    expect(heroEl).toHaveStyle('background-image: url(image.png);')
+
     expect(container.querySelector('.nhsuk-hero__overlay')).toBeTruthy()
   })
 
@@ -48,9 +61,10 @@ describe('Hero', () => {
 
     expect(container.querySelector('.nhsuk-width-container')).toBeTruthy()
     expect(container.querySelector('.nhsuk-width-container.nhsuk-hero--border')).toBeFalsy()
-    expect(container.querySelector('.nhsuk-hero-content')).toBeFalsy()
     expect(container.querySelector('.nhsuk-hero__arrow')).toBeFalsy()
-    expect(container.querySelector('.nhsuk-hero__wrapper')).toBeTruthy()
+
+    expect(screen.getByText('Children')).toHaveClass('nhsuk-hero__wrapper')
+    expect(screen.getByText('Children')).not.toHaveClass('nhsuk-hero-content')
   })
 
   it('renders HeroContent when there are children and imageSrc', () => {
@@ -58,9 +72,10 @@ describe('Hero', () => {
 
     expect(container.querySelector('.nhsuk-width-container')).toBeTruthy()
     expect(container.querySelector('.nhsuk-width-container.nhsuk-hero--border')).toBeTruthy()
-    expect(container.querySelector('.nhsuk-hero-content')).toBeTruthy()
     expect(container.querySelector('.nhsuk-hero__arrow')).toBeTruthy()
-    expect(container.querySelector('.nhsuk-hero__wrapper')).toBeFalsy()
+
+    expect(screen.getByText('Children')).not.toHaveClass('nhsuk-hero__wrapper')
+    expect(screen.getByText('Children')).toHaveClass('nhsuk-hero-content')
   })
 
   it('renders null HeroContent with no children', () => {

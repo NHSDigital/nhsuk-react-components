@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { type ComponentProps, createRef } from 'react'
 
 import { ContentsList } from '..'
@@ -13,32 +13,34 @@ describe('ContentsList', () => {
   it('forwards refs', () => {
     const ref = createRef<HTMLElement>()
 
-    const { container } = render(<ContentsList ref={ref} />)
+    render(<ContentsList ref={ref} />)
 
-    const contentsListRef = container.querySelector('nav')
+    const contentsListEl = screen.getByRole('navigation', { name: 'Pages in this guide' })
 
-    expect(ref.current).toBe(contentsListRef)
+    expect(ref.current).toBe(contentsListEl)
     expect(ref.current).toHaveClass('nhsuk-contents-list')
   })
 
   it('renders default visually hidden text', () => {
-    const { container } = render(<ContentsList />)
+    render(<ContentsList />)
 
-    const visuallyHiddenEl = container.querySelector('.nhsuk-u-visually-hidden')
+    const visuallyHiddenEl = screen.getByRole('heading', { level: 2, name: 'Contents' })
 
+    expect(visuallyHiddenEl).toHaveClass('nhsuk-u-visually-hidden')
     expect(visuallyHiddenEl).toHaveTextContent('Contents')
   })
 
   it('renders custom visually hidden text', () => {
-    const { container } = render(<ContentsList visuallyHiddenText="Custom" />)
+    render(<ContentsList visuallyHiddenText="Custom" />)
 
-    const visuallyHiddenEl = container.querySelector('.nhsuk-u-visually-hidden')
+    const visuallyHiddenEl = screen.getByRole('heading', { level: 2, name: 'Custom' })
 
+    expect(visuallyHiddenEl).toHaveClass('nhsuk-u-visually-hidden')
     expect(visuallyHiddenEl).toHaveTextContent('Custom')
   })
 
   it('renders custom visually hidden HTML', () => {
-    const { container } = render(
+    render(
       <ContentsList
         visuallyHiddenText={
           <>
@@ -48,8 +50,9 @@ describe('ContentsList', () => {
       />
     )
 
-    const visuallyHiddenEl = container.querySelector('.nhsuk-u-visually-hidden')
+    const visuallyHiddenEl = screen.getByRole('heading', { level: 2, name: 'Custom with HTML' })
 
+    expect(visuallyHiddenEl).toHaveClass('nhsuk-u-visually-hidden')
     expect(visuallyHiddenEl).toHaveTextContent('Custom with HTML')
     expect(visuallyHiddenEl).toContainHTML('Custom <em>with HTML</em>')
   })
@@ -64,26 +67,30 @@ describe('ContentsList', () => {
     it('forwards refs', () => {
       const ref = createRef<HTMLAnchorElement>()
 
-      const { container } = render(<ContentsList.Item ref={ref}>Content</ContentsList.Item>)
+      render(<ContentsList.Item ref={ref}>Content</ContentsList.Item>)
 
-      const contentsListItemRef = container.querySelector('a')
+      const contentsListItemEl = screen.getByText('Content')
 
-      expect(ref.current).toBe(contentsListItemRef)
+      expect(ref.current).toBe(contentsListItemEl)
       expect(ref.current).toHaveClass('nhsuk-contents-list__link')
     })
 
     it('renders as span when current', () => {
-      const { container } = render(<ContentsList.Item current>Content</ContentsList.Item>)
+      render(<ContentsList.Item current>Content</ContentsList.Item>)
 
-      expect(container.querySelector('span.nhsuk-contents-list__current')?.textContent).toBe(
-        'Content'
-      )
+      const contentsListItemEl = screen.getByText('Content')
+
+      expect(contentsListItemEl).toHaveProperty('tagName', 'SPAN')
+      expect(contentsListItemEl).toHaveClass('nhsuk-contents-list__current')
     })
 
     it('renders as link by default', () => {
-      const { container } = render(<ContentsList.Item>Content</ContentsList.Item>)
+      render(<ContentsList.Item>Content</ContentsList.Item>)
 
-      expect(container.querySelector('a.nhsuk-contents-list__link')?.textContent).toBe('Content')
+      const contentsListItemEl = screen.getByText('Content')
+
+      expect(contentsListItemEl).toHaveProperty('tagName', 'A')
+      expect(contentsListItemEl).toHaveClass('nhsuk-contents-list__link')
     })
 
     it('renders as custom element', () => {
@@ -95,13 +102,12 @@ describe('ContentsList', () => {
         )
       }
 
-      const { container } = render(
-        <ContentsList.Item asElement={CustomLink}>Content</ContentsList.Item>
-      )
+      render(<ContentsList.Item asElement={CustomLink}>Content</ContentsList.Item>)
 
-      const contentsListItemEl = container.querySelector('a')
+      const contentsListItemEl = screen.getByText('Content')
 
-      expect(contentsListItemEl?.dataset).toHaveProperty('customLink', 'true')
+      expect(contentsListItemEl).toHaveProperty('tagName', 'A')
+      expect(contentsListItemEl).toHaveAttribute('data-custom-link', 'true')
     })
   })
 })

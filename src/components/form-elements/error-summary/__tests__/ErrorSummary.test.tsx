@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 
 import { renderClient, renderServer } from '#util/components'
@@ -49,7 +49,8 @@ describe('ErrorSummary', () => {
     })
 
     const [errorSummaryEl] = modules
-    expect(document.activeElement).toBe(errorSummaryEl)
+
+    expect(errorSummaryEl).toHaveFocus()
   })
 
   it('is focused automatically with forwarded ref', async () => {
@@ -61,7 +62,8 @@ describe('ErrorSummary', () => {
 
     const [errorSummaryEl] = modules
 
-    expect(document.activeElement).toBe(errorSummaryEl)
+    expect(ref.current).toBe(errorSummaryEl)
+    expect(errorSummaryEl).toHaveFocus()
   })
 
   it('has default props', async () => {
@@ -70,9 +72,10 @@ describe('ErrorSummary', () => {
     })
 
     const [errorSummaryEl] = modules
+    const alertEl = screen.getByRole('alert')
 
-    expect(errorSummaryEl?.getAttribute('tabindex')).toBe('-1')
-    expect(errorSummaryEl?.firstElementChild?.getAttribute('role')).toBe('alert')
+    expect(errorSummaryEl).toHaveAttribute('tabindex', '-1')
+    expect(errorSummaryEl).toContainElement(alertEl)
   })
 
   it('has default props with forwarded ref', async () => {
@@ -81,9 +84,10 @@ describe('ErrorSummary', () => {
     })
 
     const [errorSummaryEl] = modules
+    const alertEl = screen.getByRole('alert')
 
-    expect(errorSummaryEl?.getAttribute('tabindex')).toBe('-1')
-    expect(errorSummaryEl?.firstElementChild?.getAttribute('role')).toBe('alert')
+    expect(errorSummaryEl).toHaveAttribute('tabindex', '-1')
+    expect(errorSummaryEl).toContainElement(alertEl)
   })
 
   describe('ErrorSummary.Title', () => {
@@ -114,9 +118,9 @@ describe('ErrorSummary', () => {
     })
 
     it('renders null with no children', () => {
-      const { container } = render(<ErrorSummary.List />)
+      render(<ErrorSummary.List />)
 
-      expect(container.querySelector('ul')).toBeNull()
+      expect(screen.queryByRole('list')).not.toBeInTheDocument()
     })
   })
 
@@ -138,20 +142,20 @@ describe('ErrorSummary', () => {
     })
 
     it('renders children', () => {
-      const { container } = render(
+      render(
         <ErrorSummary.ListItem href="#example-error-1">List item with link</ErrorSummary.ListItem>
       )
 
-      const errorLinkEls = container.querySelectorAll('a')
+      const errorLinkEl = screen.getByRole('link')
 
-      expect(errorLinkEls?.[0]).toHaveTextContent('List item with link')
-      expect(errorLinkEls?.[0]).toHaveAttribute('href', '#example-error-1')
+      expect(errorLinkEl).toHaveTextContent('List item with link')
+      expect(errorLinkEl).toHaveAttribute('href', '#example-error-1')
     })
 
     it('renders null with no children', () => {
-      const { container } = render(<ErrorSummary.ListItem />)
+      render(<ErrorSummary.ListItem />)
 
-      expect(container.querySelector('li')).toBeNull()
+      expect(screen.queryByRole('listitem')).not.toBeInTheDocument()
     })
   })
 })

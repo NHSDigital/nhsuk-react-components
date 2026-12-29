@@ -1,5 +1,7 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
+
+import { renderClient } from '#util/components'
 
 import { WarningCallout } from '..'
 
@@ -32,19 +34,21 @@ describe('WarningCallout', () => {
     expect(container).toMatchSnapshot()
   })
 
-  it('forwards refs', () => {
+  it('forwards refs', async () => {
     const ref = createRef<HTMLDivElement>()
 
-    const { container } = render(<WarningCallout ref={ref} />)
+    const { modules } = await renderClient(<WarningCallout ref={ref} />, {
+      className: 'nhsuk-card'
+    })
 
-    const warningCalloutEl = container.querySelector('div')
+    const [warningCalloutEl] = modules
 
     expect(ref.current).toBe(warningCalloutEl)
     expect(ref.current).toHaveClass('nhsuk-card nhsuk-card--warning')
   })
 
   it('renders the heading with the expected hidden text', () => {
-    const { container } = render(
+    render(
       <WarningCallout>
         <WarningCallout.Heading>School, nursery or work</WarningCallout.Heading>
         <p>
@@ -54,13 +58,13 @@ describe('WarningCallout', () => {
       </WarningCallout>
     )
 
-    const headingEl = container.querySelector('h3')
+    const headingEl = screen.getByRole('heading', { level: 3 })
 
     expect(headingEl).toHaveTextContent('Important: School, nursery or work')
   })
 
   it('renders the heading with custom visually hidden text', () => {
-    const { container } = render(
+    render(
       <WarningCallout>
         <WarningCallout.Heading visuallyHiddenText="Custom">
           School, nursery or work
@@ -72,13 +76,13 @@ describe('WarningCallout', () => {
       </WarningCallout>
     )
 
-    const headingEl = container.querySelector('h3')
+    const headingEl = screen.getByRole('heading', { level: 3 })
 
     expect(headingEl).toHaveTextContent('Custom: School, nursery or work')
   })
 
   it('renders the heading with custom visually hidden HTML', () => {
-    const { container } = render(
+    render(
       <WarningCallout>
         <WarningCallout.Heading
           visuallyHiddenText={
@@ -96,7 +100,7 @@ describe('WarningCallout', () => {
       </WarningCallout>
     )
 
-    const headingEl = container.querySelector('h3')
+    const headingEl = screen.getByRole('heading', { level: 3 })
 
     expect(headingEl).toHaveTextContent('Custom with HTML: School, nursery or work')
     expect(headingEl).toContainHTML('Custom <em>with HTML</em>')

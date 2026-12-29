@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { type ComponentProps, createRef } from 'react'
 
 import { ActionLink } from '..'
@@ -13,13 +13,13 @@ describe('ActionLink', () => {
   it('forwards refs', () => {
     const ref = createRef<HTMLAnchorElement>()
 
-    const { container } = render(
+    render(
       <ActionLink href="/test" ref={ref}>
         Test
       </ActionLink>
     )
 
-    const actionLinkEl = container.querySelector('a')
+    const actionLinkEl = screen.getByRole('link', { name: 'Test' })
 
     expect(ref.current).toBe(actionLinkEl)
     expect(ref.current).toHaveClass('nhsuk-action-link')
@@ -34,14 +34,14 @@ describe('ActionLink', () => {
       )
     }
 
-    const { container } = render(
+    render(
       <ActionLink href="/test" asElement={CustomLink}>
         Test
       </ActionLink>
     )
 
-    const actionLinkEl = container.querySelector('a')
+    const actionLinkEl = screen.getByRole('link', { name: 'Test' })
 
-    expect(actionLinkEl?.dataset).toHaveProperty('customLink', 'true')
+    expect(actionLinkEl).toHaveAttribute('data-custom-link', 'true')
   })
 })
