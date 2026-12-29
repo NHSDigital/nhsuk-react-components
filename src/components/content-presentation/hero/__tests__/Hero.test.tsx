@@ -36,10 +36,11 @@ describe('Hero', () => {
     })
 
     const [heroEl] = modules
+    const overlayEl = heroEl.querySelector('.nhsuk-hero__overlay')
 
     expect(heroEl).toHaveClass('nhsuk-hero--image')
     expect(heroEl).toHaveStyle('background-image: url(image.png);')
-    expect(heroEl.querySelector('.nhsuk-hero__overlay')).toBeInTheDocument()
+    expect(overlayEl).toBeInTheDocument()
   })
 
   it('adds correct attributes when imageSrc and children are provided', async () => {
@@ -48,10 +49,11 @@ describe('Hero', () => {
     })
 
     const [heroEl] = modules
+    const overlayEl = heroEl.querySelector('.nhsuk-hero__overlay')
 
     expect(heroEl).toHaveClass('nhsuk-hero--image', 'nhsuk-hero--image-description')
     expect(heroEl).toHaveStyle('background-image: url(image.png);')
-    expect(heroEl.querySelector('.nhsuk-hero__overlay')).toBeInTheDocument()
+    expect(overlayEl).toBeInTheDocument()
   })
 
   it('renders HeroContent when there are children', async () => {
@@ -61,13 +63,15 @@ describe('Hero', () => {
 
     const [heroEl] = modules
     const containerEl = heroEl.querySelector('.nhsuk-width-container')
+    const arrowEl = heroEl.querySelector('.nhsuk-hero__arrow')
+    const contentEl = screen.getByText('Children')
 
     expect(containerEl).toBeInTheDocument()
     expect(containerEl).not.toHaveClass('nhsuk-hero--border')
-    expect(heroEl.querySelector('.nhsuk-hero__arrow')).not.toBeInTheDocument()
+    expect(arrowEl).not.toBeInTheDocument()
 
-    expect(screen.getByText('Children')).toHaveClass('nhsuk-hero__wrapper')
-    expect(screen.getByText('Children')).not.toHaveClass('nhsuk-hero-content')
+    expect(contentEl).toHaveClass('nhsuk-hero__wrapper')
+    expect(contentEl).not.toHaveClass('nhsuk-hero-content')
   })
 
   it('renders HeroContent when there are children and imageSrc', async () => {
@@ -77,13 +81,15 @@ describe('Hero', () => {
 
     const [heroEl] = modules
     const containerEl = heroEl.querySelector('.nhsuk-width-container')
+    const arrowEl = heroEl.querySelector('.nhsuk-hero__arrow')
+    const contentEl = screen.getByText('Children')
 
     expect(containerEl).toBeInTheDocument()
     expect(containerEl).toHaveClass('nhsuk-hero--border')
-    expect(heroEl.querySelector('.nhsuk-hero__arrow')).toBeInTheDocument()
+    expect(arrowEl).toBeInTheDocument()
 
-    expect(screen.getByText('Children')).not.toHaveClass('nhsuk-hero__wrapper')
-    expect(screen.getByText('Children')).toHaveClass('nhsuk-hero-content')
+    expect(contentEl).not.toHaveClass('nhsuk-hero__wrapper')
+    expect(contentEl).toHaveClass('nhsuk-hero-content')
   })
 
   it('renders null HeroContent with no children', async () => {
@@ -92,15 +98,16 @@ describe('Hero', () => {
     })
 
     const [heroEl] = modules
+    const containerEl = heroEl.querySelector('.nhsuk-width-container')
 
-    expect(heroEl.querySelector('.nhsuk-width-container')).not.toBeInTheDocument()
+    expect(containerEl).not.toBeInTheDocument()
   })
 
   describe('Hero.Text', () => {
     it('matches snapshot', () => {
       const { container } = render(<Hero.Text>Text</Hero.Text>)
 
-      expect(container.textContent).toBe('Text')
+      expect(container).toHaveTextContent(/^Text$/)
       expect(container).toMatchSnapshot('Hero.Text')
     })
   })
@@ -109,7 +116,7 @@ describe('Hero', () => {
     it('matches snapshot', () => {
       const { container } = render(<Hero.Heading>Text</Hero.Heading>)
 
-      expect(container.textContent).toBe('Text')
+      expect(container).toHaveTextContent(/^Text$/)
       expect(container).toMatchSnapshot('Hero.Heading')
     })
   })

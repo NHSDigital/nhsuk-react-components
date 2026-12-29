@@ -16,24 +16,26 @@ describe('NavAZ', () => {
     const alphabetAsArr = alphabet.split('')
 
     alphabetAsArr.forEach((letter) => {
-      expect(screen.getByRole('link', { name: letter })).toBeTruthy()
+      const linkEl = screen.getByRole('link', { name: letter })
+
+      expect(linkEl).toBeInTheDocument()
     })
   })
 
   it('renders fullAlphabet with letters removed', () => {
     render(<NavAZ fullAlphabet removedLetters={['A', 'B']} />)
 
-    expect(screen.queryByText('A')).toBeNull()
-    expect(screen.queryByText('B')).toBeNull()
-    expect(screen.getByText('C')).toBeTruthy()
+    expect(screen.queryByText('A')).not.toBeInTheDocument()
+    expect(screen.queryByText('B')).not.toBeInTheDocument()
+    expect(screen.getByText('C')).toBeInTheDocument()
   })
 
   it('renders fullAlphabet with letters disabled', () => {
     render(<NavAZ fullAlphabet disabledLetters={['A', 'B']} />)
 
-    expect(screen.queryByText('A')?.classList).toContain('nhsuk-u-secondary-text-colour')
-    expect(screen.queryByText('B')?.classList).toContain('nhsuk-u-secondary-text-colour')
-    expect(screen.getByText('C').classList).not.toContain('nhsuk-u-secondary-text-colour')
+    expect(screen.getByText('A')).toHaveClass('nhsuk-u-secondary-text-colour')
+    expect(screen.getByText('B')).toHaveClass('nhsuk-u-secondary-text-colour')
+    expect(screen.getByText('C')).not.toHaveClass('nhsuk-u-secondary-text-colour')
   })
 
   it('passes through children', () => {

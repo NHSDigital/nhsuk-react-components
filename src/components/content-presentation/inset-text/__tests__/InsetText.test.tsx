@@ -28,12 +28,14 @@ describe('InsetText', () => {
   it('has default visually hidden text', () => {
     render(<InsetText />)
 
-    expect(screen.getByText('Information:')).toHaveClass('nhsuk-u-visually-hidden')
+    const hiddenTextEl = screen.getByText('Information:')
+
+    expect(hiddenTextEl).toHaveClass('nhsuk-u-visually-hidden')
   })
 
   it('renders children', () => {
     const { container } = render(<InsetText>Child</InsetText>)
 
-    expect(container.textContent).toBe('Information: Child')
+    expect(container).toHaveTextContent(/^Information: Child$/)
   })
 })

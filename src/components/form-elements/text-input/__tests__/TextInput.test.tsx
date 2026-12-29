@@ -121,7 +121,7 @@ describe('TextInput', () => {
 
     const inputEl = screen.getByRole('textbox')
 
-    expect(inputEl.className).not.toContain('nhsuk-input--width')
+    expect(inputEl).not.toHaveClass(/nhsuk-input--width/)
   })
 
   it('sets the error class when error message is provided', async () => {

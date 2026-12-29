@@ -48,13 +48,14 @@ describe('Table.Row', () => {
 
     const tableEl = screen.getByRole('table')
     const cellEls = screen.getAllByRole('cell')
+    const headingEls = tableEl.querySelectorAll('.nhsuk-table-responsive__heading')
 
     expect(cellEls).toHaveLength(3)
     expect(cellEls[0]).toHaveTextContent('A 1')
     expect(cellEls[1]).toHaveTextContent('B 2')
     expect(cellEls[2]).toHaveTextContent('C description 3')
 
-    expect(tableEl.querySelectorAll('.nhsuk-table-responsive__heading')).toHaveLength(3)
+    expect(headingEls).toHaveLength(3)
   })
 
   it('renders row contents without headers in responsive mode if they are not cells', () => {
@@ -83,13 +84,14 @@ describe('Table.Row', () => {
 
     const tableEl = screen.getByRole('table')
     const cellEls = screen.getAllByRole('cell')
+    const headingEls = tableEl.querySelectorAll('.nhsuk-table-responsive__heading')
 
     expect(cellEls).toHaveLength(3)
     expect(cellEls[0]).toHaveTextContent('1')
     expect(cellEls[1]).toHaveTextContent('2')
     expect(cellEls[2]).toHaveTextContent('3')
 
-    expect(tableEl.querySelectorAll('.nhsuk-table-responsive__heading')).toHaveLength(0)
+    expect(headingEls).toHaveLength(0)
   })
 
   it('renders row contents as headers in head section in responsive mode', () => {
@@ -174,12 +176,13 @@ describe('Table.Row', () => {
 
     const tableEl = screen.getByRole('table')
     const cellEls = screen.getAllByRole('columnheader')
+    const headingEls = tableEl.querySelectorAll('.nhsuk-table-responsive__heading')
 
     expect(cellEls).toHaveLength(3)
     expect(cellEls[0]).toHaveTextContent('1')
     expect(cellEls[1]).toHaveTextContent('2')
     expect(cellEls[2]).toHaveTextContent('3')
 
-    expect(tableEl.querySelectorAll('.nhsuk-table-responsive__heading')).toHaveLength(0)
+    expect(headingEls).toHaveLength(0)
   })
 })

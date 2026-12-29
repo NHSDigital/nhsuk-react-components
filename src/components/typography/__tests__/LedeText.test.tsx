@@ -14,7 +14,7 @@ describe('LedeText', () => {
 
     const ledeTextEl = screen.getByText('Text')
 
-    expect(container.textContent).toBe('Text')
+    expect(container).toHaveTextContent(/^Text$/)
     expect(ledeTextEl).toHaveClass('nhsuk-lede-text')
   })
 })

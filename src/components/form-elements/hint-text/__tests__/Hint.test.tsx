@@ -12,7 +12,7 @@ describe('Hint', () => {
   it('renders children', () => {
     const { container } = render(<HintText>Text</HintText>)
 
-    expect(container.textContent).toBe('Text')
+    expect(container).toHaveTextContent(/^Text$/)
   })
 
   it('renders null with no children', () => {

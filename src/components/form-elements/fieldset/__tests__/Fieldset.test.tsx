@@ -17,12 +17,14 @@ describe('Fieldset', () => {
   it('renders children', () => {
     const { container } = render(<Fieldset>Text</Fieldset>)
 
-    expect(container.textContent).toBe('Text')
+    expect(container).toHaveTextContent(/^Text$/)
   })
 
   it('renders null with no children', () => {
     render(<Fieldset />)
 
-    expect(screen.queryByRole('group')).not.toBeInTheDocument()
+    const fieldsetEl = screen.queryByRole('group')
+
+    expect(fieldsetEl).not.toBeInTheDocument()
   })
 })

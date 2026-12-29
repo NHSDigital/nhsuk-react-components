@@ -226,10 +226,11 @@ describe('Pagination', () => {
       render(<Pagination.Item ellipsis />)
 
       const itemEl = screen.getByRole('listitem')
+      const linkEl = screen.queryByRole('link')
 
       expect(itemEl).toHaveClass('nhsuk-pagination__item', 'nhsuk-pagination__item--ellipsis')
       expect(itemEl).toHaveTextContent('⋯')
-      expect(screen.queryByRole('link')).not.toBeInTheDocument()
+      expect(linkEl).not.toBeInTheDocument()
     })
   })
 

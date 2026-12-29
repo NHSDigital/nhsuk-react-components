@@ -7,7 +7,9 @@ describe('Images', () => {
   it('matches snapshot', () => {
     const { container } = render(<Images />)
 
-    expect(screen.getByRole('figure')).toHaveClass('nhsuk-image')
+    const figureEl = screen.getByRole('figure')
+
+    expect(figureEl).toHaveClass('nhsuk-image')
     expect(container).toMatchSnapshot('Images')
   })
 

@@ -246,8 +246,8 @@ describe('Checkboxes', () => {
     const inputEl1 = screen.getByRole<HTMLInputElement>('checkbox', { name: 'Text message' })
     const inputEl2 = screen.getByRole<HTMLInputElement>('checkbox', { name: 'None of the above' })
 
-    expect(inputEl1.dataset).not.toHaveProperty('checkboxExclusive')
-    expect(inputEl2.dataset).toHaveProperty('checkboxExclusive', 'true')
+    expect(inputEl1).not.toHaveAttribute('data-checkbox-exclusive')
+    expect(inputEl2).toHaveAttribute('data-checkbox-exclusive', 'true')
   })
 
   it('sets attribute `data-checkbox-exclusive-group` when items have exclusive groups', async () => {
@@ -267,9 +267,9 @@ describe('Checkboxes', () => {
     const inputEl1 = screen.getByRole<HTMLInputElement>('checkbox', { name: 'Text message' })
     const inputEl2 = screen.getByRole<HTMLInputElement>('checkbox', { name: 'None of the above' })
 
-    expect(inputEl1.dataset).not.toHaveProperty('checkboxExclusive')
-    expect(inputEl1.dataset).toHaveProperty('checkboxExclusiveGroup', 'communication-preferences')
-    expect(inputEl2.dataset).toHaveProperty('checkboxExclusive', 'true')
-    expect(inputEl2.dataset).toHaveProperty('checkboxExclusiveGroup', 'communication-preferences')
+    expect(inputEl1).not.toHaveAttribute('data-checkbox-exclusive')
+    expect(inputEl1).toHaveAttribute('data-checkbox-exclusive-group', 'communication-preferences')
+    expect(inputEl2).toHaveAttribute('data-checkbox-exclusive', 'true')
+    expect(inputEl2).toHaveAttribute('data-checkbox-exclusive-group', 'communication-preferences')
   })
 })

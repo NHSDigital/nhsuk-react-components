@@ -316,10 +316,10 @@ describe('Header', () => {
       const accountItemEl2 = screen.getByRole('button', { name: 'Log out' })
 
       expect(accountItemEl1).toHaveTextContent('florence.nightingale@nhs.net')
-      expect(accountItemEl1.dataset).toHaveProperty('customLink', 'true')
+      expect(accountItemEl1).toHaveAttribute('data-custom-link', 'true')
 
       expect(accountItemEl2).toHaveTextContent('Log out')
-      expect(accountItemEl2.dataset).toHaveProperty('customButton', 'true')
+      expect(accountItemEl2).toHaveAttribute('data-custom-button', 'true')
     })
   })
 })

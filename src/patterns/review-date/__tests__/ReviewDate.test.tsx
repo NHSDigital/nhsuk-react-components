@@ -15,8 +15,8 @@ describe('ReviewDate', () => {
     )
 
     expect(container).toContainHTML('<br>')
-    expect(container.textContent).toBe(
-      'Page last reviewed: 19 November 2019Next review due: 19 November 2020'
+    expect(container).toHaveTextContent(
+      /^Page last reviewed: 19 November 2019Next review due: 19 November 2020$/
     )
   })
 })

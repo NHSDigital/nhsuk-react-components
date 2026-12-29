@@ -137,9 +137,11 @@ describe('DoAndDontList', () => {
         )
 
         const [listEl] = modules
+        const tickIconEl = listEl.querySelector('.nhsuk-icon--tick')
+        const crossIconEl = listEl.querySelector('.nhsuk-icon--cross')
 
-        expect(listEl.querySelector('.nhsuk-icon--tick')).toBeInTheDocument()
-        expect(listEl.querySelector('.nhsuk-icon--cross')).not.toBeInTheDocument()
+        expect(tickIconEl).toBeInTheDocument()
+        expect(crossIconEl).not.toBeInTheDocument()
       })
 
       it('items render custom prefix text', () => {
@@ -178,9 +180,11 @@ describe('DoAndDontList', () => {
         )
 
         const [listEl] = modules
+        const tickIconEl = listEl.querySelector('.nhsuk-icon--tick')
+        const crossIconEl = listEl.querySelector('.nhsuk-icon--cross')
 
-        expect(listEl.querySelector('.nhsuk-icon--tick')).not.toBeInTheDocument()
-        expect(listEl.querySelector('.nhsuk-icon--cross')).toBeInTheDocument()
+        expect(tickIconEl).not.toBeInTheDocument()
+        expect(crossIconEl).toBeInTheDocument()
       })
 
       it("item includes 'do not' by default", () => {

@@ -8,7 +8,7 @@ describe('Label', () => {
   it('can be defaulted', () => {
     const { container } = render(<Label>Text</Label>)
 
-    expect(container.textContent).toBe('Text')
+    expect(container).toHaveTextContent(/^Text$/)
     expect(container.innerHTML).toBe('<label class="nhsuk-label">Text</label>')
   })
 

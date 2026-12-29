@@ -120,7 +120,9 @@ describe('ErrorSummary', () => {
     it('renders null with no children', () => {
       render(<ErrorSummary.List />)
 
-      expect(screen.queryByRole('list')).not.toBeInTheDocument()
+      const listEl = screen.queryByRole('list')
+
+      expect(listEl).not.toBeInTheDocument()
     })
   })
 
@@ -155,7 +157,9 @@ describe('ErrorSummary', () => {
     it('renders null with no children', () => {
       render(<ErrorSummary.ListItem />)
 
-      expect(screen.queryByRole('listitem')).not.toBeInTheDocument()
+      const listItemEl = screen.queryByRole('listitem')
+
+      expect(listItemEl).not.toBeInTheDocument()
     })
   })
 })

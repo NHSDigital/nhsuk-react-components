@@ -104,7 +104,7 @@ describe('PasswordInput', () => {
 
     const [inputEl] = modules
 
-    expect(inputEl.className).not.toContain('nhsuk-input--width')
+    expect(inputEl).not.toHaveClass(/nhsuk-input--width/)
   })
 
   it('sets the error class when error message is provided', async () => {
