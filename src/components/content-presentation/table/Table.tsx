@@ -9,8 +9,6 @@ import {
   useState,
 } from 'react';
 
-import { type Card as _Card } from '#components/navigation/card/index.js';
-
 import { type ITableContext, TableContext } from './TableContext.js';
 import {
   TableBody,
