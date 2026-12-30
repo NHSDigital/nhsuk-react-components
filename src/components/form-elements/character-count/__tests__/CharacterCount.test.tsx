@@ -131,7 +131,7 @@ describe('Character Count', () => {
     expect(characterCountEl).toHaveAttribute('data-threshold', '50')
   })
 
-  it('sets textarea aria-describedby attribute without hint text', async () => {
+  it('sets textarea aria-describedby attribute', async () => {
     await renderClient(
       <CharacterCount
         label="Can you provide more detail?"
@@ -149,7 +149,7 @@ describe('Character Count', () => {
     expect(textareaEl).toHaveAttribute('aria-describedby', 'more-detail-info')
   })
 
-  it('sets textarea aria-describedby attribute with hint text', async () => {
+  it('sets textarea aria-describedby attribute with hint', async () => {
     await renderClient(
       <CharacterCount
         label="Can you provide more detail?"
