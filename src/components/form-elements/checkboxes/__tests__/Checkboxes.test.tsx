@@ -6,6 +6,26 @@ import { renderClient, renderServer } from '#util/components'
 import { Checkboxes } from '..'
 
 describe('Checkboxes', () => {
+  it('does not repeat a hint already referenced before another description', async () => {
+    await renderClient(
+      <Checkboxes name="example">
+        <span id="extra">Shared guidance</span>
+        <Checkboxes.Item
+          value="a"
+          aria-describedby="item-hint extra"
+          hint="First hint"
+          hintProps={{ id: 'item-hint' }}
+        >
+          First
+        </Checkboxes.Item>
+      </Checkboxes>,
+      { moduleName: 'nhsuk-checkboxes' }
+    )
+    const input = screen.getByRole('checkbox', { name: 'First' })
+    expect(input).toHaveAttribute('aria-describedby', 'item-hint extra')
+    expect(input).toHaveAccessibleDescription('First hint Shared guidance')
+  })
+
   it('keeps the item hint alongside an external description', async () => {
     await renderClient(
       <Checkboxes name="example">

@@ -6,6 +6,26 @@ import { renderClient, renderServer } from '#util/components'
 import { Radios } from '..'
 
 describe('Radios', () => {
+  it('does not repeat a hint already referenced before another description', async () => {
+    await renderClient(
+      <Radios name="example">
+        <span id="extra">Shared guidance</span>
+        <Radios.Item
+          value="a"
+          aria-describedby="item-hint extra"
+          hint="First hint"
+          hintProps={{ id: 'item-hint' }}
+        >
+          First
+        </Radios.Item>
+      </Radios>,
+      { moduleName: 'nhsuk-radios' }
+    )
+    const input = screen.getByRole('radio', { name: 'First' })
+    expect(input).toHaveAttribute('aria-describedby', 'item-hint extra')
+    expect(input).toHaveAccessibleDescription('First hint Shared guidance')
+  })
+
   it('keeps the item hint alongside an external description', async () => {
     await renderClient(
       <Radios name="example">

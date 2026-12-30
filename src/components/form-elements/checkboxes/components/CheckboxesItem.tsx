@@ -101,7 +101,9 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
             data-checkbox-exclusive-group={exclusiveGroup}
             data-aria-controls={conditional ? `${inputID}--conditional` : undefined}
             aria-describedby={
-              [ariaDescribedBy, hint && hintID].filter(Boolean).join(' ') || undefined
+              ariaDescribedBy?.split(/\s+/).includes(hintID)
+                ? ariaDescribedBy
+                : [ariaDescribedBy, hint && hintID].filter(Boolean).join(' ') || undefined
             }
             onChange={handleChange}
             ref={forwardedRef}
