@@ -10,6 +10,7 @@ import {
   forwardRef,
   useEffect,
   useImperativeHandle,
+  useMemo,
   useRef,
   useState
 } from 'react'
@@ -36,49 +37,51 @@ interface RadiosProviderProps extends Pick<RadiosProps, 'onChange'> {
 }
 
 const RadiosProvider: FC<RadiosProviderProps> = ({ children, idPrefix, name, onChange }) => {
-  const _radioReferences: string[] = []
-  const _radioIds: Record<string, string> = {}
+  const contextValue = useMemo<IRadiosContext>(() => {
+    const _radioReferences: string[] = []
+    const _radioIds: Record<string, string> = {}
 
-  let _radioCount = 0
+    let _radioCount = 0
 
-  const getRadioId = (reference: string): string => {
-    if (reference in _radioIds) {
+    const getRadioId = (reference: string): string => {
+      if (reference in _radioIds) {
+        return _radioIds[reference]
+      }
+
+      _radioCount += 1
+      _radioIds[reference] = `${idPrefix}-${_radioCount}`
+
       return _radioIds[reference]
     }
 
-    _radioCount += 1
-    _radioIds[reference] = `${idPrefix}-${_radioCount}`
+    const leaseReference = (): string => {
+      let reference: string
+      do {
+        reference = generateRandomName()
+      } while (_radioReferences.includes(reference))
 
-    return _radioIds[reference]
-  }
-
-  const leaseReference = (): string => {
-    let reference: string
-    do {
-      reference = generateRandomName()
-    } while (_radioReferences.includes(reference))
-
-    _radioReferences.push(reference)
-    return reference
-  }
-
-  const unleaseReference = (reference: string): void => {
-    _radioReferences.splice(_radioReferences.indexOf(reference), 1)
-  }
-
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    if (onChange) {
-      onChange(e)
+      _radioReferences.push(reference)
+      return reference
     }
-  }
 
-  const contextValue: IRadiosContext = {
-    name,
-    getRadioId,
-    leaseReference,
-    unleaseReference,
-    handleChange
-  }
+    const unleaseReference = (reference: string): void => {
+      _radioReferences.splice(_radioReferences.indexOf(reference), 1)
+    }
+
+    const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+      if (onChange) {
+        onChange(e)
+      }
+    }
+
+    return {
+      name,
+      getRadioId,
+      leaseReference,
+      unleaseReference,
+      handleChange
+    }
+  }, [idPrefix, name, onChange])
 
   return <RadiosContext.Provider value={contextValue}>{children}</RadiosContext.Provider>
 }
