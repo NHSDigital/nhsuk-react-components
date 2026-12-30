@@ -9,6 +9,7 @@ import {
   type ReactNode,
   forwardRef,
   useImperativeHandle,
+  useMemo,
   useRef
 } from 'react'
 
@@ -50,32 +51,22 @@ export type DateInputProps = DateInputElementProps & Omit<FormElementProps, 'lab
 
 export type DateInputType = 'day' | 'month' | 'year'
 
-interface DateInputProviderProps extends IDateInputContext {
+interface DateInputProviderProps
+  extends Omit<IDateInputContext, 'handleChange'>, Pick<DateInputProps, 'onChange'> {
   children?: ReactNode
 }
 
 const DateInputProvider: FC<DateInputProviderProps> = (props) => {
-  const { children, ...rest } = props
-  const contextValue: IDateInputContext = { ...rest }
+  const { children, id, name, error, value, defaultValue, onChange } = props
 
-  return <DateInputContext.Provider value={contextValue}>{children}</DateInputContext.Provider>
-}
+  const valueRef = useRef<DateInputValue>({
+    day: value?.day ?? '',
+    month: value?.month ?? '',
+    year: value?.year ?? ''
+  })
 
-const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
-  ({ children, formGroupProps, ...props }, forwardedRef) => {
-    const { value, defaultValue, onChange, ...rest } = props
-    const moduleRef = useRef<HTMLDivElement>(null)
-
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    useImperativeHandle(formGroupProps?.ref, () => moduleRef.current!, [moduleRef])
-
-    const valueRef = useRef<DateInputValue>({
-      day: value?.day ?? '',
-      month: value?.month ?? '',
-      year: value?.year ?? ''
-    })
-
-    const handleChange = (inputType: DateInputType, event: ChangeEvent<HTMLInputElement>): void => {
+  const contextValue = useMemo<IDateInputContext>(() => {
+    const handleChange = (inputType: DateInputType, event: ChangeEvent<HTMLInputElement>) => {
       event.stopPropagation()
 
       const newEventValue: DateInputValue = {
@@ -95,6 +86,20 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
 
       onChange?.(newEvent)
     }
+
+    return { id, name, error, value, defaultValue, handleChange }
+  }, [id, name, error, value, defaultValue, onChange])
+
+  return <DateInputContext.Provider value={contextValue}>{children}</DateInputContext.Provider>
+}
+
+const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
+  ({ children, formGroupProps, ...props }, forwardedRef) => {
+    const { value, defaultValue, onChange, ...rest } = props
+    const moduleRef = useRef<HTMLDivElement>(null)
+
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    useImperativeHandle(formGroupProps?.ref, () => moduleRef.current!, [moduleRef])
 
     return (
       <FormGroup<Omit<DateInputProps, 'value' | 'defaultValue'>, 'div'>
@@ -117,7 +122,7 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
                 error={error}
                 value={value}
                 defaultValue={defaultValue}
-                handleChange={handleChange}
+                onChange={onChange}
               >
                 {children || (
                   <>
