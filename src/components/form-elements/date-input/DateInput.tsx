@@ -9,8 +9,7 @@ import {
   type ReactNode,
   forwardRef,
   useImperativeHandle,
-  useRef,
-  useState
+  useRef
 } from 'react'
 
 import { FormGroup } from '#components/utils/index.js'
@@ -70,7 +69,7 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     useImperativeHandle(formGroupProps?.ref, () => moduleRef.current!, [moduleRef])
 
-    const [internalDate, setInternalDate] = useState<DateInputValue>({
+    const valueRef = useRef<DateInputValue>({
       day: value?.day ?? '',
       month: value?.month ?? '',
       year: value?.year ?? ''
@@ -80,7 +79,7 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
       event.stopPropagation()
 
       const newEventValue: DateInputValue = {
-        ...internalDate,
+        ...valueRef.current,
         [inputType]: event.target.value
       }
 
@@ -92,8 +91,9 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
         currentTarget: { ...event.currentTarget, value: newEventValue }
       }
 
+      valueRef.current = newEventValue
+
       onChange?.(newEvent)
-      setInternalDate(newEventValue)
     }
 
     return (
