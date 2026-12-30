@@ -1,6 +1,16 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`NavAZ matches snapshot: NavAZ 1`] = `
+exports[`NavAZ matches snapshot 1`] = `
+<div>
+  <nav
+    aria-label="A to Z Navigation"
+    class="nhsuk-u-margin-bottom-4 nhsuk-u-margin-top-4"
+    role="navigation"
+  />
+</div>
+`;
+
+exports[`NavAZ matches snapshot with full alphabet 1`] = `
 <div>
   <nav
     aria-label="A to Z Navigation"
@@ -9,7 +19,303 @@ exports[`NavAZ matches snapshot: NavAZ 1`] = `
   >
     <ol
       class="nhsuk-list nhsuk-u-clear nhsuk-u-margin-0"
-    />
+    >
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#A"
+        >
+          A
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#B"
+        >
+          B
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#C"
+        >
+          C
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#D"
+        >
+          D
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#E"
+        >
+          E
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#F"
+        >
+          F
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#G"
+        >
+          G
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#H"
+        >
+          H
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#I"
+        >
+          I
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#J"
+        >
+          J
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#K"
+        >
+          K
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#L"
+        >
+          L
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#M"
+        >
+          M
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#N"
+        >
+          N
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#O"
+        >
+          O
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#P"
+        >
+          P
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#Q"
+        >
+          Q
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#R"
+        >
+          R
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#S"
+        >
+          S
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#T"
+        >
+          T
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#U"
+        >
+          U
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#V"
+        >
+          V
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#W"
+        >
+          W
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#X"
+        >
+          X
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#Y"
+        >
+          Y
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#Z"
+        >
+          Z
+        </a>
+      </li>
+    </ol>
+  </nav>
+</div>
+`;
+
+exports[`NavAZ matches snapshot with individual letters 1`] = `
+<div>
+  <nav
+    aria-label="A to Z Navigation"
+    class="nhsuk-u-margin-bottom-4 nhsuk-u-margin-top-4"
+    role="navigation"
+  >
+    <ol
+      class="nhsuk-list nhsuk-u-clear nhsuk-u-margin-0"
+    >
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#A"
+        >
+          A
+        </a>
+      </li>
+      <li
+        class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1"
+      >
+        <a
+          class="nhsuk-u-font-size-22 nhsuk-u-padding-2 nhsuk-u-display-block"
+          href="#B"
+        >
+          B
+        </a>
+      </li>
+    </ol>
   </nav>
 </div>
 `;
