@@ -34,6 +34,7 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
     id,
     hint,
     hintProps,
+    'aria-describedby': ariaDescribedBy,
     labelProps,
     conditional,
     conditionalProps,
@@ -56,7 +57,11 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
   const inputID = id || getRadioId(radioReference)
 
   const { className: labelClassName, ...restLabelProps } = labelProps ?? {}
-  const { className: hintClassName, ...restHintProps } = hintProps ?? {}
+  const {
+    className: hintClassName,
+    id: hintID = `${inputID}--hint`,
+    ...restHintProps
+  } = hintProps ?? {}
   const { className: conditionalClassName, ...restConditionalProps } = conditionalProps ?? {}
 
   const isChecked =
@@ -88,7 +93,9 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
           checked={checked}
           defaultChecked={defaultChecked ?? (checked === undefined ? isChecked : undefined)}
           data-aria-controls={conditional ? `${inputID}--conditional` : undefined}
-          aria-describedby={hint ? `${inputID}--hint` : undefined}
+          aria-describedby={
+            [ariaDescribedBy, hint && hintID].filter(Boolean).join(' ') || undefined
+          }
           onChange={handleChange}
           ref={forwardedRef}
           {...inputProps}
@@ -103,7 +110,7 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
         </Label>
         <HintText
           className={classNames('nhsuk-radios__hint', hintClassName)}
-          id={`${inputID}--hint`}
+          id={hintID}
           {...restHintProps}
         >
           {hint}

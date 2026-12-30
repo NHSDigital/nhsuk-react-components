@@ -6,6 +6,34 @@ import { renderClient, renderServer } from '#util/components'
 import { Checkboxes } from '..'
 
 describe('Checkboxes', () => {
+  it('keeps the item hint alongside an external description', async () => {
+    await renderClient(
+      <Checkboxes name="example">
+        <span id="extra">Shared guidance</span>
+        <Checkboxes.Item value="a" aria-describedby="extra" hint="First hint">
+          First
+        </Checkboxes.Item>
+        <Checkboxes.Item value="b" hint="Second hint" hintProps={{ id: 'custom-hint' }}>
+          Second
+        </Checkboxes.Item>
+        <Checkboxes.Item value="c" aria-describedby="extra">
+          Third
+        </Checkboxes.Item>
+      </Checkboxes>,
+      { moduleName: 'nhsuk-checkboxes' }
+    )
+
+    expect(screen.getByRole('checkbox', { name: 'First' })).toHaveAccessibleDescription(
+      'Shared guidance First hint'
+    )
+    expect(screen.getByRole('checkbox', { name: 'Second' })).toHaveAccessibleDescription(
+      'Second hint'
+    )
+    expect(screen.getByRole('checkbox', { name: 'Third' })).toHaveAccessibleDescription(
+      'Shared guidance'
+    )
+  })
+
   it('matches snapshot', async () => {
     const { container } = await renderClient(
       <Checkboxes

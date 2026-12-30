@@ -6,6 +6,32 @@ import { renderClient, renderServer } from '#util/components'
 import { Radios } from '..'
 
 describe('Radios', () => {
+  it('keeps the item hint alongside an external description', async () => {
+    await renderClient(
+      <Radios name="example">
+        <span id="extra">Shared guidance</span>
+        <Radios.Item value="a" aria-describedby="extra" hint="First hint">
+          First
+        </Radios.Item>
+        <Radios.Item value="b" hint="Second hint" hintProps={{ id: 'custom-hint' }}>
+          Second
+        </Radios.Item>
+        <Radios.Item value="c" aria-describedby="extra">
+          Third
+        </Radios.Item>
+      </Radios>,
+      { moduleName: 'nhsuk-radios' }
+    )
+
+    expect(screen.getByRole('radio', { name: 'First' })).toHaveAccessibleDescription(
+      'Shared guidance First hint'
+    )
+    expect(screen.getByRole('radio', { name: 'Second' })).toHaveAccessibleDescription('Second hint')
+    expect(screen.getByRole('radio', { name: 'Third' })).toHaveAccessibleDescription(
+      'Shared guidance'
+    )
+  })
+
   it('matches snapshot', async () => {
     const { container } = await renderClient(
       <Radios

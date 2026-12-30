@@ -37,6 +37,7 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
       id,
       hint,
       hintProps,
+      'aria-describedby': ariaDescribedBy,
       labelProps,
       conditional,
       conditionalProps,
@@ -67,7 +68,11 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
       forceShowConditional
 
     const { className: labelClassName, ...restLabelProps } = labelProps ?? {}
-    const { className: hintClassName, ...restHintProps } = hintProps ?? {}
+    const {
+      className: hintClassName,
+      id: hintID = `${inputID}--hint`,
+      ...restHintProps
+    } = hintProps ?? {}
     const { className: conditionalClassName, ...restConditionalProps } = conditionalProps ?? {}
 
     useEffect(() => () => unleaseReference(checkboxReference))
@@ -95,7 +100,9 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
             data-checkbox-exclusive={exclusive}
             data-checkbox-exclusive-group={exclusiveGroup}
             data-aria-controls={conditional ? `${inputID}--conditional` : undefined}
-            aria-describedby={hint ? `${inputID}--hint` : undefined}
+            aria-describedby={
+              [ariaDescribedBy, hint && hintID].filter(Boolean).join(' ') || undefined
+            }
             onChange={handleChange}
             ref={forwardedRef}
             {...inputProps}
@@ -110,7 +117,7 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
           </Label>
           <HintText
             className={classNames('nhsuk-checkboxes__hint', hintClassName)}
-            id={`${inputID}--hint`}
+            id={hintID}
             {...restHintProps}
           >
             {hint}
