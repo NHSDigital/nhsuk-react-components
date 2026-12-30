@@ -10,6 +10,7 @@ import {
   forwardRef,
   useEffect,
   useImperativeHandle,
+  useMemo,
   useRef,
   useState
 } from 'react'
@@ -38,49 +39,51 @@ interface CheckboxesProviderProps extends Pick<CheckboxesProps, 'onChange'> {
 const CheckboxesProvider: FC<CheckboxesProviderProps> = (props) => {
   const { children, idPrefix, name, onChange } = props
 
-  const _boxReferences: string[] = []
-  const _boxIds: Record<string, string> = {}
+  const contextValue = useMemo<ICheckboxesContext>(() => {
+    const _boxReferences: string[] = []
+    const _boxIds: Record<string, string> = {}
 
-  let _boxCount = 0
+    let _boxCount = 0
 
-  const getBoxId = (reference: string): string => {
-    if (reference in _boxIds) {
+    const getBoxId = (reference: string): string => {
+      if (reference in _boxIds) {
+        return _boxIds[reference]
+      }
+
+      _boxCount++
+      _boxIds[reference] = `${idPrefix}-${_boxCount}`
+
       return _boxIds[reference]
     }
 
-    _boxCount++
-    _boxIds[reference] = `${idPrefix}-${_boxCount}`
+    const leaseReference = (): string => {
+      let reference: string
+      do {
+        reference = generateRandomName()
+      } while (_boxReferences.includes(reference))
 
-    return _boxIds[reference]
-  }
-
-  const leaseReference = (): string => {
-    let reference: string
-    do {
-      reference = generateRandomName()
-    } while (_boxReferences.includes(reference))
-
-    _boxReferences.push(reference)
-    return reference
-  }
-
-  const unleaseReference = (reference: string): void => {
-    _boxReferences.splice(_boxReferences.indexOf(reference), 1)
-  }
-
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    if (onChange) {
-      onChange(e)
+      _boxReferences.push(reference)
+      return reference
     }
-  }
 
-  const contextValue: ICheckboxesContext = {
-    name,
-    getBoxId,
-    leaseReference,
-    unleaseReference,
-    handleChange
-  }
+    const unleaseReference = (reference: string): void => {
+      _boxReferences.splice(_boxReferences.indexOf(reference), 1)
+    }
+
+    const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+      if (onChange) {
+        onChange(e)
+      }
+    }
+
+    return {
+      name,
+      getBoxId,
+      leaseReference,
+      unleaseReference,
+      handleChange
+    }
+  }, [idPrefix, name, onChange])
 
   return <CheckboxesContext.Provider value={contextValue}>{children}</CheckboxesContext.Provider>
 }
