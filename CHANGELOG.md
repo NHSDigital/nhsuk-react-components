@@ -1,5 +1,11 @@
 # NHS.UK React components
 
+## Unreleased
+
+We've made fixes to NHS.UK React components in the following pull requests:
+
+- [#464: Make sure A to Z navigation list only nests list items](https://github.com/NHSDigital/nhsuk-react-components/pull/464)
+
 ## 6.0.1 - 18 May 2026
 
 This is a bug fix release.
