@@ -242,7 +242,7 @@ You must make the following changes to `<Fieldset.Legend>` components:
 
 ### Make sure error message text is added
 
-For accessibility reasons and to align with NHS.UK frontend, the boolean `error: true` prop must be replaced with an error message string:
+For accessibility reasons and to align with NHS.UK frontend, the boolean `error: true` prop should be replaced with an error message string:
 
 ```patch
   <TextInput

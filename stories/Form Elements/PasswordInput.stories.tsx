@@ -33,6 +33,13 @@ export const WithHint = meta.story({
   }
 })
 
+export const WithErrorOnly = meta.story({
+  name: 'Password input with error only',
+  args: {
+    error: true
+  }
+})
+
 export const WithError = meta.story({
   name: 'Password input with error message',
   args: {

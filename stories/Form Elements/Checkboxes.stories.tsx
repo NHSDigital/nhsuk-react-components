@@ -138,6 +138,15 @@ export const SmallWithHintOnItems = meta.story({
   render: WithHintOnItems.input.render
 })
 
+export const WithErrorOnly = meta.story({
+  name: 'Checkboxes with error only',
+  args: {
+    error: true,
+    name: 'with-error-only'
+  },
+  render: Default.input.render
+})
+
 export const WithError = meta.story({
   name: 'Checkboxes with error message',
   args: {

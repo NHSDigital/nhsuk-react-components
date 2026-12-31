@@ -51,6 +51,13 @@ export const SelectWithHint = meta.story({
   }
 })
 
+export const SelectWithErrorOnly = meta.story({
+  name: 'Select with error only',
+  args: {
+    error: true
+  }
+})
+
 export const SelectWithError = meta.story({
   name: 'Select with error message',
   args: {

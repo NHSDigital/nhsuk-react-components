@@ -18,7 +18,7 @@ export interface FormElementProps {
   'legendProps'?: LegendProps
   'label'?: string | ReactElement
   'labelProps'?: LabelProps
-  'error'?: string | ReactElement
+  'error'?: string | ReactElement | true
   'errorProps'?: ErrorMessageProps
   'hint'?: string | ReactElement
   'hintProps'?: HintTextProps
@@ -38,7 +38,7 @@ export type FormElementRenderProps<
 > = Omit<P, 'children'> & {
   'id': string
   'name': string
-  'error': string | ReactElement | undefined
+  'error': string | ReactElement | true | undefined
   'aria-describedby': string | undefined
 }
 

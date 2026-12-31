@@ -70,13 +70,16 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
   let { 'aria-describedby': ariaDescribedBy } = rest
   const ariaDescribedByIds = ariaDescribedBy ? [ariaDescribedBy] : []
 
+  // Only show error message when error is not true
+  const errorMessage = error !== true ? error : undefined
+
   // Add optional hint ID
   if (hint) {
     ariaDescribedByIds.push(hintID)
   }
 
   // Add optional error ID
-  if (hasError) {
+  if (hasError && errorMessage) {
     ariaDescribedByIds.push(errorID)
   }
 
@@ -129,7 +132,7 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
             {hint}
           </HintText>
           <ErrorMessage id={errorID} {...errorProps}>
-            {error}
+            {errorMessage}
           </ErrorMessage>
           {input}
         </Fieldset>
@@ -142,7 +145,7 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
             {hint}
           </HintText>
           <ErrorMessage id={errorID} {...errorProps}>
-            {error}
+            {errorMessage}
           </ErrorMessage>
           {(inputType === 'input' || inputType === 'select') &&
           !!(beforeInput || afterInput || Array.isArray(children) || inputWrapperProps) ? (
