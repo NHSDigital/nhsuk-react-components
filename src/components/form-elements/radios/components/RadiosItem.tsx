@@ -43,6 +43,7 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
     defaultChecked,
     disabled,
     onChange,
+    'aria-describedby': ariaDescribedBy,
     ...rest
   } = props
 
@@ -55,7 +56,6 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
   } = useContext<IRadiosContext>(RadiosContext)
 
   const [radioReference] = useState<string>(() => leaseReference())
-  const inputID = id || getRadioId(radioReference)
 
   const { className: labelClassName, ...labelRest } = labelProps ?? {}
   const { className: hintClassName, ...hintRest } = hintProps ?? {}
@@ -66,6 +66,19 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
     !!(checked || defaultChecked) ||
     // 2. Radio should be checked (to show conditional)
     forceShowConditional
+
+  const inputID = id || getRadioId(radioReference)
+  const labelID = labelProps?.id || `${inputID}--label`
+  const hintID = hintProps?.id || `${inputID}--hint`
+  const conditionalID = conditionalProps?.id || `${inputID}--conditional`
+
+  // Build list of IDs for aria-describedby
+  const ariaDescribedByIds = ariaDescribedBy ? ariaDescribedBy.trim().split(/\s+/) : []
+
+  // Add optional hint ID
+  if (hint && !ariaDescribedByIds.includes(hintID)) {
+    ariaDescribedByIds.push(hintID)
+  }
 
   useEffect(() => () => unleaseReference(radioReference))
 
@@ -91,15 +104,15 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
           checked={checked}
           defaultChecked={defaultChecked ?? (checked === undefined ? isChecked : undefined)}
           disabled={disabled}
-          data-aria-controls={conditional ? `${inputID}--conditional` : undefined}
-          aria-describedby={hint ? `${inputID}--hint` : undefined}
+          data-aria-controls={conditional ? conditionalID : undefined}
+          aria-describedby={ariaDescribedByIds.join(' ') || undefined}
           onChange={handleChange}
           ref={forwardedRef}
           {...inputProps}
         />
         <Label
           className={classNames('nhsuk-radios__label', labelClassName)}
-          id={`${inputID}--label`}
+          id={labelID}
           htmlFor={inputID}
           {...labelRest}
         >
@@ -107,7 +120,7 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
         </Label>
         <HintText
           className={classNames('nhsuk-radios__hint', hintClassName)}
-          id={`${inputID}--hint`}
+          id={hintID}
           {...hintRest}
         >
           {hint}
@@ -120,7 +133,7 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
             { 'nhsuk-radios__conditional--hidden': !isChecked },
             conditionalClassName
           )}
-          id={`${inputID}--conditional`}
+          id={conditionalID}
           {...conditionalRest}
         >
           {conditional}

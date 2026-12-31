@@ -195,6 +195,141 @@ describe('Checkboxes', () => {
     expect(fieldRef.current).toHaveClass('nhsuk-checkboxes__input')
   })
 
+  it('sets fieldset aria-describedby attribute with hint', async () => {
+    await renderClient(
+      <Checkboxes
+        legend="What medical conditions do you have?"
+        legendProps={{ size: 'l' }}
+        hint="Select all options that are relevant to you"
+        id="example"
+        name="example"
+      >
+        <Checkboxes.Item value="alzheimers">Alzheimer's disease or dementia</Checkboxes.Item>
+        <Checkboxes.Item value="asthma">Asthma</Checkboxes.Item>
+        <Checkboxes.Item value="cancer">Cancer</Checkboxes.Item>
+        <Checkboxes.Item value="diabetes">Diabetes</Checkboxes.Item>
+      </Checkboxes>,
+      { moduleName: 'nhsuk-checkboxes' }
+    )
+
+    const fieldsetEl = screen.getByRole('group')
+    expect(fieldsetEl).toHaveAttribute('aria-describedby', 'example--hint')
+  })
+
+  it('sets fieldset aria-describedby attribute with error message and hint', async () => {
+    await renderClient(
+      <Checkboxes
+        legend="What medical conditions do you have?"
+        legendProps={{ size: 'l' }}
+        hint="Select all options that are relevant to you"
+        error="Select what medical conditions you have"
+        id="example"
+        name="example"
+      >
+        <Checkboxes.Item value="alzheimers">Alzheimer's disease or dementia</Checkboxes.Item>
+        <Checkboxes.Item value="asthma">Asthma</Checkboxes.Item>
+        <Checkboxes.Item value="cancer">Cancer</Checkboxes.Item>
+        <Checkboxes.Item value="diabetes">Diabetes</Checkboxes.Item>
+      </Checkboxes>,
+      { moduleName: 'nhsuk-checkboxes' }
+    )
+
+    const fieldsetEl = screen.getByRole('group')
+    expect(fieldsetEl).toHaveAttribute('aria-describedby', 'example--hint example--error-message')
+  })
+
+  it('appends existing fieldset aria-describedby attribute with error message and hint', async () => {
+    await renderClient(
+      <>
+        <p id="guidance">Example guidance</p>
+        <Checkboxes
+          legend="What medical conditions do you have?"
+          legendProps={{ size: 'l' }}
+          fieldsetProps={{ 'aria-describedby': 'guidance' }}
+          hint="Select all options that are relevant to you"
+          error="Select what medical conditions you have"
+          id="example"
+          name="example"
+        >
+          <Checkboxes.Item value="alzheimers">Alzheimer's disease or dementia</Checkboxes.Item>
+          <Checkboxes.Item value="asthma">Asthma</Checkboxes.Item>
+          <Checkboxes.Item value="cancer">Cancer</Checkboxes.Item>
+          <Checkboxes.Item value="diabetes">Diabetes</Checkboxes.Item>
+        </Checkboxes>
+      </>,
+      { moduleName: 'nhsuk-checkboxes' }
+    )
+
+    const fieldsetEl = screen.getByRole('group')
+    expect(fieldsetEl).toHaveAttribute(
+      'aria-describedby',
+      'guidance example--hint example--error-message'
+    )
+  })
+
+  it('sets input aria-describedby attribute with hint', async () => {
+    await renderClient(
+      <Checkboxes
+        legend="What medical conditions do you have?"
+        legendProps={{ size: 'l' }}
+        id="example"
+        name="example"
+      >
+        <Checkboxes.Item value="alzheimers">Alzheimer's disease or dementia</Checkboxes.Item>
+        <Checkboxes.Item value="asthma">Asthma</Checkboxes.Item>
+        <Checkboxes.Item value="cancer">Cancer</Checkboxes.Item>
+        <Checkboxes.Item value="diabetes" hint="including type 1, type 2, and gestational diabetes">
+          Diabetes
+        </Checkboxes.Item>
+      </Checkboxes>,
+      { moduleName: 'nhsuk-checkboxes' }
+    )
+
+    const fieldsetEl = screen.getByRole('group')
+    expect(fieldsetEl).not.toHaveAttribute('aria-describedby')
+
+    const inputEls = screen.getAllByRole('checkbox')
+    expect(inputEls[0]).not.toHaveAttribute('aria-describedby')
+    expect(inputEls[1]).not.toHaveAttribute('aria-describedby')
+    expect(inputEls[2]).not.toHaveAttribute('aria-describedby')
+    expect(inputEls[3]).toHaveAttribute('aria-describedby', 'example-4--hint')
+  })
+
+  it('appends existing input aria-describedby attribute with hint', async () => {
+    await renderClient(
+      <>
+        <p id="guidance">Example guidance</p>
+        <Checkboxes
+          legend="What medical conditions do you have?"
+          legendProps={{ size: 'l' }}
+          id="example"
+          name="example"
+        >
+          <Checkboxes.Item value="alzheimers">Alzheimer's disease or dementia</Checkboxes.Item>
+          <Checkboxes.Item value="asthma">Asthma</Checkboxes.Item>
+          <Checkboxes.Item value="cancer">Cancer</Checkboxes.Item>
+          <Checkboxes.Item
+            value="diabetes"
+            aria-describedby="guidance"
+            hint="including type 1, type 2, and gestational diabetes"
+          >
+            Diabetes
+          </Checkboxes.Item>
+        </Checkboxes>
+      </>,
+      { moduleName: 'nhsuk-checkboxes' }
+    )
+
+    const fieldsetEl = screen.getByRole('group')
+    expect(fieldsetEl).not.toHaveAttribute('aria-describedby')
+
+    const inputEls = screen.getAllByRole('checkbox')
+    expect(inputEls[0]).not.toHaveAttribute('aria-describedby')
+    expect(inputEls[1]).not.toHaveAttribute('aria-describedby')
+    expect(inputEls[2]).not.toHaveAttribute('aria-describedby')
+    expect(inputEls[3]).toHaveAttribute('aria-describedby', 'guidance example-4--hint')
+  })
+
   it('does not render the conditional content if not checked', async () => {
     await renderClient(
       <Checkboxes id="example" name="example">

@@ -48,6 +48,7 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
       exclusive,
       exclusiveGroup,
       onChange,
+      'aria-describedby': ariaDescribedBy,
       ...rest
     } = props
 
@@ -60,7 +61,6 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
     } = useContext<ICheckboxesContext>(CheckboxesContext)
 
     const [checkboxReference] = useState<string>(() => leaseReference())
-    const inputID = id || getBoxId(checkboxReference)
 
     const isChecked =
       // 1. Checkbox is checked via props
@@ -71,6 +71,19 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
     const { className: labelClassName, ...labelRest } = labelProps ?? {}
     const { className: hintClassName, ...hintRest } = hintProps ?? {}
     const { className: conditionalClassName, ...conditionalRest } = conditionalProps ?? {}
+
+    const inputID = id || getBoxId(checkboxReference)
+    const labelID = labelProps?.id || `${inputID}--label`
+    const hintID = hintProps?.id || `${inputID}--hint`
+    const conditionalID = conditionalProps?.id || `${inputID}--conditional`
+
+    // Build list of IDs for aria-describedby
+    const ariaDescribedByIds = ariaDescribedBy ? ariaDescribedBy.trim().split(/\s+/) : []
+
+    // Add optional hint ID
+    if (hint && !ariaDescribedByIds.includes(hintID)) {
+      ariaDescribedByIds.push(hintID)
+    }
 
     useEffect(() => () => unleaseReference(checkboxReference))
 
@@ -98,15 +111,15 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
             disabled={disabled}
             data-checkbox-exclusive={exclusive}
             data-checkbox-exclusive-group={exclusiveGroup}
-            data-aria-controls={conditional ? `${inputID}--conditional` : undefined}
-            aria-describedby={hint ? `${inputID}--hint` : undefined}
+            data-aria-controls={conditional ? conditionalID : undefined}
+            aria-describedby={ariaDescribedByIds.join(' ') || undefined}
             onChange={handleChange}
             ref={forwardedRef}
             {...inputProps}
           />
           <Label
             className={classNames('nhsuk-checkboxes__label', labelClassName)}
-            id={`${inputID}--label`}
+            id={labelID}
             htmlFor={inputID}
             {...labelRest}
           >
@@ -114,7 +127,7 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
           </Label>
           <HintText
             className={classNames('nhsuk-checkboxes__hint', hintClassName)}
-            id={`${inputID}--hint`}
+            id={hintID}
             {...hintRest}
           >
             {hint}
@@ -127,7 +140,7 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
               { 'nhsuk-checkboxes__conditional--hidden': !isChecked },
               conditionalClassName
             )}
-            id={`${inputID}--conditional`}
+            id={conditionalID}
             {...conditionalRest}
           >
             {conditional}

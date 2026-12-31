@@ -187,6 +187,60 @@ describe('DateInput', () => {
     expect(fieldRefs[2].current).toHaveClass('nhsuk-date-input__input')
   })
 
+  it('sets fieldset aria-describedby attribute with hint', async () => {
+    await renderClient(
+      <DateInput
+        legend="What is your date of birth?"
+        legendProps={{ size: 'l' }}
+        hint="For example, 15 3 1984"
+        id="example"
+      />,
+      { className: 'nhsuk-date-input' }
+    )
+
+    const fieldsetEl = screen.getByRole('group')
+    expect(fieldsetEl).toHaveAttribute('aria-describedby', 'example--hint')
+  })
+
+  it('sets fieldset aria-describedby attribute with error message and hint', async () => {
+    await renderClient(
+      <DateInput
+        legend="What is your date of birth?"
+        legendProps={{ size: 'l' }}
+        hint="For example, 15 3 1984"
+        error="Enter your date of birth"
+        id="example"
+      />,
+      { className: 'nhsuk-date-input' }
+    )
+
+    const fieldsetEl = screen.getByRole('group')
+    expect(fieldsetEl).toHaveAttribute('aria-describedby', 'example--hint example--error-message')
+  })
+
+  it('appends existing fieldset aria-describedby attribute with error message and hint', async () => {
+    await renderClient(
+      <>
+        <p id="guidance">Example guidance</p>
+        <DateInput
+          legend="What is your date of birth?"
+          legendProps={{ size: 'l' }}
+          fieldsetProps={{ 'aria-describedby': 'guidance' }}
+          hint="For example, 15 3 1984"
+          error="Enter your date of birth"
+          id="example"
+        />
+      </>,
+      { className: 'nhsuk-date-input' }
+    )
+
+    const fieldsetEl = screen.getByRole('group')
+    expect(fieldsetEl).toHaveAttribute(
+      'aria-describedby',
+      'guidance example--hint example--error-message'
+    )
+  })
+
   it('invokes the provided onChange function prop if provided', async () => {
     const onChange = jest.fn<unknown, [DateInputChangeEvent]>()
 

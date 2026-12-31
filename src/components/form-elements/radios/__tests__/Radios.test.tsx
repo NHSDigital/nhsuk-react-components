@@ -122,6 +122,131 @@ describe('Radios', () => {
     expect(fieldRef.current).toHaveClass('nhsuk-radios__input')
   })
 
+  it('sets fieldset aria-describedby attribute with hint', async () => {
+    await renderClient(
+      <Radios
+        legend="Have you changed your name?"
+        legendProps={{ size: 'l' }}
+        hint="This includes changing your last name or spelling your name differently"
+        id="example"
+        name="example"
+      >
+        <Radios.Item value="yes">Yes</Radios.Item>
+        <Radios.Item value="no">No</Radios.Item>
+      </Radios>,
+      { moduleName: 'nhsuk-radios' }
+    )
+
+    const fieldsetEl = screen.getByRole('group')
+    expect(fieldsetEl).toHaveAttribute('aria-describedby', 'example--hint')
+  })
+
+  it('sets fieldset aria-describedby attribute with error message and hint', async () => {
+    await renderClient(
+      <Radios
+        legend="Have you changed your name?"
+        legendProps={{ size: 'l' }}
+        hint="This includes changing your last name or spelling your name differently"
+        error="Select yes if you have changed your name"
+        id="example"
+        name="example"
+      >
+        <Radios.Item value="yes">Yes</Radios.Item>
+        <Radios.Item value="no">No</Radios.Item>
+      </Radios>,
+      { moduleName: 'nhsuk-radios' }
+    )
+
+    const fieldsetEl = screen.getByRole('group')
+    expect(fieldsetEl).toHaveAttribute('aria-describedby', 'example--hint example--error-message')
+  })
+
+  it('appends existing fieldset aria-describedby attribute with error message and hint', async () => {
+    await renderClient(
+      <>
+        <p id="guidance">Example guidance</p>
+        <Radios
+          legend="Have you changed your name?"
+          legendProps={{ size: 'l' }}
+          fieldsetProps={{ 'aria-describedby': 'guidance' }}
+          hint="This includes changing your last name or spelling your name differently"
+          error="Select yes if you have changed your name"
+          id="example"
+          name="example"
+        >
+          <Radios.Item value="yes">Yes</Radios.Item>
+          <Radios.Item value="no">No</Radios.Item>
+        </Radios>
+      </>,
+      { moduleName: 'nhsuk-radios' }
+    )
+
+    const fieldsetEl = screen.getByRole('group')
+    expect(fieldsetEl).toHaveAttribute(
+      'aria-describedby',
+      'guidance example--hint example--error-message'
+    )
+  })
+
+  it('sets input aria-describedby attribute with hint', async () => {
+    await renderClient(
+      <Radios
+        legend="Do you have a mobile phone with signal?"
+        legendProps={{ size: 'l' }}
+        id="example"
+        name="example"
+      >
+        <Radios.Item value="yes" hint="We will text you a 6 digit security code">
+          Yes, I have a mobile phone with signal
+        </Radios.Item>
+        <Radios.Item value="no" hint="We will call you to give you a 6 digit security code">
+          No, I want to use my landline
+        </Radios.Item>
+      </Radios>,
+      { moduleName: 'nhsuk-radios' }
+    )
+
+    const fieldsetEl = screen.getByRole('group')
+    expect(fieldsetEl).not.toHaveAttribute('aria-describedby')
+
+    const inputEls = screen.getAllByRole('radio')
+    expect(inputEls[0]).toHaveAttribute('aria-describedby', 'example-1--hint')
+    expect(inputEls[1]).toHaveAttribute('aria-describedby', 'example-2--hint')
+  })
+
+  it('appends existing input aria-describedby attribute with hint', async () => {
+    await renderClient(
+      <>
+        <p id="guidance">Example guidance</p>
+        <Radios
+          legend="Do you have a mobile phone with signal?"
+          legendProps={{ size: 'l' }}
+          id="example"
+          name="example"
+        >
+          <Radios.Item
+            value="yes"
+            aria-describedby="guidance"
+            hint="We will text you a 6 digit security code"
+          >
+            Yes, I have a mobile phone with signal
+          </Radios.Item>
+          <Radios.Item value="no" hint="We will call you to give you a 6 digit security code">
+            No, I want to use my landline
+          </Radios.Item>
+        </Radios>
+      </>,
+      { moduleName: 'nhsuk-radios' }
+    )
+
+    const fieldsetEl = screen.getByRole('group')
+    expect(fieldsetEl).not.toHaveAttribute('aria-describedby')
+
+    const inputEls = screen.getAllByRole('radio')
+    expect(inputEls[0]).toHaveAttribute('aria-describedby', 'guidance example-1--hint')
+    expect(inputEls[1]).toHaveAttribute('aria-describedby', 'example-2--hint')
+  })
+
   it('does not render the conditional content if not checked', async () => {
     await renderClient(
       <Radios id="example" name="example">
