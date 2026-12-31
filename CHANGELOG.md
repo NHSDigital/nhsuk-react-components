@@ -6,6 +6,7 @@ We've made fixes to NHS.UK React components in the following pull requests:
 
 - [#464: Make sure A to Z navigation list only nests list items](https://github.com/NHSDigital/nhsuk-react-components/pull/464)
 - [#474: Restore support for `error: true` and extend form components](https://github.com/NHSDigital/nhsuk-react-components/pull/474)
+- [#475: Reuse existing label, error, hint `id` and form field `aria-describedby`](https://github.com/NHSDigital/nhsuk-react-components/pull/475)
 
 ## 6.0.1 - 18 May 2026
 
