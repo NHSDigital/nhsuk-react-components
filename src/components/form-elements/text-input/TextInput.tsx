@@ -76,9 +76,9 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
           <input
             className={classNames(
               'nhsuk-input',
-              { [`nhsuk-input--width-${width}`]: width },
               { 'nhsuk-input--code': code },
               { 'nhsuk-input--error': error },
+              { [`nhsuk-input--width-${width}`]: width },
               className
             )}
             id={id}

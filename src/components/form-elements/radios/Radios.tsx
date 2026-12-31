@@ -116,8 +116,8 @@ const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>((props, forwarde
             className={classNames(
               'nhsuk-radios',
               {
-                'nhsuk-radios--inline': inline,
-                'nhsuk-radios--small': small
+                'nhsuk-radios--small': small,
+                'nhsuk-radios--inline': inline
               },
               className
             )}
