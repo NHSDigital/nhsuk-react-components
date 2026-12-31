@@ -1,3 +1,5 @@
+import { outdent } from 'outdent'
+
 import { Textarea } from '#components/form-elements/textarea/index.js'
 
 import preview from '../../.storybook/preview.js'
@@ -43,6 +45,25 @@ export const WithErrorAndHint = meta.story({
   args: {
     error: 'You must provide an explanation',
     hint: 'Do not include personal information, like your name, date of birth or NHS number'
+  }
+})
+
+export const WithValue = meta.story({
+  name: 'Textarea with value',
+  args: {
+    defaultValue: '10 South Colonnade'
+  }
+})
+
+export const WithValueMultipleLines = meta.story({
+  name: 'Textarea with value (multiple lines)',
+  args: {
+    defaultValue: outdent`
+      10 South Colonnade
+      Poplar
+      London
+      E14 4PU
+    `
   }
 })
 

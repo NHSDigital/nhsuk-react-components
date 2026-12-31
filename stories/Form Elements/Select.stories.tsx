@@ -66,6 +66,14 @@ export const SelectWithErrorAndHint = meta.story({
   }
 })
 
+export const SelectWithValue = meta.story({
+  name: 'Select with value',
+  args: {
+    defaultValue: 'updated'
+  },
+  render: Default.input.render
+})
+
 export const SelectWithDivider = meta.story({
   name: 'Select with divider',
   render: (args) => (
