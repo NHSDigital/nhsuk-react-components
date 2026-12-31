@@ -5,19 +5,13 @@ import {
   type CharacterCount as CharacterCountModule,
   type CharacterCountTranslations
 } from 'nhsuk-frontend'
-import {
-  type ComponentPropsWithoutRef,
-  forwardRef,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState
-} from 'react'
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 
-import { FormGroup } from '#components/utils/index.js'
+import { Textarea, type TextareaElementProps } from '#components/form-elements/textarea/index.js'
+import { useFormGroup } from '#util/hooks/index.js'
 import { type FormElementProps } from '#util/types/FormTypes.js'
 
-export interface CharacterCountElementProps extends ComponentPropsWithoutRef<'textarea'> {
+export interface CharacterCountElementProps extends TextareaElementProps {
   maxLength?: number
   maxWords?: number
   threshold?: number
@@ -30,6 +24,10 @@ export type CharacterCountProps = CharacterCountElementProps &
 export const CharacterCount = forwardRef<HTMLTextAreaElement, CharacterCountProps>(
   ({ formGroupProps, ...props }, forwardedRef) => {
     const { maxLength, maxWords, threshold, i18n = {}, ...rest } = props
+    const { id, name, className, 'aria-describedby': ariaDescribedBy, ...childRest } = rest
+
+    const formGroup = useFormGroup({ id, name, inputType: 'textarea' })
+    const infoID = `${formGroup.id}-info`
 
     const moduleRef = useRef<HTMLDivElement>(null)
     const importRef = useRef<Promise<void>>(null)
@@ -54,8 +52,8 @@ export const CharacterCount = forwardRef<HTMLTextAreaElement, CharacterCountProp
     }
 
     return (
-      <FormGroup<CharacterCountProps, 'textarea'>
-        inputType="textarea"
+      <Textarea
+        {...childRest}
         formGroupProps={{
           ...formGroupProps,
           'className': classNames('nhsuk-character-count', formGroupProps?.className),
@@ -65,34 +63,18 @@ export const CharacterCount = forwardRef<HTMLTextAreaElement, CharacterCountProp
           'data-threshold': threshold?.toString(),
           'ref': moduleRef
         }}
-        {...rest}
+        className={classNames('nhsuk-js-character-count', className)}
+        id={formGroup.id}
+        name={formGroup.name}
+        aria-describedby={ariaDescribedBy ? `${infoID} ${ariaDescribedBy}` : infoID}
+        ref={forwardedRef}
       >
-        {({ error, ...childProps }) => {
-          const { className, id, 'aria-describedby': ariaDescribedBy, ...childRest } = childProps
-
-          return (
-            <>
-              <textarea
-                className={classNames(
-                  'nhsuk-textarea',
-                  { 'nhsuk-textarea--error': error },
-                  'nhsuk-js-character-count',
-                  className
-                )}
-                id={id}
-                aria-describedby={ariaDescribedBy ? `${id}-info ${ariaDescribedBy}` : `${id}-info`}
-                ref={forwardedRef}
-                {...childRest}
-              />
-              <div className="nhsuk-hint nhsuk-character-count__message" id={`${id}-info`}>
-                {maxWords
-                  ? `You can enter up to ${maxWords} words`
-                  : `You can enter up to ${maxLength} characters`}
-              </div>
-            </>
-          )
-        }}
-      </FormGroup>
+        <div className="nhsuk-hint nhsuk-character-count__message" id={infoID}>
+          {maxWords
+            ? `You can enter up to ${maxWords} words`
+            : `You can enter up to ${maxLength} characters`}
+        </div>
+      </Textarea>
     )
   }
 )
