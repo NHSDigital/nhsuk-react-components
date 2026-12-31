@@ -41,3 +41,6 @@ export type FormElementRenderProps<
   'error': string | ReactElement | undefined
   'aria-describedby': string | undefined
 }
+
+export type FormElementType =
+  'input' | 'radios' | 'select' | 'checkboxes' | 'dateinput' | 'textarea'

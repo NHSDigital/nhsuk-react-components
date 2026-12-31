@@ -5,8 +5,6 @@ import { type Radios as RadiosModule } from 'nhsuk-frontend'
 import {
   type ChangeEvent,
   type ComponentPropsWithoutRef,
-  type FC,
-  type ReactNode,
   forwardRef,
   useEffect,
   useImperativeHandle,
@@ -16,6 +14,7 @@ import {
 } from 'react'
 
 import { FormGroup } from '#components/utils/index.js'
+import { useFormGroup } from '#util/hooks/index.js'
 import { generateRandomName } from '#util/tools/index.js'
 import { type FormElementProps } from '#util/types/FormTypes.js'
 
@@ -30,13 +29,28 @@ export interface RadiosElementProps extends ComponentPropsWithoutRef<'div'> {
 
 export type RadiosProps = RadiosElementProps & Omit<FormElementProps, 'label' | 'labelProps'>
 
-interface RadiosProviderProps extends Pick<RadiosProps, 'onChange'> {
-  children?: ReactNode
-  idPrefix: string
-  name: string
-}
+const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>((props, forwardedRef) => {
+  const { children, id, idPrefix = props.name, name, onChange, ...rest } = props
+  const formGroup = useFormGroup({ id, name, inputType: 'radios' })
 
-const RadiosProvider: FC<RadiosProviderProps> = ({ children, idPrefix, name, onChange }) => {
+  const moduleRef = useRef<HTMLDivElement>(null)
+  const importRef = useRef<Promise<void>>(null)
+  const [instanceError, setInstanceError] = useState<Error>()
+  const [instance, setInstance] = useState<RadiosModule>()
+
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+  useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
+
+  useEffect(() => {
+    if (!moduleRef.current || importRef.current || instance) {
+      return
+    }
+
+    importRef.current = import('nhsuk-frontend')
+      .then(({ Radios }) => setInstance(new Radios(moduleRef.current)))
+      .catch(setInstanceError)
+  }, [moduleRef, importRef, instance])
+
   const contextValue = useMemo<IRadiosContext>(() => {
     const _radioReferences: string[] = []
     const _radioIds: Record<string, string> = {}
@@ -49,7 +63,7 @@ const RadiosProvider: FC<RadiosProviderProps> = ({ children, idPrefix, name, onC
       }
 
       _radioCount += 1
-      _radioIds[reference] = `${idPrefix}-${_radioCount}`
+      _radioIds[reference] = `${idPrefix ?? formGroup.id}-${_radioCount}`
 
       return _radioIds[reference]
     }
@@ -75,71 +89,48 @@ const RadiosProvider: FC<RadiosProviderProps> = ({ children, idPrefix, name, onC
     }
 
     return {
-      name,
+      name: formGroup.name,
       getRadioId,
-      leaseReference,
-      unleaseReference,
+      leaseReference: leaseReference,
+      unleaseReference: unleaseReference,
       handleChange
     }
-  }, [idPrefix, name, onChange])
+  }, [formGroup.id, formGroup.name, idPrefix, onChange])
 
-  return <RadiosContext.Provider value={contextValue}>{children}</RadiosContext.Provider>
-}
-
-const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>(
-  ({ children, ...props }, forwardedRef) => {
-    const { idPrefix = props.name, onChange, ...rest } = props
-
-    const moduleRef = useRef<HTMLDivElement>(null)
-    const importRef = useRef<Promise<void>>(null)
-    const [instanceError, setInstanceError] = useState<Error>()
-    const [instance, setInstance] = useState<RadiosModule>()
-
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
-
-    useEffect(() => {
-      if (!moduleRef.current || importRef.current || instance) {
-        return
-      }
-
-      importRef.current = import('nhsuk-frontend')
-        .then(({ Radios }) => setInstance(new Radios(moduleRef.current)))
-        .catch(setInstanceError)
-    }, [moduleRef, importRef, instance])
-
-    if (instanceError) {
-      throw instanceError
-    }
-
-    return (
-      <FormGroup<RadiosProps, 'div'> inputType="radios" {...rest}>
-        {({ className, inline, small, name, id, error, ...restRenderProps }) => {
-          return (
-            <div
-              className={classNames(
-                'nhsuk-radios',
-                {
-                  'nhsuk-radios--inline': inline,
-                  'nhsuk-radios--small': small
-                },
-                className
-              )}
-              data-module="nhsuk-radios"
-              id={id === rest.id ? id : undefined}
-              ref={moduleRef}
-              {...restRenderProps}
-            >
-              <RadiosProvider idPrefix={idPrefix ?? id} name={name} onChange={onChange}>
-                {children}
-              </RadiosProvider>
-            </div>
-          )
-        }}
-      </FormGroup>
-    )
+  if (instanceError) {
+    throw instanceError
   }
-)
+
+  return (
+    <FormGroup<RadiosProps, 'div'>
+      inputType="radios"
+      {...rest}
+      id={formGroup.id}
+      name={formGroup.name}
+    >
+      {({ className, inline, small, name, id, idPrefix, error, ...restRenderProps }) => {
+        return (
+          <div
+            className={classNames(
+              'nhsuk-radios',
+              {
+                'nhsuk-radios--inline': inline,
+                'nhsuk-radios--small': small
+              },
+              className
+            )}
+            data-module="nhsuk-radios"
+            id={id === props.id ? id : undefined}
+            ref={moduleRef}
+            {...restRenderProps}
+          >
+            <RadiosContext.Provider value={contextValue}>{children}</RadiosContext.Provider>
+          </div>
+        )
+      }}
+    </FormGroup>
+  )
+})
 
 RadiosComponent.displayName = 'Radios'
 

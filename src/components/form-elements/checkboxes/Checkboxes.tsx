@@ -5,8 +5,6 @@ import { type Checkboxes as CheckboxesModule } from 'nhsuk-frontend'
 import {
   type ChangeEvent,
   type ComponentPropsWithoutRef,
-  type FC,
-  type ReactNode,
   forwardRef,
   useEffect,
   useImperativeHandle,
@@ -16,6 +14,7 @@ import {
 } from 'react'
 
 import { FormGroup } from '#components/utils/index.js'
+import { useFormGroup } from '#util/hooks/index.js'
 import { generateRandomName } from '#util/tools/index.js'
 import { type FormElementProps } from '#util/types/FormTypes.js'
 
@@ -30,67 +29,10 @@ export interface CheckboxesElementProps extends ComponentPropsWithoutRef<'div'> 
 export type CheckboxesProps = CheckboxesElementProps &
   Omit<FormElementProps, 'label' | 'labelProps'>
 
-interface CheckboxesProviderProps extends Pick<CheckboxesProps, 'onChange'> {
-  children?: ReactNode
-  idPrefix: string
-  name: string
-}
-
-const CheckboxesProvider: FC<CheckboxesProviderProps> = (props) => {
-  const { children, idPrefix, name, onChange } = props
-
-  const contextValue = useMemo<ICheckboxesContext>(() => {
-    const _boxReferences: string[] = []
-    const _boxIds: Record<string, string> = {}
-
-    let _boxCount = 0
-
-    const getBoxId = (reference: string): string => {
-      if (reference in _boxIds) {
-        return _boxIds[reference]
-      }
-
-      _boxCount++
-      _boxIds[reference] = `${idPrefix}-${_boxCount}`
-
-      return _boxIds[reference]
-    }
-
-    const leaseReference = (): string => {
-      let reference: string
-      do {
-        reference = generateRandomName()
-      } while (_boxReferences.includes(reference))
-
-      _boxReferences.push(reference)
-      return reference
-    }
-
-    const unleaseReference = (reference: string): void => {
-      _boxReferences.splice(_boxReferences.indexOf(reference), 1)
-    }
-
-    const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-      if (onChange) {
-        onChange(e)
-      }
-    }
-
-    return {
-      name,
-      getBoxId,
-      leaseReference,
-      unleaseReference,
-      handleChange
-    }
-  }, [idPrefix, name, onChange])
-
-  return <CheckboxesContext.Provider value={contextValue}>{children}</CheckboxesContext.Provider>
-}
-
 const CheckboxesComponent = forwardRef<HTMLDivElement, CheckboxesProps>(
   ({ children, ...props }, forwardedRef) => {
-    const { idPrefix = props.name, onChange, ...rest } = props
+    const { id, idPrefix = props.name, name, onChange, ...rest } = props
+    const formGroup = useFormGroup({ id, name, inputType: 'checkboxes' })
 
     const moduleRef = useRef<HTMLDivElement>(null)
     const importRef = useRef<Promise<void>>(null)
@@ -110,13 +52,64 @@ const CheckboxesComponent = forwardRef<HTMLDivElement, CheckboxesProps>(
         .catch(setInstanceError)
     }, [moduleRef, importRef, instance])
 
+    const contextValue = useMemo<ICheckboxesContext>(() => {
+      const _boxReferences: string[] = []
+      const _boxIds: Record<string, string> = {}
+
+      let _boxCount = 0
+
+      const getBoxId = (reference: string): string => {
+        if (reference in _boxIds) {
+          return _boxIds[reference]
+        }
+
+        _boxCount++
+        _boxIds[reference] = `${idPrefix ?? formGroup.id}-${_boxCount}`
+
+        return _boxIds[reference]
+      }
+
+      const leaseReference = (): string => {
+        let reference: string
+        do {
+          reference = generateRandomName()
+        } while (_boxReferences.includes(reference))
+
+        _boxReferences.push(reference)
+        return reference
+      }
+
+      const unleaseReference = (reference: string): void => {
+        _boxReferences.splice(_boxReferences.indexOf(reference), 1)
+      }
+
+      const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+        if (onChange) {
+          onChange(e)
+        }
+      }
+
+      return {
+        name: formGroup.name,
+        getBoxId,
+        leaseReference,
+        unleaseReference,
+        handleChange
+      }
+    }, [formGroup.id, formGroup.name, idPrefix, onChange])
+
     if (instanceError) {
       throw instanceError
     }
 
     return (
-      <FormGroup<CheckboxesProps, 'div'> inputType="checkboxes" {...rest}>
-        {({ className, small, name, id, error, ...restRenderProps }) => {
+      <FormGroup<CheckboxesProps, 'div'>
+        inputType="checkboxes"
+        {...rest}
+        id={formGroup.id}
+        name={formGroup.name}
+      >
+        {({ className, small, name, id, idPrefix, error, ...restRenderProps }) => {
           return (
             <div
               className={classNames(
@@ -125,13 +118,13 @@ const CheckboxesComponent = forwardRef<HTMLDivElement, CheckboxesProps>(
                 className
               )}
               data-module="nhsuk-checkboxes"
-              id={id === rest.id ? id : undefined}
+              id={id === props.id ? id : undefined}
               ref={moduleRef}
               {...restRenderProps}
             >
-              <CheckboxesProvider idPrefix={idPrefix ?? id} name={name} onChange={onChange}>
+              <CheckboxesContext.Provider value={contextValue}>
                 {children}
-              </CheckboxesProvider>
+              </CheckboxesContext.Provider>
             </div>
           )
         }}
