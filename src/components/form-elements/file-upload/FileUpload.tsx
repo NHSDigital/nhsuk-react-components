@@ -61,14 +61,31 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
           'ref': moduleRef
         }}
       >
-        {({ width, className, error, autoComplete, ...restRenderProps }) => (
-          <input
-            className={classNames('nhsuk-file-upload__input', className)}
-            ref={forwardedRef}
-            type="file"
-            {...restRenderProps}
-          />
-        )}
+        {({ error, width, ...childProps }) => {
+          const {
+            className,
+            id,
+            name,
+            disabled,
+            multiple,
+            'aria-describedby': ariaDescribedBy,
+            ...childRest
+          } = childProps
+
+          return (
+            <input
+              className={classNames('nhsuk-file-upload__input', className)}
+              id={id}
+              name={name}
+              type="file"
+              disabled={disabled}
+              multiple={multiple}
+              aria-describedby={ariaDescribedBy}
+              ref={forwardedRef}
+              {...childRest}
+            />
+          )
+        }}
       </FormGroup>
     )
   }

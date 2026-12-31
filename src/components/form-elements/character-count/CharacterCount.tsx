@@ -67,27 +67,31 @@ export const CharacterCount = forwardRef<HTMLTextAreaElement, CharacterCountProp
         }}
         {...rest}
       >
-        {({ className, id, error, 'aria-describedby': ariaDescribedBy, ...restRenderProps }) => (
-          <>
-            <textarea
-              className={classNames(
-                'nhsuk-textarea',
-                { 'nhsuk-textarea--error': error },
-                'nhsuk-js-character-count',
-                className
-              )}
-              id={id}
-              aria-describedby={ariaDescribedBy ? `${id}-info ${ariaDescribedBy}` : `${id}-info`}
-              ref={forwardedRef}
-              {...restRenderProps}
-            />
-            <div className="nhsuk-hint nhsuk-character-count__message" id={`${id}-info`}>
-              {maxWords
-                ? `You can enter up to ${maxWords} words`
-                : `You can enter up to ${maxLength} characters`}
-            </div>
-          </>
-        )}
+        {({ error, ...childProps }) => {
+          const { className, id, 'aria-describedby': ariaDescribedBy, ...childRest } = childProps
+
+          return (
+            <>
+              <textarea
+                className={classNames(
+                  'nhsuk-textarea',
+                  { 'nhsuk-textarea--error': error },
+                  'nhsuk-js-character-count',
+                  className
+                )}
+                id={id}
+                aria-describedby={ariaDescribedBy ? `${id}-info ${ariaDescribedBy}` : `${id}-info`}
+                ref={forwardedRef}
+                {...childRest}
+              />
+              <div className="nhsuk-hint nhsuk-character-count__message" id={`${id}-info`}>
+                {maxWords
+                  ? `You can enter up to ${maxWords} words`
+                  : `You can enter up to ${maxLength} characters`}
+              </div>
+            </>
+          )
+        }}
       </FormGroup>
     )
   }

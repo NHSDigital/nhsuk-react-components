@@ -87,7 +87,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
           'ref': moduleRef
         }}
       >
-        {({ id, className, error, width, autoComplete, ...restRenderProps }) => (
+        {({ id, className, error, width, autoComplete, ...childRest }) => (
           <input
             className={classNames(
               'nhsuk-input',
@@ -103,7 +103,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
             autoCapitalize="none"
             autoComplete={autoComplete ?? 'current-password'}
             key={id}
-            {...restRenderProps}
+            {...childRest}
           />
         )}
         {({ id }) => (

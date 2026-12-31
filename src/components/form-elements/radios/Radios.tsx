@@ -108,7 +108,9 @@ const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>((props, forwarde
       id={formGroup.id}
       name={formGroup.name}
     >
-      {({ className, inline, small, name, id, idPrefix, error, ...restRenderProps }) => {
+      {({ idPrefix, name, error, inline, small, ...childProps }) => {
+        const { className, id, ...childRest } = childProps
+
         return (
           <div
             className={classNames(
@@ -122,7 +124,7 @@ const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>((props, forwarde
             data-module="nhsuk-radios"
             id={id === props.id ? id : undefined}
             ref={moduleRef}
-            {...restRenderProps}
+            {...childRest}
           >
             <RadiosContext.Provider value={contextValue}>{children}</RadiosContext.Provider>
           </div>

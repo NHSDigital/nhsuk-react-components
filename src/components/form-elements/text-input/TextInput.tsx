@@ -55,20 +55,48 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
           ) : undefined
       }}
     >
-      {({ width, className, code, error, type = 'text', prefix, suffix, ...restRenderProps }) => (
-        <input
-          className={classNames(
-            'nhsuk-input',
-            { [`nhsuk-input--width-${width}`]: width },
-            { 'nhsuk-input--code': code },
-            { 'nhsuk-input--error': error },
-            className
-          )}
-          ref={forwardedRef}
-          type={type}
-          {...restRenderProps}
-        />
-      )}
+      {({ width, code, error, prefix, suffix, ...childProps }) => {
+        const {
+          className,
+          id,
+          name,
+          type = 'text',
+          spellCheck,
+          disabled,
+          'aria-describedby': ariaDescribedBy,
+          autoComplete,
+          autoCapitalize,
+          pattern,
+          placeholder,
+          inputMode,
+          ...childRest
+        } = childProps
+
+        return (
+          <input
+            className={classNames(
+              'nhsuk-input',
+              { [`nhsuk-input--width-${width}`]: width },
+              { 'nhsuk-input--code': code },
+              { 'nhsuk-input--error': error },
+              className
+            )}
+            id={id}
+            name={name}
+            type={type}
+            spellCheck={spellCheck}
+            disabled={disabled}
+            aria-describedby={ariaDescribedBy}
+            autoComplete={autoComplete}
+            autoCapitalize={autoCapitalize}
+            pattern={pattern}
+            placeholder={placeholder}
+            inputMode={inputMode}
+            ref={forwardedRef}
+            {...childRest}
+          />
+        )
+      }}
     </FormGroup>
   )
 )

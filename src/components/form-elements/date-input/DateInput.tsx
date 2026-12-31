@@ -108,13 +108,15 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
         name={formGroup.name}
         error={error}
       >
-        {({ className, name, id, error, ...restRenderProps }) => {
+        {({ name, error, ...childProps }) => {
+          const { className, id, ...childRest } = childProps
+
           return (
             <div
               className={classNames('nhsuk-date-input', className)}
               id={id === props.id ? id : undefined}
               ref={forwardedRef}
-              {...restRenderProps}
+              {...childRest}
             >
               <DateInputContext.Provider value={contextValue}>
                 {children || (

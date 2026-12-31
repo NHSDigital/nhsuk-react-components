@@ -53,7 +53,7 @@ const IndividualDateInput = forwardRef<HTMLInputElement, IndividualDateInputProp
       handleChange: ctxHandleChange
     } = useContext<IDateInputContext>(DateInputContext)
 
-    const { className: labelClassName, ...restLabelProps } = labelProps ?? {}
+    const { className: labelClassName, ...labelRest } = labelProps ?? {}
 
     const inputID = id || `${ctxId}-${inputType}`
     const inputName = name || `${ctxName}-${inputType}`
@@ -75,7 +75,7 @@ const IndividualDateInput = forwardRef<HTMLInputElement, IndividualDateInputProp
             className={classNames('nhsuk-date-input__label', labelClassName)}
             id={`${inputID}--label`}
             htmlFor={inputID}
-            {...restLabelProps}
+            {...labelRest}
           >
             {label || labels[inputType]}
           </Label>
