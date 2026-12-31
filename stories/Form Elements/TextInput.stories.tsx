@@ -72,6 +72,17 @@ export const WithErrorAndHint = meta.story({
   }
 })
 
+export const WithValue = meta.story({
+  name: 'Text input with value',
+  args: {
+    label: 'What is your NHS number?',
+    defaultValue: '999 123 4567',
+    code: true,
+    inputMode: 'numeric',
+    spellCheck: false
+  }
+})
+
 export const WithWidthModifier = meta.story({
   name: 'Text input with width modifier',
   args: {

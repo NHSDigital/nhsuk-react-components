@@ -8,8 +8,7 @@ import {
   type JSX,
   type ReactNode,
   useContext,
-  useEffect,
-  useState
+  useEffect
 } from 'react'
 
 import { ErrorMessage } from '#components/form-elements/error-message/index.js'
@@ -18,8 +17,12 @@ import { useFormContext } from '#components/form-elements/form/index.js'
 import { HintText } from '#components/form-elements/hint-text/index.js'
 import { Label } from '#components/form-elements/label/index.js'
 import { Legend } from '#components/form-elements/legend/index.js'
-import { generateRandomID } from '#util/tools/index.js'
-import { type FormElementProps, type FormElementRenderProps } from '#util/types/FormTypes.js'
+import { useFormGroup } from '#util/hooks/index.js'
+import {
+  type FormElementProps,
+  type FormElementRenderProps,
+  type FormElementType
+} from '#util/types/FormTypes.js'
 
 import { FormGroupContext, type IFormGroupContext } from './FormGroupContext.js'
 
@@ -30,7 +33,7 @@ export type FormGroupProps<
   children:
     | ((props: FormElementRenderProps<P, T>) => ReactNode)
     | ((props: FormElementRenderProps<P, T>) => ReactNode)[]
-  inputType?: 'input' | 'radios' | 'select' | 'checkboxes' | 'dateinput' | 'textarea'
+  inputType?: FormElementType
 }
 
 export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends ElementType>({
@@ -51,15 +54,11 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
   name,
   ...rest
 }: FormGroupProps<P, T>): JSX.Element => {
-  const [generatedID] = useState<string>(() => generateRandomID(inputType))
   const { registerComponent, passError } = useContext<IFormGroupContext>(FormGroupContext)
   const { disableErrorFromComponents } = useFormContext()
+  const formGroup = useFormGroup({ id, name, inputType })
 
-  // Use `name` prop when `id` is missing, otherwise server-side rendered (SSR)
-  // components will use different generated IDs after client-side hydration
-  // https://react.dev/link/hydration-mismatch
-  const elementID = name && !id ? `${name}-${inputType}` : (id ?? generatedID)
-
+  const elementID = formGroup.id
   const labelID = `${elementID}--label`
   const errorID = `${elementID}--error-message`
   const hintID = `${elementID}--hint`
@@ -90,7 +89,7 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
     ...rest,
     error,
     'id': elementID,
-    'name': name ?? elementID,
+    'name': formGroup.name,
     'aria-describedby': !hasFieldset ? ariaDescribedBy : undefined
   } as FormElementRenderProps<P, T>
 

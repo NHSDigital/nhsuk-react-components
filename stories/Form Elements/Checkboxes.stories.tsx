@@ -207,7 +207,7 @@ export const SmallWithDisabledItem = meta.story({
 })
 
 export const WithValues = meta.story({
-  name: 'Checkboxes with pre-checked values',
+  name: 'Checkboxes with values',
   args: {
     name: 'with-values'
   },
@@ -225,7 +225,7 @@ export const WithValues = meta.story({
 })
 
 export const WithValueStateControlled = meta.story({
-  name: 'Checkboxes with pre-checked values state, controlled',
+  name: 'Checkboxes with values state, controlled',
   parameters: {
     chromatic: {
       disableSnapshot: true
@@ -295,7 +295,7 @@ export const WithConditionalContent = meta.story({
 })
 
 export const WithConditionalContentValues = meta.story({
-  name: 'Checkboxes with conditional content and pre-checked values',
+  name: 'Checkboxes with conditional content and values',
   args: {
     name: 'with-conditional-content-values'
   },
@@ -323,7 +323,7 @@ export const WithConditionalContentValues = meta.story({
 })
 
 export const WithConditionalContentValuesStateControlled = meta.story({
-  name: 'Checkboxes with conditional content and pre-checked values state, controlled',
+  name: 'Checkboxes with conditional content and values state, controlled',
   args: {
     name: 'with-conditional-content-values-state-controlled'
   },

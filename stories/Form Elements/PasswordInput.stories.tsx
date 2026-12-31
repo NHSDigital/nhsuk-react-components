@@ -48,6 +48,13 @@ export const WithErrorAndHint = meta.story({
   }
 })
 
+export const WithValue = meta.story({
+  name: 'Password input with value',
+  args: {
+    defaultValue: '3.14159'
+  }
+})
+
 export const WithTranslations = meta.story({
   name: 'Password input with translations',
   args: {
