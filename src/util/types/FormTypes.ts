@@ -35,7 +35,7 @@ export interface FormElementProps {
 export type FormElementRenderProps<
   P extends ComponentPropsWithoutRef<T>,
   T extends ElementType
-> = P & {
+> = Omit<P, 'children'> & {
   'id': string
   'name': string
   'error': string | ReactElement | undefined
