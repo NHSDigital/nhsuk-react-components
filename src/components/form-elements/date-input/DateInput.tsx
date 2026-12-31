@@ -5,6 +5,8 @@ import {
   type ChangeEvent,
   type ComponentPropsWithoutRef,
   type EventHandler,
+  type FC,
+  type ReactNode,
   forwardRef,
   useImperativeHandle,
   useRef,
@@ -49,6 +51,17 @@ export type DateInputProps = DateInputElementProps & Omit<FormElementProps, 'lab
 
 export type DateInputType = 'day' | 'month' | 'year'
 
+interface DateInputProviderProps extends IDateInputContext {
+  children?: ReactNode
+}
+
+const DateInputProvider: FC<DateInputProviderProps> = (props) => {
+  const { children, ...rest } = props
+  const contextValue: IDateInputContext = { ...rest }
+
+  return <DateInputContext.Provider value={contextValue}>{children}</DateInputContext.Provider>
+}
+
 const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
   ({ children, formGroupProps, ...props }, forwardedRef) => {
     const { value, defaultValue, onChange, ...rest } = props
@@ -91,15 +104,6 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
         {...rest}
       >
         {({ className, name, id, error, ...restRenderProps }) => {
-          const contextValue: IDateInputContext = {
-            id,
-            name,
-            error,
-            value,
-            defaultValue,
-            handleChange
-          }
-
           return (
             <div
               className={classNames('nhsuk-date-input', className)}
@@ -107,7 +111,14 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
               ref={forwardedRef}
               {...restRenderProps}
             >
-              <DateInputContext.Provider value={contextValue}>
+              <DateInputProvider
+                id={id}
+                name={name}
+                error={error}
+                value={value}
+                defaultValue={defaultValue}
+                handleChange={handleChange}
+              >
                 {children || (
                   <>
                     <DateInputDay />
@@ -115,7 +126,7 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
                     <DateInputYear />
                   </>
                 )}
-              </DateInputContext.Provider>
+              </DateInputProvider>
             </div>
           )
         }}

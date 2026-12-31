@@ -5,6 +5,8 @@ import { type Checkboxes as CheckboxesModule } from 'nhsuk-frontend'
 import {
   type ChangeEvent,
   type ComponentPropsWithoutRef,
+  type FC,
+  type ReactNode,
   forwardRef,
   useEffect,
   useImperativeHandle,
@@ -27,6 +29,62 @@ export interface CheckboxesElementProps extends ComponentPropsWithoutRef<'div'> 
 export type CheckboxesProps = CheckboxesElementProps &
   Omit<FormElementProps, 'label' | 'labelProps'>
 
+interface CheckboxesProviderProps extends Pick<CheckboxesProps, 'onChange'> {
+  children?: ReactNode
+  idPrefix: string
+  name: string
+}
+
+const CheckboxesProvider: FC<CheckboxesProviderProps> = (props) => {
+  const { children, idPrefix, name, onChange } = props
+
+  const _boxReferences: string[] = []
+  const _boxIds: Record<string, string> = {}
+
+  let _boxCount = 0
+
+  const getBoxId = (reference: string): string => {
+    if (reference in _boxIds) {
+      return _boxIds[reference]
+    }
+
+    _boxCount++
+    _boxIds[reference] = `${idPrefix}-${_boxCount}`
+
+    return _boxIds[reference]
+  }
+
+  const leaseReference = (): string => {
+    let reference: string
+    do {
+      reference = generateRandomName()
+    } while (_boxReferences.includes(reference))
+
+    _boxReferences.push(reference)
+    return reference
+  }
+
+  const unleaseReference = (reference: string): void => {
+    _boxReferences.splice(_boxReferences.indexOf(reference), 1)
+  }
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    if (onChange) {
+      onChange(e)
+    }
+  }
+
+  const contextValue: ICheckboxesContext = {
+    name,
+    getBoxId,
+    leaseReference,
+    unleaseReference,
+    handleChange
+  }
+
+  return <CheckboxesContext.Provider value={contextValue}>{children}</CheckboxesContext.Provider>
+}
+
 const CheckboxesComponent = forwardRef<HTMLDivElement, CheckboxesProps>(
   ({ children, ...props }, forwardedRef) => {
     const { idPrefix = props.name, onChange, ...rest } = props
@@ -35,10 +93,6 @@ const CheckboxesComponent = forwardRef<HTMLDivElement, CheckboxesProps>(
     const importRef = useRef<Promise<void>>(null)
     const [instanceError, setInstanceError] = useState<Error>()
     const [instance, setInstance] = useState<CheckboxesModule>()
-
-    const _boxReferences: string[] = []
-    let _boxCount = 0
-    let _boxIds: Record<string, string> = {}
 
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
@@ -53,57 +107,13 @@ const CheckboxesComponent = forwardRef<HTMLDivElement, CheckboxesProps>(
         .catch(setInstanceError)
     }, [moduleRef, importRef, instance])
 
-    const getBoxId = (id: string, reference: string): string => {
-      if (reference in _boxIds) {
-        return _boxIds[reference]
-      }
-      _boxCount++
-      _boxIds[reference] = `${idPrefix ?? id}-${_boxCount}`
-
-      return _boxIds[reference]
-    }
-
-    const leaseReference = (): string => {
-      let reference: string
-      do {
-        reference = generateRandomName()
-      } while (_boxReferences.includes(reference))
-
-      _boxReferences.push(reference)
-      return reference
-    }
-
-    const unleaseReference = (reference: string): void => {
-      _boxReferences.splice(_boxReferences.indexOf(reference), 1)
-    }
-
-    const resetCheckboxIds = (): void => {
-      _boxCount = 0
-      _boxIds = {}
-    }
-
-    const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-      if (onChange) {
-        onChange(e)
-      }
-    }
-
     if (instanceError) {
       throw instanceError
     }
 
     return (
       <FormGroup<CheckboxesProps, 'div'> inputType="checkboxes" {...rest}>
-        {({ className, small, name, id, idPrefix, error, ...restRenderProps }) => {
-          resetCheckboxIds()
-          const contextValue: ICheckboxesContext = {
-            name,
-            getBoxId: (reference) => getBoxId(id, reference),
-            leaseReference,
-            unleaseReference,
-            handleChange
-          }
-
+        {({ className, small, name, id, error, ...restRenderProps }) => {
           return (
             <div
               className={classNames(
@@ -116,9 +126,9 @@ const CheckboxesComponent = forwardRef<HTMLDivElement, CheckboxesProps>(
               ref={moduleRef}
               {...restRenderProps}
             >
-              <CheckboxesContext.Provider value={contextValue}>
+              <CheckboxesProvider idPrefix={idPrefix ?? id} name={name} onChange={onChange}>
                 {children}
-              </CheckboxesContext.Provider>
+              </CheckboxesProvider>
             </div>
           )
         }}

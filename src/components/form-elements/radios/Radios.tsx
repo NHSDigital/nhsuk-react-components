@@ -5,6 +5,8 @@ import { type Radios as RadiosModule } from 'nhsuk-frontend'
 import {
   type ChangeEvent,
   type ComponentPropsWithoutRef,
+  type FC,
+  type ReactNode,
   forwardRef,
   useEffect,
   useImperativeHandle,
@@ -27,6 +29,60 @@ export interface RadiosElementProps extends ComponentPropsWithoutRef<'div'> {
 
 export type RadiosProps = RadiosElementProps & Omit<FormElementProps, 'label' | 'labelProps'>
 
+interface RadiosProviderProps extends Pick<RadiosProps, 'onChange'> {
+  children?: ReactNode
+  idPrefix: string
+  name: string
+}
+
+const RadiosProvider: FC<RadiosProviderProps> = ({ children, idPrefix, name, onChange }) => {
+  const _radioReferences: string[] = []
+  const _radioIds: Record<string, string> = {}
+
+  let _radioCount = 0
+
+  const getRadioId = (reference: string): string => {
+    if (reference in _radioIds) {
+      return _radioIds[reference]
+    }
+
+    _radioCount += 1
+    _radioIds[reference] = `${idPrefix}-${_radioCount}`
+
+    return _radioIds[reference]
+  }
+
+  const leaseReference = (): string => {
+    let reference: string
+    do {
+      reference = generateRandomName()
+    } while (_radioReferences.includes(reference))
+
+    _radioReferences.push(reference)
+    return reference
+  }
+
+  const unleaseReference = (reference: string): void => {
+    _radioReferences.splice(_radioReferences.indexOf(reference), 1)
+  }
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    if (onChange) {
+      onChange(e)
+    }
+  }
+
+  const contextValue: IRadiosContext = {
+    name,
+    getRadioId,
+    leaseReference,
+    unleaseReference,
+    handleChange
+  }
+
+  return <RadiosContext.Provider value={contextValue}>{children}</RadiosContext.Provider>
+}
+
 const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>(
   ({ children, ...props }, forwardedRef) => {
     const { idPrefix = props.name, onChange, ...rest } = props
@@ -35,10 +91,6 @@ const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>(
     const importRef = useRef<Promise<void>>(null)
     const [instanceError, setInstanceError] = useState<Error>()
     const [instance, setInstance] = useState<RadiosModule>()
-
-    const _radioReferences: string[] = []
-    let _radioCount = 0
-    let _radioIds: Record<string, string> = {}
 
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
@@ -53,58 +105,13 @@ const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>(
         .catch(setInstanceError)
     }, [moduleRef, importRef, instance])
 
-    const getRadioId = (id: string, reference: string): string => {
-      if (reference in _radioIds) {
-        return _radioIds[reference]
-      }
-
-      _radioCount += 1
-      _radioIds[reference] = `${idPrefix ?? id}-${_radioCount}`
-
-      return _radioIds[reference]
-    }
-
-    const leaseReference = (): string => {
-      let reference: string
-      do {
-        reference = generateRandomName()
-      } while (_radioReferences.includes(reference))
-
-      _radioReferences.push(reference)
-      return reference
-    }
-
-    const unleaseReference = (reference: string): void => {
-      _radioReferences.splice(_radioReferences.indexOf(reference), 1)
-    }
-
-    const resetRadioIds = (): void => {
-      _radioCount = 0
-      _radioIds = {}
-    }
-
-    const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-      if (onChange) {
-        onChange(e)
-      }
-    }
-
     if (instanceError) {
       throw instanceError
     }
 
     return (
       <FormGroup<RadiosProps, 'div'> inputType="radios" {...rest}>
-        {({ className, inline, small, name, id, idPrefix, error, ...restRenderProps }) => {
-          resetRadioIds()
-          const contextValue: IRadiosContext = {
-            name,
-            getRadioId: (reference) => getRadioId(id, reference),
-            leaseReference: leaseReference,
-            unleaseReference: unleaseReference,
-            handleChange
-          }
-
+        {({ className, inline, small, name, id, error, ...restRenderProps }) => {
           return (
             <div
               className={classNames(
@@ -120,7 +127,9 @@ const RadiosComponent = forwardRef<HTMLDivElement, RadiosProps>(
               ref={moduleRef}
               {...restRenderProps}
             >
-              <RadiosContext.Provider value={contextValue}>{children}</RadiosContext.Provider>
+              <RadiosProvider idPrefix={idPrefix ?? id} name={name} onChange={onChange}>
+                {children}
+              </RadiosProvider>
             </div>
           )
         }}
