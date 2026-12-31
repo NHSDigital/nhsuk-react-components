@@ -27,100 +27,105 @@ export interface CheckboxesElementProps extends ComponentPropsWithoutRef<'div'> 
 export type CheckboxesProps = CheckboxesElementProps &
   Omit<FormElementProps, 'label' | 'labelProps'>
 
-const CheckboxesComponent = forwardRef<HTMLDivElement, CheckboxesProps>((props, forwardedRef) => {
-  const { children, idPrefix = props.name, onChange, ...rest } = props
+const CheckboxesComponent = forwardRef<HTMLDivElement, CheckboxesProps>(
+  ({ children, ...props }, forwardedRef) => {
+    const { idPrefix = props.name, onChange, ...rest } = props
 
-  const moduleRef = useRef<HTMLDivElement>(null)
-  const importRef = useRef<Promise<void>>(null)
-  const [instanceError, setInstanceError] = useState<Error>()
-  const [instance, setInstance] = useState<CheckboxesModule>()
+    const moduleRef = useRef<HTMLDivElement>(null)
+    const importRef = useRef<Promise<void>>(null)
+    const [instanceError, setInstanceError] = useState<Error>()
+    const [instance, setInstance] = useState<CheckboxesModule>()
 
-  const _boxReferences: string[] = []
-  let _boxCount = 0
-  let _boxIds: Record<string, string> = {}
+    const _boxReferences: string[] = []
+    let _boxCount = 0
+    let _boxIds: Record<string, string> = {}
 
-  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-  useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    useImperativeHandle(forwardedRef, () => moduleRef.current!, [moduleRef])
 
-  useEffect(() => {
-    if (!moduleRef.current || importRef.current || instance) {
-      return
-    }
+    useEffect(() => {
+      if (!moduleRef.current || importRef.current || instance) {
+        return
+      }
 
-    importRef.current = import('nhsuk-frontend')
-      .then(({ Checkboxes }) => setInstance(new Checkboxes(moduleRef.current)))
-      .catch(setInstanceError)
-  }, [moduleRef, importRef, instance])
+      importRef.current = import('nhsuk-frontend')
+        .then(({ Checkboxes }) => setInstance(new Checkboxes(moduleRef.current)))
+        .catch(setInstanceError)
+    }, [moduleRef, importRef, instance])
 
-  const getBoxId = (id: string, reference: string): string => {
-    if (reference in _boxIds) {
+    const getBoxId = (id: string, reference: string): string => {
+      if (reference in _boxIds) {
+        return _boxIds[reference]
+      }
+      _boxCount++
+      _boxIds[reference] = `${idPrefix ?? id}-${_boxCount}`
+
       return _boxIds[reference]
     }
-    _boxCount++
-    _boxIds[reference] = `${idPrefix ?? id}-${_boxCount}`
 
-    return _boxIds[reference]
-  }
+    const leaseReference = (): string => {
+      let reference: string
+      do {
+        reference = generateRandomName()
+      } while (_boxReferences.includes(reference))
 
-  const leaseReference = (): string => {
-    let reference: string
-    do {
-      reference = generateRandomName()
-    } while (_boxReferences.includes(reference))
-
-    _boxReferences.push(reference)
-    return reference
-  }
-
-  const unleaseReference = (reference: string): void => {
-    _boxReferences.splice(_boxReferences.indexOf(reference), 1)
-  }
-
-  const resetCheckboxIds = (): void => {
-    _boxCount = 0
-    _boxIds = {}
-  }
-
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    if (onChange) {
-      onChange(e)
+      _boxReferences.push(reference)
+      return reference
     }
-  }
 
-  if (instanceError) {
-    throw instanceError
-  }
+    const unleaseReference = (reference: string): void => {
+      _boxReferences.splice(_boxReferences.indexOf(reference), 1)
+    }
 
-  return (
-    <FormGroup<CheckboxesProps, 'div'> inputType="checkboxes" {...rest}>
-      {({ className, small, name, id, idPrefix, error, ...restRenderProps }) => {
-        resetCheckboxIds()
-        const contextValue: ICheckboxesContext = {
-          name,
-          getBoxId: (reference) => getBoxId(id, reference),
-          leaseReference,
-          unleaseReference,
-          handleChange
-        }
-        return (
-          <div
-            className={classNames(
-              'nhsuk-checkboxes',
-              { 'nhsuk-checkboxes--small': small },
-              className
-            )}
-            data-module="nhsuk-checkboxes"
-            id={id === rest.id ? id : undefined}
-            ref={moduleRef}
-            {...restRenderProps}
-          >
-            <CheckboxesContext.Provider value={contextValue}>{children}</CheckboxesContext.Provider>
-          </div>
-        )
-      }}
-    </FormGroup>
-  )
-})
+    const resetCheckboxIds = (): void => {
+      _boxCount = 0
+      _boxIds = {}
+    }
+
+    const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+      if (onChange) {
+        onChange(e)
+      }
+    }
+
+    if (instanceError) {
+      throw instanceError
+    }
+
+    return (
+      <FormGroup<CheckboxesProps, 'div'> inputType="checkboxes" {...rest}>
+        {({ className, small, name, id, idPrefix, error, ...restRenderProps }) => {
+          resetCheckboxIds()
+          const contextValue: ICheckboxesContext = {
+            name,
+            getBoxId: (reference) => getBoxId(id, reference),
+            leaseReference,
+            unleaseReference,
+            handleChange
+          }
+
+          return (
+            <div
+              className={classNames(
+                'nhsuk-checkboxes',
+                { 'nhsuk-checkboxes--small': small },
+                className
+              )}
+              data-module="nhsuk-checkboxes"
+              id={id === rest.id ? id : undefined}
+              ref={moduleRef}
+              {...restRenderProps}
+            >
+              <CheckboxesContext.Provider value={contextValue}>
+                {children}
+              </CheckboxesContext.Provider>
+            </div>
+          )
+        }}
+      </FormGroup>
+    )
+  }
+)
 
 CheckboxesComponent.displayName = 'Checkboxes'
 

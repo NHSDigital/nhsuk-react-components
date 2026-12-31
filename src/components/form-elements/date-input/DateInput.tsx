@@ -50,7 +50,8 @@ export type DateInputProps = DateInputElementProps & Omit<FormElementProps, 'lab
 export type DateInputType = 'day' | 'month' | 'year'
 
 const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
-  ({ children, onChange, value, defaultValue, formGroupProps, ...rest }, forwardedRef) => {
+  ({ children, formGroupProps, ...props }, forwardedRef) => {
+    const { value, defaultValue, onChange, ...rest } = props
     const moduleRef = useRef<HTMLDivElement>(null)
 
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
@@ -98,6 +99,7 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
             defaultValue,
             handleChange
           }
+
           return (
             <div
               className={classNames('nhsuk-date-input', className)}

@@ -28,7 +28,9 @@ export type CharacterCountProps = CharacterCountElementProps &
   Omit<FormElementProps, 'fieldsetProps' | 'legend' | 'legendProps'>
 
 export const CharacterCount = forwardRef<HTMLTextAreaElement, CharacterCountProps>(
-  ({ maxLength, maxWords, threshold, formGroupProps, i18n = {}, ...rest }, forwardedRef) => {
+  ({ formGroupProps, ...props }, forwardedRef) => {
+    const { maxLength, maxWords, threshold, i18n = {}, ...rest } = props
+
     const moduleRef = useRef<HTMLDivElement>(null)
     const importRef = useRef<Promise<void>>(null)
     const [instanceError, setInstanceError] = useState<Error>()
