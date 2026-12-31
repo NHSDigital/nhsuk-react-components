@@ -32,21 +32,23 @@ export interface PasswordInputElementProps extends ComponentPropsWithoutRef<'inp
 export type PasswordInputProps = PasswordInputElementProps &
   Omit<FormElementProps, 'fieldsetProps' | 'legend' | 'legendProps'>
 
-const PasswordInputButton: FC<ComponentPropsWithRef<'button'>> = ({
-  children,
-  className,
-  ...rest
-}) => (
-  <Button
-    className={classNames('nhsuk-password-input__toggle nhsuk-js-password-input-toggle', className)}
-    type="button"
-    secondary
-    small
-    hidden
-    {...rest}
-  >
-    {children}
-  </Button>
+const PasswordInputButton = forwardRef<HTMLButtonElement, ComponentPropsWithoutRef<'button'>>(
+  ({ children, className, ...rest }, forwardedRef) => (
+    <Button
+      className={classNames(
+        'nhsuk-password-input__toggle nhsuk-js-password-input-toggle',
+        className
+      )}
+      type="button"
+      secondary
+      small
+      hidden
+      ref={forwardedRef}
+      {...rest}
+    >
+      {children}
+    </Button>
+  )
 )
 
 export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
@@ -120,3 +122,4 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
 )
 
 PasswordInput.displayName = 'PasswordInput'
+PasswordInputButton.displayName = 'PasswordInput.Button'
