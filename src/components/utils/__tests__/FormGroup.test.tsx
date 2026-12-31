@@ -269,6 +269,71 @@ describe('FormGroup', () => {
     )
   })
 
+  it('should append hint ID and error ID to existing aria-describedby of the input', async () => {
+    await renderClient(
+      <>
+        <p id="guidance">Example guidance</p>
+        <FormGroup<TextInputProps, 'input'>
+          id="error-and-hint"
+          aria-describedby="guidance"
+          error="This is an error"
+          hint="This is a hint"
+        >
+          {({ error, ...rest }) => <input {...rest} />}
+        </FormGroup>
+      </>,
+      { className: 'nhsuk-form-group' }
+    )
+
+    const inputEl = screen.getByRole('textbox')
+    expect(inputEl).toHaveAttribute(
+      'aria-describedby',
+      'guidance error-and-hint--hint error-and-hint--error-message'
+    )
+  })
+
+  it('should append custom hint ID and custom error ID to existing aria-describedby of the input', async () => {
+    await renderClient(
+      <>
+        <p id="guidance">Example guidance</p>
+        <FormGroup<TextInputProps, 'input'>
+          id="error-and-hint"
+          aria-describedby="guidance"
+          error="This is an error"
+          errorProps={{ id: 'custom-error' }}
+          hint="This is a hint"
+          hintProps={{ id: 'custom-hint' }}
+        >
+          {({ error, ...rest }) => <input {...rest} />}
+        </FormGroup>
+      </>,
+      { className: 'nhsuk-form-group' }
+    )
+
+    const inputEl = screen.getByRole('textbox')
+    expect(inputEl).toHaveAttribute('aria-describedby', 'guidance custom-hint custom-error')
+  })
+
+  it('should not append duplicate IDs to existing aria-describedby of the input', async () => {
+    await renderClient(
+      <FormGroup<TextInputProps, 'input'>
+        id="error-and-hint"
+        aria-describedby="error-and-hint--hint"
+        error="This is an error"
+        hint="This is a hint"
+      >
+        {({ error, ...rest }) => <input {...rest} />}
+      </FormGroup>,
+      { className: 'nhsuk-form-group' }
+    )
+
+    const inputEl = screen.getByRole('textbox')
+    expect(inputEl).toHaveAttribute(
+      'aria-describedby',
+      'error-and-hint--hint error-and-hint--error-message'
+    )
+  })
+
   it('should have no aria-describedby when there is no hint or label', async () => {
     await renderClient(
       <FormGroup<TextInputProps, 'input'>>{({ error, ...rest }) => <input {...rest} />}</FormGroup>,

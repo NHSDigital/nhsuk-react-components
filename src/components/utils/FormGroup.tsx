@@ -59,9 +59,9 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
   const formGroup = useFormGroup({ id, name, inputType })
 
   const elementID = formGroup.id
-  const labelID = `${elementID}--label`
-  const errorID = `${elementID}--error-message`
-  const hintID = `${elementID}--hint`
+  const labelID = labelProps?.id || `${elementID}--label`
+  const errorID = errorProps?.id || `${elementID}--error-message`
+  const hintID = hintProps?.id || `${elementID}--hint`
 
   const hasFieldset = !!(legend || legendProps || fieldsetProps)
   const hasError = !disableErrorFromComponents && !!error
@@ -73,13 +73,18 @@ export const FormGroup = <P extends ComponentPropsWithoutRef<T>, T extends Eleme
   // Only show error message when error is not true
   const errorMessage = error !== true ? error : undefined
 
+  // Prepend with existing fieldset aria-describedby IDs
+  if (hasFieldset && fieldsetProps?.['aria-describedby']) {
+    ariaDescribedByIds.unshift(...fieldsetProps['aria-describedby'].trim().split(/\s+/))
+  }
+
   // Add optional hint ID
-  if (hint) {
+  if (hint && !ariaDescribedByIds.includes(hintID)) {
     ariaDescribedByIds.push(hintID)
   }
 
   // Add optional error ID
-  if (hasError && errorMessage) {
+  if (hasError && errorMessage && !ariaDescribedByIds.includes(errorID)) {
     ariaDescribedByIds.push(errorID)
   }
 
