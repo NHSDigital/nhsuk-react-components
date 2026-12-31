@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+
 import { defineMain } from '@storybook/react-vite/node'
 import preserveDirectives from 'rollup-preserve-directives'
 import { type InlineConfig, mergeConfig } from 'vite'
@@ -26,6 +28,12 @@ export default defineMain({
         }
       },
       resolve: {
+        alias: [
+          {
+            find: /^#(components|patterns|util)\//,
+            replacement: fileURLToPath(new URL('../src/$1/', import.meta.url))
+          }
+        ],
         tsconfigPaths: true
       }
     } satisfies InlineConfig)
