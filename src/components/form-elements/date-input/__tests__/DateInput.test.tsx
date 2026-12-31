@@ -83,6 +83,24 @@ describe('DateInput', () => {
     expect(container).toMatchSnapshot()
   })
 
+  it('matches snapshot with custom date field errors only', async () => {
+    const { container } = await renderClient(
+      <DateInput
+        legend="What is your date of birth?"
+        legendProps={{ size: 'l' }}
+        hint="For example, 15 3 1984"
+        id="date-input"
+      >
+        <DateInput.Day error />
+        <DateInput.Month error />
+        <DateInput.Year error />
+      </DateInput>,
+      { className: 'nhsuk-date-input' }
+    )
+
+    expect(container).toMatchSnapshot()
+  })
+
   it('matches snapshot with custom date fields and error message', async () => {
     const { container } = await renderClient(
       <DateInput
