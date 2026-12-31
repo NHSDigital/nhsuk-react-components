@@ -62,6 +62,32 @@ export const WithValue = meta.story({
   }
 })
 
+export const WithPrefix = meta.story({
+  name: 'Password input with prefix',
+  args: {
+    label: 'Secret code',
+    labelProps: { isPageHeading: true, size: 'm' },
+    buttonProps: { login: true },
+    defaultValue: '3.14159',
+    prefix: 'PIN',
+    width: 5,
+    code: true
+  }
+})
+
+export const WithPrefixAndError = meta.story({
+  name: 'Password input with prefix and error message',
+  args: {
+    label: 'Secret code',
+    labelProps: { isPageHeading: true, size: 'm' },
+    buttonProps: { login: true },
+    error: 'Enter secret code',
+    prefix: 'PIN',
+    width: 5,
+    code: true
+  }
+})
+
 export const WithTranslations = meta.story({
   name: 'Password input with translations',
   args: {
