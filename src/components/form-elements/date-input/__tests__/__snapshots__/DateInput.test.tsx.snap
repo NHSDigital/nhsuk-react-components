@@ -39,7 +39,7 @@ exports[`DateInput matches snapshot (via server): client 1`] = `
               Day
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2"
+              class="nhsuk-input nhsuk-input--width-2 nhsuk-date-input__input"
               id="date-input-day"
               inputmode="numeric"
               name="date-input-day"
@@ -61,7 +61,7 @@ exports[`DateInput matches snapshot (via server): client 1`] = `
               Month
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2"
+              class="nhsuk-input nhsuk-input--width-2 nhsuk-date-input__input"
               id="date-input-month"
               inputmode="numeric"
               name="date-input-month"
@@ -83,7 +83,7 @@ exports[`DateInput matches snapshot (via server): client 1`] = `
               Year
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-4"
+              class="nhsuk-input nhsuk-input--width-4 nhsuk-date-input__input"
               id="date-input-year"
               inputmode="numeric"
               name="date-input-year"
@@ -136,7 +136,7 @@ exports[`DateInput matches snapshot (via server): server 1`] = `
               Day
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2"
+              class="nhsuk-input nhsuk-input--width-2 nhsuk-date-input__input"
               id="date-input-day"
               inputmode="numeric"
               name="date-input-day"
@@ -158,7 +158,7 @@ exports[`DateInput matches snapshot (via server): server 1`] = `
               Month
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2"
+              class="nhsuk-input nhsuk-input--width-2 nhsuk-date-input__input"
               id="date-input-month"
               inputmode="numeric"
               name="date-input-month"
@@ -180,7 +180,7 @@ exports[`DateInput matches snapshot (via server): server 1`] = `
               Year
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-4"
+              class="nhsuk-input nhsuk-input--width-4 nhsuk-date-input__input"
               id="date-input-year"
               inputmode="numeric"
               name="date-input-year"
@@ -233,7 +233,7 @@ exports[`DateInput matches snapshot 1`] = `
               Day
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2"
+              class="nhsuk-input nhsuk-input--width-2 nhsuk-date-input__input"
               id="date-input-day"
               inputmode="numeric"
               name="date-input-day"
@@ -255,7 +255,7 @@ exports[`DateInput matches snapshot 1`] = `
               Month
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2"
+              class="nhsuk-input nhsuk-input--width-2 nhsuk-date-input__input"
               id="date-input-month"
               inputmode="numeric"
               name="date-input-month"
@@ -277,7 +277,7 @@ exports[`DateInput matches snapshot 1`] = `
               Year
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-4"
+              class="nhsuk-input nhsuk-input--width-4 nhsuk-date-input__input"
               id="date-input-year"
               inputmode="numeric"
               name="date-input-year"
@@ -346,7 +346,7 @@ exports[`DateInput matches snapshot with HTML in props 1`] = `
           class="nhsuk-date-input__item"
         >
           <div
-            class="nhsuk-form-group"
+            class="nhsuk-form-group nhsuk-form-group--error"
           >
             <label
               class="nhsuk-label nhsuk-date-input__label"
@@ -356,7 +356,7 @@ exports[`DateInput matches snapshot with HTML in props 1`] = `
               Day
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2 nhsuk-input--error"
+              class="nhsuk-input nhsuk-input--error nhsuk-input--width-2 nhsuk-date-input__input"
               id="date-input-day"
               inputmode="numeric"
               name="date-input-day"
@@ -368,7 +368,7 @@ exports[`DateInput matches snapshot with HTML in props 1`] = `
           class="nhsuk-date-input__item"
         >
           <div
-            class="nhsuk-form-group"
+            class="nhsuk-form-group nhsuk-form-group--error"
           >
             <label
               class="nhsuk-label nhsuk-date-input__label"
@@ -378,7 +378,7 @@ exports[`DateInput matches snapshot with HTML in props 1`] = `
               Month
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2 nhsuk-input--error"
+              class="nhsuk-input nhsuk-input--error nhsuk-input--width-2 nhsuk-date-input__input"
               id="date-input-month"
               inputmode="numeric"
               name="date-input-month"
@@ -390,7 +390,7 @@ exports[`DateInput matches snapshot with HTML in props 1`] = `
           class="nhsuk-date-input__item"
         >
           <div
-            class="nhsuk-form-group"
+            class="nhsuk-form-group nhsuk-form-group--error"
           >
             <label
               class="nhsuk-label nhsuk-date-input__label"
@@ -400,7 +400,104 @@ exports[`DateInput matches snapshot with HTML in props 1`] = `
               Year
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-4 nhsuk-input--error"
+              class="nhsuk-input nhsuk-input--error nhsuk-input--width-4 nhsuk-date-input__input"
+              id="date-input-year"
+              inputmode="numeric"
+              name="date-input-year"
+              type="text"
+            />
+          </div>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+</div>
+`;
+
+exports[`DateInput matches snapshot with custom date field errors only 1`] = `
+<div>
+  <div
+    class="nhsuk-form-group nhsuk-form-group--error"
+  >
+    <fieldset
+      aria-describedby="date-input--hint"
+      class="nhsuk-fieldset"
+      role="group"
+    >
+      <legend
+        class="nhsuk-fieldset__legend nhsuk-fieldset__legend--l"
+      >
+        What is your date of birth?
+      </legend>
+      <div
+        class="nhsuk-hint"
+        id="date-input--hint"
+      >
+        For example, 15 3 1984
+      </div>
+      <div
+        class="nhsuk-date-input"
+        id="date-input"
+      >
+        <div
+          class="nhsuk-date-input__item"
+        >
+          <div
+            class="nhsuk-form-group nhsuk-form-group--error"
+          >
+            <label
+              class="nhsuk-label nhsuk-date-input__label"
+              for="date-input-day"
+              id="date-input-day--label"
+            >
+              Day
+            </label>
+            <input
+              class="nhsuk-input nhsuk-input--error nhsuk-input--width-2 nhsuk-date-input__input"
+              id="date-input-day"
+              inputmode="numeric"
+              name="date-input-day"
+              type="text"
+            />
+          </div>
+        </div>
+        <div
+          class="nhsuk-date-input__item"
+        >
+          <div
+            class="nhsuk-form-group nhsuk-form-group--error"
+          >
+            <label
+              class="nhsuk-label nhsuk-date-input__label"
+              for="date-input-month"
+              id="date-input-month--label"
+            >
+              Month
+            </label>
+            <input
+              class="nhsuk-input nhsuk-input--error nhsuk-input--width-2 nhsuk-date-input__input"
+              id="date-input-month"
+              inputmode="numeric"
+              name="date-input-month"
+              type="text"
+            />
+          </div>
+        </div>
+        <div
+          class="nhsuk-date-input__item"
+        >
+          <div
+            class="nhsuk-form-group nhsuk-form-group--error"
+          >
+            <label
+              class="nhsuk-label nhsuk-date-input__label"
+              for="date-input-year"
+              id="date-input-year--label"
+            >
+              Year
+            </label>
+            <input
+              class="nhsuk-input nhsuk-input--error nhsuk-input--width-4 nhsuk-date-input__input"
               id="date-input-year"
               inputmode="numeric"
               name="date-input-year"
@@ -453,7 +550,7 @@ exports[`DateInput matches snapshot with custom date fields 1`] = `
               Day
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2"
+              class="nhsuk-input nhsuk-input--width-2 nhsuk-date-input__input"
               id="date-input-day"
               inputmode="numeric"
               name="date-input-day"
@@ -476,7 +573,7 @@ exports[`DateInput matches snapshot with custom date fields 1`] = `
               Month
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2"
+              class="nhsuk-input nhsuk-input--width-2 nhsuk-date-input__input"
               id="date-input-month"
               inputmode="numeric"
               name="date-input-month"
@@ -499,7 +596,7 @@ exports[`DateInput matches snapshot with custom date fields 1`] = `
               Year
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-4"
+              class="nhsuk-input nhsuk-input--width-4 nhsuk-date-input__input"
               id="date-input-year"
               inputmode="numeric"
               name="date-input-year"
@@ -554,7 +651,7 @@ exports[`DateInput matches snapshot with custom date fields and error message 1`
           class="nhsuk-date-input__item"
         >
           <div
-            class="nhsuk-form-group"
+            class="nhsuk-form-group nhsuk-form-group--error"
           >
             <label
               class="nhsuk-label nhsuk-date-input__label"
@@ -564,7 +661,7 @@ exports[`DateInput matches snapshot with custom date fields and error message 1`
               Day
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2 nhsuk-input--error"
+              class="nhsuk-input nhsuk-input--error nhsuk-input--width-2 nhsuk-date-input__input"
               id="date-input-day"
               inputmode="numeric"
               name="date-input-day"
@@ -586,7 +683,7 @@ exports[`DateInput matches snapshot with custom date fields and error message 1`
               Month
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2"
+              class="nhsuk-input nhsuk-input--width-2 nhsuk-date-input__input"
               id="date-input-month"
               inputmode="numeric"
               name="date-input-month"
@@ -609,7 +706,7 @@ exports[`DateInput matches snapshot with custom date fields and error message 1`
               Year
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-4"
+              class="nhsuk-input nhsuk-input--width-4 nhsuk-date-input__input"
               id="date-input-year"
               inputmode="numeric"
               name="date-input-year"
@@ -664,7 +761,7 @@ exports[`DateInput matches snapshot with error message 1`] = `
           class="nhsuk-date-input__item"
         >
           <div
-            class="nhsuk-form-group"
+            class="nhsuk-form-group nhsuk-form-group--error"
           >
             <label
               class="nhsuk-label nhsuk-date-input__label"
@@ -674,7 +771,7 @@ exports[`DateInput matches snapshot with error message 1`] = `
               Day
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2 nhsuk-input--error"
+              class="nhsuk-input nhsuk-input--error nhsuk-input--width-2 nhsuk-date-input__input"
               id="date-input-day"
               inputmode="numeric"
               name="date-input-day"
@@ -686,7 +783,7 @@ exports[`DateInput matches snapshot with error message 1`] = `
           class="nhsuk-date-input__item"
         >
           <div
-            class="nhsuk-form-group"
+            class="nhsuk-form-group nhsuk-form-group--error"
           >
             <label
               class="nhsuk-label nhsuk-date-input__label"
@@ -696,7 +793,7 @@ exports[`DateInput matches snapshot with error message 1`] = `
               Month
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2 nhsuk-input--error"
+              class="nhsuk-input nhsuk-input--error nhsuk-input--width-2 nhsuk-date-input__input"
               id="date-input-month"
               inputmode="numeric"
               name="date-input-month"
@@ -708,7 +805,7 @@ exports[`DateInput matches snapshot with error message 1`] = `
           class="nhsuk-date-input__item"
         >
           <div
-            class="nhsuk-form-group"
+            class="nhsuk-form-group nhsuk-form-group--error"
           >
             <label
               class="nhsuk-label nhsuk-date-input__label"
@@ -718,7 +815,7 @@ exports[`DateInput matches snapshot with error message 1`] = `
               Year
             </label>
             <input
-              class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-4 nhsuk-input--error"
+              class="nhsuk-input nhsuk-input--error nhsuk-input--width-4 nhsuk-date-input__input"
               id="date-input-year"
               inputmode="numeric"
               name="date-input-year"

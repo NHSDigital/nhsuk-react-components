@@ -27,8 +27,27 @@ export const Default = meta.story({
   render: (args) => <DateInput {...args} />
 })
 
+export const WithErrorOnly = meta.story({
+  name: 'Date input with errors only',
+  args: {
+    error: true
+  },
+  render: (args) => <DateInput {...args} />
+})
+
+export const WithErrorOnlyItems = meta.story({
+  name: 'Date input with errors only (using items)',
+  render: (args) => (
+    <DateInput {...args}>
+      <DateInput.Day error />
+      <DateInput.Month error />
+      <DateInput.Year error />
+    </DateInput>
+  )
+})
+
 export const WithError = meta.story({
-  name: 'Date input with error message only',
+  name: 'Date input with error message',
   args: {
     error: 'Enter your date of birth'
   },

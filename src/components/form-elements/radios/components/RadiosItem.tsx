@@ -38,8 +38,10 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
     conditional,
     conditionalProps,
     forceShowConditional,
+    value,
     checked,
     defaultChecked,
+    disabled,
     onChange,
     ...rest
   } = props
@@ -55,9 +57,9 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
   const [radioReference] = useState<string>(() => leaseReference())
   const inputID = id || getRadioId(radioReference)
 
-  const { className: labelClassName, ...restLabelProps } = labelProps ?? {}
-  const { className: hintClassName, ...restHintProps } = hintProps ?? {}
-  const { className: conditionalClassName, ...restConditionalProps } = conditionalProps ?? {}
+  const { className: labelClassName, ...labelRest } = labelProps ?? {}
+  const { className: hintClassName, ...hintRest } = hintProps ?? {}
+  const { className: conditionalClassName, ...conditionalRest } = conditionalProps ?? {}
 
   const isChecked =
     // 1. Radio is checked via props
@@ -85,8 +87,10 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
           id={inputID}
           name={name}
           type="radio"
+          value={value}
           checked={checked}
           defaultChecked={defaultChecked ?? (checked === undefined ? isChecked : undefined)}
+          disabled={disabled}
           data-aria-controls={conditional ? `${inputID}--conditional` : undefined}
           aria-describedby={hint ? `${inputID}--hint` : undefined}
           onChange={handleChange}
@@ -97,14 +101,14 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
           className={classNames('nhsuk-radios__label', labelClassName)}
           id={`${inputID}--label`}
           htmlFor={inputID}
-          {...restLabelProps}
+          {...labelRest}
         >
           {children}
         </Label>
         <HintText
           className={classNames('nhsuk-radios__hint', hintClassName)}
           id={`${inputID}--hint`}
-          {...restHintProps}
+          {...hintRest}
         >
           {hint}
         </HintText>
@@ -117,7 +121,7 @@ export const RadiosItem = forwardRef<HTMLInputElement, RadiosItemProps>((props, 
             conditionalClassName
           )}
           id={`${inputID}--conditional`}
-          {...restConditionalProps}
+          {...conditionalRest}
         >
           {conditional}
         </div>

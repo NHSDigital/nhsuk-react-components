@@ -3,6 +3,7 @@
 import classNames from 'classnames'
 import {
   type ChangeEvent,
+  Children,
   type ComponentPropsWithoutRef,
   type EventHandler,
   forwardRef,
@@ -11,9 +12,11 @@ import {
   useRef
 } from 'react'
 
+import { useFormContext } from '#components/form-elements/form/index.js'
 import { FormGroup } from '#components/utils/index.js'
 import { useFormGroup } from '#util/hooks/index.js'
 import { type FormElementProps } from '#util/types/FormTypes.js'
+import { childIsOfComponentType } from '#util/types/TypeGuards.js'
 
 import { DateInputContext, type IDateInputContext } from './DateInputContext.js'
 import { DateInputDay, DateInputMonth, DateInputYear } from './components/index.js'
@@ -53,6 +56,8 @@ export type DateInputType = 'day' | 'month' | 'year'
 const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
   ({ children, formGroupProps, ...props }, forwardedRef) => {
     const { id, name, error, value, defaultValue, onChange, ...rest } = props
+
+    const { disableErrorFromComponents } = useFormContext()
     const formGroup = useFormGroup({ id, name, inputType: 'dateinput' })
 
     const moduleRef = useRef<HTMLDivElement>(null)
@@ -65,6 +70,20 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
       month: value?.month ?? '',
       year: value?.year ?? ''
     })
+
+    const items = Children.toArray(children)
+
+    // Allow date input items
+    const dateInputItems = items.filter(
+      (child) =>
+        childIsOfComponentType(child, DateInputDay) ||
+        childIsOfComponentType(child, DateInputMonth) ||
+        childIsOfComponentType(child, DateInputYear)
+    )
+
+    // Determine if any date input item has an error
+    const anyItemHasError =
+      !disableErrorFromComponents && dateInputItems.some((child) => !!child.props.error)
 
     const contextValue = useMemo<IDateInputContext>(() => {
       const handleChange = (inputType: DateInputType, event: ChangeEvent<HTMLInputElement>) => {
@@ -100,7 +119,14 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
 
     return (
       <FormGroup<Omit<DateInputProps, 'value' | 'defaultValue'>, 'div'>
-        formGroupProps={{ ...formGroupProps, ref: moduleRef }}
+        formGroupProps={{
+          ...formGroupProps,
+          className: classNames(
+            { 'nhsuk-form-group--error': !error && anyItemHasError },
+            formGroupProps?.className
+          ),
+          ref: moduleRef
+        }}
         fieldsetProps={{ role: 'group' }}
         inputType="dateinput"
         {...rest}
@@ -108,13 +134,15 @@ const DateInputComponent = forwardRef<HTMLDivElement, DateInputProps>(
         name={formGroup.name}
         error={error}
       >
-        {({ className, name, id, error, ...restRenderProps }) => {
+        {({ name, error, ...childProps }) => {
+          const { className, id, ...childRest } = childProps
+
           return (
             <div
               className={classNames('nhsuk-date-input', className)}
               id={id === props.id ? id : undefined}
               ref={forwardedRef}
-              {...restRenderProps}
+              {...childRest}
             >
               <DateInputContext.Provider value={contextValue}>
                 {children || (

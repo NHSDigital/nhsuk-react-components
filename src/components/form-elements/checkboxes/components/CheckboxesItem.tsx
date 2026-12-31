@@ -41,8 +41,10 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
       conditional,
       conditionalProps,
       forceShowConditional,
+      value,
       checked,
       defaultChecked,
+      disabled,
       exclusive,
       exclusiveGroup,
       onChange,
@@ -66,9 +68,9 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
       // 2. Checkbox should be checked (to show conditional)
       forceShowConditional
 
-    const { className: labelClassName, ...restLabelProps } = labelProps ?? {}
-    const { className: hintClassName, ...restHintProps } = hintProps ?? {}
-    const { className: conditionalClassName, ...restConditionalProps } = conditionalProps ?? {}
+    const { className: labelClassName, ...labelRest } = labelProps ?? {}
+    const { className: hintClassName, ...hintRest } = hintProps ?? {}
+    const { className: conditionalClassName, ...conditionalRest } = conditionalProps ?? {}
 
     useEffect(() => () => unleaseReference(checkboxReference))
 
@@ -90,8 +92,10 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
             id={inputID}
             name={name}
             type="checkbox"
+            value={value}
             checked={checked}
             defaultChecked={defaultChecked ?? (checked === undefined ? isChecked : undefined)}
+            disabled={disabled}
             data-checkbox-exclusive={exclusive}
             data-checkbox-exclusive-group={exclusiveGroup}
             data-aria-controls={conditional ? `${inputID}--conditional` : undefined}
@@ -104,14 +108,14 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
             className={classNames('nhsuk-checkboxes__label', labelClassName)}
             id={`${inputID}--label`}
             htmlFor={inputID}
-            {...restLabelProps}
+            {...labelRest}
           >
             {children}
           </Label>
           <HintText
             className={classNames('nhsuk-checkboxes__hint', hintClassName)}
             id={`${inputID}--hint`}
-            {...restHintProps}
+            {...hintRest}
           >
             {hint}
           </HintText>
@@ -124,7 +128,7 @@ export const CheckboxesItem = forwardRef<HTMLInputElement, CheckboxesItemProps>(
               conditionalClassName
             )}
             id={`${inputID}--conditional`}
-            {...restConditionalProps}
+            {...conditionalRest}
           >
             {conditional}
           </div>

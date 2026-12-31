@@ -44,6 +44,17 @@ export const WithHint = meta.story({
   }
 })
 
+export const WithErrorOnly = meta.story({
+  name: 'Text input with error only',
+  args: {
+    label: 'What is your NHS number?',
+    error: true,
+    code: true,
+    inputMode: 'numeric',
+    spellCheck: false
+  }
+})
+
 export const WithError = meta.story({
   name: 'Text input with error message',
   args: {

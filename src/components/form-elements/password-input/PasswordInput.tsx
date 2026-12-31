@@ -6,9 +6,7 @@ import {
   type PasswordInputTranslations
 } from 'nhsuk-frontend'
 import {
-  type ComponentPropsWithRef,
-  type ComponentPropsWithoutRef,
-  type FC,
+  type RefAttributes,
   forwardRef,
   useEffect,
   useImperativeHandle,
@@ -16,42 +14,49 @@ import {
   useState
 } from 'react'
 
-import { Button } from '#components/form-elements/button/index.js'
-import { FormGroup } from '#components/utils/index.js'
+import { Button, type ButtonProps } from '#components/form-elements/button/index.js'
+import {
+  TextInput,
+  type TextInputElementProps
+} from '#components/form-elements/text-input/index.js'
+import { useFormGroup } from '#util/hooks/index.js'
 import { type FormElementProps } from '#util/types/FormTypes.js'
-import { type InputWidth } from '#util/types/NHSUKTypes.js'
 
-export interface PasswordInputElementProps extends ComponentPropsWithoutRef<'input'> {
-  width?: InputWidth
+export interface PasswordInputElementProps extends TextInputElementProps {
   showPasswordText?: string
   showPasswordAriaLabelText?: string
-  buttonProps?: ComponentPropsWithRef<'button'>
+  buttonProps?: ButtonProps & RefAttributes<HTMLButtonElement>
   i18n?: PasswordInputTranslations
 }
 
 export type PasswordInputProps = PasswordInputElementProps &
   Omit<FormElementProps, 'fieldsetProps' | 'legend' | 'legendProps'>
 
-const PasswordInputButton: FC<ComponentPropsWithRef<'button'>> = ({
-  children,
-  className,
-  ...rest
-}) => (
-  <Button
-    className={classNames('nhsuk-password-input__toggle nhsuk-js-password-input-toggle', className)}
-    type="button"
-    secondary
-    small
-    hidden
-    {...rest}
-  >
-    {children}
-  </Button>
+const PasswordInputButton = forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ children, className, ...rest }, forwardedRef) => (
+    <Button
+      className={classNames(
+        'nhsuk-password-input__toggle nhsuk-js-password-input-toggle',
+        className
+      )}
+      type="button"
+      secondary={!(rest.secondarySolid || rest.reverse || rest.warning || rest.login)}
+      small
+      hidden
+      ref={forwardedRef}
+      {...rest}
+    >
+      {children}
+    </Button>
+  )
 )
 
 export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
   ({ buttonProps, formGroupProps, i18n = {}, ...props }, forwardedRef) => {
     const { showPasswordText, showPasswordAriaLabelText, ...rest } = props
+    const { id, name, className, autoComplete, ...childRest } = rest
+
+    const formGroup = useFormGroup({ id, name })
 
     const moduleRef = useRef<HTMLDivElement>(null)
     const importRef = useRef<Promise<void>>(null)
@@ -76,47 +81,41 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     }
 
     return (
-      <FormGroup<PasswordInputProps, 'input'>
-        {...rest}
+      <TextInput
+        {...childRest}
         formGroupProps={{
           ...formGroupProps,
           'className': classNames('nhsuk-password-input', formGroupProps?.className),
           'data-module': 'nhsuk-password-input',
-          'ref': moduleRef
+          'ref': moduleRef,
+          'afterInput': (
+            <>
+              <PasswordInputButton
+                aria-controls={formGroup.id}
+                aria-label={showPasswordAriaLabelText ?? 'Show password'}
+                {...buttonProps}
+              >
+                {showPasswordText ?? 'Show'}
+              </PasswordInputButton>
+              {formGroupProps?.afterInput}
+            </>
+          )
         }}
-      >
-        {({ id, className, error, width, autoComplete, ...restRenderProps }) => (
-          <input
-            className={classNames(
-              'nhsuk-input',
-              { [`nhsuk-input--width-${width}`]: width },
-              { 'nhsuk-input--error': error },
-              'nhsuk-password-input__input nhsuk-js-password-input-input',
-              className
-            )}
-            id={id}
-            ref={forwardedRef}
-            type="password"
-            spellCheck="false"
-            autoCapitalize="none"
-            autoComplete={autoComplete ?? 'current-password'}
-            key={id}
-            {...restRenderProps}
-          />
+        className={classNames(
+          'nhsuk-password-input__input nhsuk-js-password-input-input',
+          className
         )}
-        {({ id }) => (
-          <PasswordInputButton
-            aria-controls={id}
-            aria-label={showPasswordAriaLabelText ?? 'Show password'}
-            key={`${id}-button`}
-            {...buttonProps}
-          >
-            {showPasswordText ?? 'Show'}
-          </PasswordInputButton>
-        )}
-      </FormGroup>
+        id={formGroup.id}
+        name={formGroup.name}
+        ref={forwardedRef}
+        type="password"
+        spellCheck="false"
+        autoCapitalize="none"
+        autoComplete={autoComplete ?? 'current-password'}
+      />
     )
   }
 )
 
 PasswordInput.displayName = 'PasswordInput'
+PasswordInputButton.displayName = 'PasswordInput.Button'

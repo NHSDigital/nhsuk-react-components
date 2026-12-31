@@ -109,7 +109,9 @@ const CheckboxesComponent = forwardRef<HTMLDivElement, CheckboxesProps>(
         id={formGroup.id}
         name={formGroup.name}
       >
-        {({ className, small, name, id, idPrefix, error, ...restRenderProps }) => {
+        {({ idPrefix, name, error, small, ...childProps }) => {
+          const { className, id, ...childRest } = childProps
+
           return (
             <div
               className={classNames(
@@ -120,7 +122,7 @@ const CheckboxesComponent = forwardRef<HTMLDivElement, CheckboxesProps>(
               data-module="nhsuk-checkboxes"
               id={id === props.id ? id : undefined}
               ref={moduleRef}
-              {...restRenderProps}
+              {...childRest}
             >
               <CheckboxesContext.Provider value={contextValue}>
                 {children}

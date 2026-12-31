@@ -14,15 +14,30 @@ export type SelectProps = SelectElementProps &
 const SelectComponent = forwardRef<HTMLSelectElement, SelectProps>(
   ({ children, ...rest }, forwardedRef) => (
     <FormGroup<SelectProps, 'select'> inputType="select" {...rest}>
-      {({ className, error, ...restRenderProps }) => (
-        <select
-          className={classNames('nhsuk-select', { 'nhsuk-select--error': error }, className)}
-          ref={forwardedRef}
-          {...restRenderProps}
-        >
-          {children}
-        </select>
-      )}
+      {({ error, ...childProps }) => {
+        const {
+          className,
+          id,
+          name,
+          disabled,
+          'aria-describedby': ariaDescribedBy,
+          ...childRest
+        } = childProps
+
+        return (
+          <select
+            className={classNames('nhsuk-select', { 'nhsuk-select--error': error }, className)}
+            id={id}
+            name={name}
+            disabled={disabled}
+            aria-describedby={ariaDescribedBy}
+            ref={forwardedRef}
+            {...childRest}
+          >
+            {children}
+          </select>
+        )
+      }}
     </FormGroup>
   )
 )

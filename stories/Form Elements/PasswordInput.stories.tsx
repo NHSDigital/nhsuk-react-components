@@ -33,6 +33,13 @@ export const WithHint = meta.story({
   }
 })
 
+export const WithErrorOnly = meta.story({
+  name: 'Password input with error only',
+  args: {
+    error: true
+  }
+})
+
 export const WithError = meta.story({
   name: 'Password input with error message',
   args: {
@@ -52,6 +59,32 @@ export const WithValue = meta.story({
   name: 'Password input with value',
   args: {
     defaultValue: '3.14159'
+  }
+})
+
+export const WithPrefix = meta.story({
+  name: 'Password input with prefix',
+  args: {
+    label: 'Secret code',
+    labelProps: { isPageHeading: true, size: 'm' },
+    buttonProps: { login: true },
+    defaultValue: '3.14159',
+    prefix: 'PIN',
+    width: 5,
+    code: true
+  }
+})
+
+export const WithPrefixAndError = meta.story({
+  name: 'Password input with prefix and error message',
+  args: {
+    label: 'Secret code',
+    labelProps: { isPageHeading: true, size: 'm' },
+    buttonProps: { login: true },
+    error: 'Enter secret code',
+    prefix: 'PIN',
+    width: 5,
+    code: true
   }
 })
 

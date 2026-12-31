@@ -169,13 +169,22 @@ export const SmallWithHintOnItems = meta.story({
   render: WithHintOnItems.input.render
 })
 
+export const WithErrorOnly = meta.story({
+  name: 'Radios with error only',
+  args: {
+    error: true,
+    name: 'with-error-only'
+  },
+  render: Default.input.render
+})
+
 export const WithError = meta.story({
   name: 'Radios with error message',
   args: {
     error: 'Select how you want to be contacted',
     name: 'with-error'
   },
-  render: WithHint.input.render
+  render: Default.input.render
 })
 
 export const SmallWithError = meta.story({

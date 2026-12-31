@@ -1,26 +1,26 @@
 'use client'
 
 import classNames from 'classnames'
-import {
-  type ChangeEvent,
-  type ComponentPropsWithoutRef,
-  type ReactElement,
-  forwardRef,
-  useContext
-} from 'react'
+import { type ChangeEvent, forwardRef, useContext } from 'react'
 
-import { Label } from '#components/form-elements/label/index.js'
+import {
+  TextInput,
+  type TextInputElementProps
+} from '#components/form-elements/text-input/index.js'
 import { type FormElementProps } from '#util/types/FormTypes.js'
 
 import { DateInputContext, type IDateInputContext } from '../DateInputContext.js'
 
-export interface IndividualDateInputElementProps extends ComponentPropsWithoutRef<'input'> {
-  error?: string | ReactElement | false
+export interface IndividualDateInputElementProps extends TextInputElementProps {
+  error?: boolean
   inputType: 'day' | 'month' | 'year'
 }
 
 export type IndividualDateInputProps = IndividualDateInputElementProps &
-  Omit<FormElementProps, 'error' | 'fieldsetProps' | 'legend' | 'legendProps'>
+  Omit<
+    FormElementProps,
+    'error' | 'errorProps' | 'hint' | 'hintProps' | 'fieldsetProps' | 'legend' | 'legendProps'
+  >
 
 const labels: Record<'day' | 'month' | 'year', string> = {
   day: 'Day',
@@ -29,20 +29,18 @@ const labels: Record<'day' | 'month' | 'year', string> = {
 }
 
 const IndividualDateInput = forwardRef<HTMLInputElement, IndividualDateInputProps>(
-  (props, forwardedRef) => {
+  ({ inputType, error, onChange, ...props }, forwardedRef) => {
+    const { label, labelProps, width = inputType === 'year' ? 4 : 2, ...rest } = props
     const {
-      label,
-      labelProps,
-      inputType,
       className,
       id,
       name,
-      onChange,
-      error,
       value,
       defaultValue,
-      ...rest
-    } = props
+      type = 'text',
+      inputMode = 'numeric',
+      ...childRest
+    } = rest
 
     const {
       id: ctxId,
@@ -53,7 +51,7 @@ const IndividualDateInput = forwardRef<HTMLInputElement, IndividualDateInputProp
       handleChange: ctxHandleChange
     } = useContext<IDateInputContext>(DateInputContext)
 
-    const { className: labelClassName, ...restLabelProps } = labelProps ?? {}
+    const { className: labelClassName, ...labelRest } = labelProps ?? {}
 
     const inputID = id || `${ctxId}-${inputType}`
     const inputName = name || `${ctxName}-${inputType}`
@@ -70,34 +68,25 @@ const IndividualDateInput = forwardRef<HTMLInputElement, IndividualDateInputProp
 
     return (
       <div className="nhsuk-date-input__item">
-        <div className="nhsuk-form-group">
-          <Label
-            className={classNames('nhsuk-date-input__label', labelClassName)}
-            id={`${inputID}--label`}
-            htmlFor={inputID}
-            {...restLabelProps}
-          >
-            {label || labels[inputType]}
-          </Label>
-          <input
-            className={classNames(
-              'nhsuk-input nhsuk-date-input__input',
-              { 'nhsuk-input--width-2': inputType === 'day' || inputType === 'month' },
-              { 'nhsuk-input--width-4': inputType === 'year' },
-              { 'nhsuk-input--error': error ?? ctxError },
-              className
-            )}
-            value={inputValue}
-            defaultValue={inputDefaultValue}
-            id={inputID}
-            name={inputName}
-            onChange={handleChange}
-            ref={forwardedRef}
-            inputMode="numeric"
-            type="text"
-            {...rest}
-          />
-        </div>
+        <TextInput
+          {...childRest}
+          label={label || labels[inputType]}
+          labelProps={{
+            ...labelRest,
+            className: classNames('nhsuk-date-input__label', labelClassName)
+          }}
+          className={classNames('nhsuk-date-input__input', className)}
+          id={inputID}
+          name={inputName}
+          value={inputValue}
+          defaultValue={inputDefaultValue}
+          ref={forwardedRef}
+          type={type}
+          inputMode={inputMode}
+          width={width}
+          error={(error ?? ctxError) ? true : undefined}
+          onChange={handleChange}
+        />
       </div>
     )
   }

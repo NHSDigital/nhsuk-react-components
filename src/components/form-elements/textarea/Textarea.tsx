@@ -14,16 +14,41 @@ export type TextareaProps = TextareaElementProps &
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ children, ...props }, forwardedRef) => (
     <FormGroup<TextareaProps, 'textarea'> inputType="textarea" {...props}>
-      {({ className, error, ...restRenderProps }) => (
-        <>
-          <textarea
-            className={classNames('nhsuk-textarea', { 'nhsuk-textarea--error': error }, className)}
-            ref={forwardedRef}
-            {...restRenderProps}
-          />
-          {children}
-        </>
-      )}
+      {({ error, ...childProps }) => {
+        const {
+          className,
+          id,
+          name,
+          rows,
+          spellCheck,
+          disabled,
+          'aria-describedby': ariaDescribedBy,
+          autoComplete,
+          ...childRest
+        } = childProps
+
+        return (
+          <>
+            <textarea
+              className={classNames(
+                'nhsuk-textarea',
+                { 'nhsuk-textarea--error': error },
+                className
+              )}
+              id={id}
+              name={name}
+              rows={rows}
+              spellCheck={spellCheck}
+              disabled={disabled}
+              aria-describedby={ariaDescribedBy}
+              autoComplete={autoComplete}
+              ref={forwardedRef}
+              {...childRest}
+            />
+            {children}
+          </>
+        )
+      }}
     </FormGroup>
   )
 )
