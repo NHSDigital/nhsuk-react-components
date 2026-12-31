@@ -118,7 +118,7 @@
     "typed-query-selector": "^2.12.4",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",
-    "vite": "^8.4.5"
+    "vite": "^8.4.6"
   },
   "peerDependencies": {
     "classnames": ">=2.5.0",
